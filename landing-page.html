@@ -449,7 +449,8 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { location.href = url; return; }
 
     // fetch the homepage now, while the warp plays, so it's ready at the peak
-    const page = fetch(url).then(r => r.ok ? r.text() : Promise.reject()).catch(() => null);
+    // (no-cache: always check the server, so an old saved copy is never swapped in)
+    const page = fetch(url, { cache: 'no-cache' }).then(r => r.ok ? r.text() : Promise.reject()).catch(() => null);
 
     // start the sound and the warp together; the warp always plays, even with animations toggled off
     let started = false;
