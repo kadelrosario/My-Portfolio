@@ -22,20 +22,21 @@
   }
   /* --f = 1 frame pixel; --u = 1 pixel of the panel mockup (panel keeps its size relative to the ring) */
   .stage > * { --f: calc(100cqw / 1419); --u: calc(var(--f) * 0.7533); }
-  /* invisible box the ring canvas maps onto: same size as the frame, shifted left
-     so ring + panel are centred together */
+  /* invisible box the ring canvas maps onto: same size as the frame.
+     The ring sits in the middle (x 709.5), with a panel on each side */
   #ringSlot {
     position: absolute;
-    left: calc(-105.5 * var(--f)); top: 0;
+    left: 0; top: 0;
     width: 100%; height: 100%;
   }
 
-  /* ---- info panel ---- */
+  /* corner widgets sit at the window's corners, sized like the rest of the frame */
+  .corner { --f: calc(min(100vw, 100vh * 1419 / 1009) / 1419); --u: calc(var(--f) * 0.7533); }
+
+  /* ---- info panels (shared look) ---- */
   .panel {
     --gold: #b8862c; --gold-hi: #e2b35a; --cyan: #6fe0ff;
     position: absolute;
-    left: calc(908 * var(--f)); top: calc(504 * var(--f) - 159 * var(--u));
-    width: calc(258 * var(--u)); height: calc(318 * var(--u));
     box-sizing: border-box;
     padding: calc(30 * var(--u)) calc(23 * var(--u)) calc(26 * var(--u));
     display: flex; flex-direction: column;
@@ -56,6 +57,36 @@
   }
   @keyframes panelIn { from { opacity: 0; transform: translateX(calc(14 * var(--u))); } }
 
+  @keyframes panelInLeft { from { opacity: 0; transform: translateX(calc(-14 * var(--u))); } }
+  @keyframes panelInUp   { from { opacity: 0; transform: translateY(calc(14 * var(--u))); } }
+
+  /* ---- top-left: the visitor's local date & time ---- */
+  .panel--time {
+    left: calc(45 * var(--f)); top: calc(48 * var(--f));
+    width: calc(258 * var(--u));
+    padding-bottom: calc(22 * var(--u));
+    animation-name: panelInLeft;
+  }
+
+  /* ---- under the ring: welcome, bio and the Enter prompt (centred on the ring, x 709.5) ---- */
+  .panel--about {
+    left: calc(416.5 * var(--f)); top: calc(786 * var(--f));
+    width: calc(586 * var(--f));
+    padding: calc(22 * var(--u)) calc(40 * var(--u)) calc(20 * var(--u));
+    align-items: center; text-align: center;
+    animation-name: panelInUp;
+  }
+  .about {
+    margin: 0; max-width: calc(560 * var(--u));
+    font-size: calc(13 * var(--u)); line-height: 1.42; font-weight: 500;
+    color: #bfe9f7; letter-spacing: .01em;
+  }
+  .panel--about .prompt { margin-top: calc(14 * var(--u)); text-align: center; }
+  /* centred divider: fades out both ways from a diamond in the middle */
+  .divider.divider--center { align-self: stretch; margin: calc(12 * var(--u)) calc(90 * var(--u)) calc(14 * var(--u));
+    background: linear-gradient(90deg, transparent, var(--gold-hi), transparent); }
+  .divider.divider--center::after { left: 50%; transform: translate(-50%, -50%) rotate(45deg); }
+
   /* gold corner brackets */
   .panel::before, .panel::after {
     content: ''; position: absolute; width: calc(18 * var(--u)); height: calc(18 * var(--u));
@@ -64,7 +95,7 @@
   .panel::before { top: calc(8 * var(--u)); left: calc(8 * var(--u)); border-right: 0; border-bottom: 0; border-top-left-radius: calc(12 * var(--u)); }
   .panel::after  { bottom: calc(8 * var(--u)); right: calc(8 * var(--u)); border-left: 0; border-top: 0; border-bottom-right-radius: calc(12 * var(--u)); }
 
-  .panel h1 {
+  .panel h1, .panel__title {
     margin: 0;
     font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
     font-weight: 700; letter-spacing: .06em;
@@ -112,9 +143,9 @@
   }
 
   /* ---- Toggle Animation (below the panel) ---- */
-  .anim-toggle {
+  .anim-toggle {      /* top-right corner */
     position: absolute;
-    left: calc(908 * var(--f)); top: calc(504 * var(--f) + 159 * var(--u) + 26 * var(--u));
+    right: calc(45 * var(--f)); top: calc(48 * var(--f));
     width: calc(258 * var(--u));
     pointer-events: auto;
     animation: panelIn .9s .15s cubic-bezier(.2,.7,.2,1) both;
@@ -164,8 +195,8 @@
   /* ---- ENTER button (lower middle) ---- */
   .enter-btn {
     --gold: #b8862c; --gold-hi: #e2b35a;
-    /* inside the circle: centred on the ring (x 604), in its lower part */
-    position: absolute; left: calc(604 * var(--f)); top: calc(686 * var(--f));
+    /* inside the circle: centred on the ring (x 709.5), in its lower part */
+    position: absolute; left: calc(709.5 * var(--f)); top: calc(686 * var(--f));
     transform: translate(-50%, -50%);
     padding: 0; border: 0; background: none; cursor: pointer;
     pointer-events: auto;
@@ -223,30 +254,30 @@
     .enter-btn, .enter-btn .shape::after { animation: none; }
   }
 
-  /* ---- intro text inside the circle (ring centre: x 604, y 504) ---- */
+  /* ---- intro text inside the circle (ring centre: x 709.5, y 504) ---- */
   .intro { position: absolute; inset: 0; pointer-events: none; animation: introIn 1.2s .2s cubic-bezier(.2,.7,.2,1) both; }
   @keyframes introIn { from { opacity: 0; filter: blur(calc(6 * var(--f))); } }
   .intro > * { position: absolute; margin: 0; white-space: nowrap; }
   .intro__hello {
-    left: calc(604 * var(--f)); top: calc(320 * var(--f)); transform: translate(-50%, -50%);
+    left: calc(709.5 * var(--f)); top: calc(320 * var(--f)); transform: translate(-50%, -50%);
     font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif; font-weight: 600;
     font-size: calc(23 * var(--f)); letter-spacing: .12em; color: #bfe9f7;
     text-shadow: 0 0 calc(10 * var(--f)) rgba(111,224,255,.35);
   }
   .intro__name {
-    left: calc(604 * var(--f)); top: calc(365 * var(--f)); transform: translate(-50%, -50%);
+    left: calc(709.5 * var(--f)); top: calc(365 * var(--f)); transform: translate(-50%, -50%);
     font-family: 'Cinzel', 'Trajan Pro', Georgia, serif; font-weight: 700;
     font-size: calc(36 * var(--f)); letter-spacing: .22em; padding-left: .22em; color: #f3e3bd;
     text-shadow: 0 0 calc(14 * var(--f)) rgba(226,179,90,.45);
   }
   .intro__iam {
-    left: calc(392 * var(--f)); top: calc(440 * var(--f)); transform: translate(0, -50%);
+    left: calc(497.5 * var(--f)); top: calc(440 * var(--f)); transform: translate(0, -50%);
     font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif; font-weight: 600;
     font-size: calc(20 * var(--f)); letter-spacing: .12em; color: #8fb3c4;
   }
   .intro__role {
     /* first line stays put; a second line grows downward, toward ENTER */
-    left: calc(604 * var(--f)); top: calc(493 * var(--f)); transform: translate(-50%, 0);
+    left: calc(709.5 * var(--f)); top: calc(493 * var(--f)); transform: translate(-50%, 0);
     font-family: 'Cinzel', 'Trajan Pro', Georgia, serif; font-weight: 700;
     font-size: calc(48 * var(--f)); letter-spacing: .05em; color: #e8f7ff;
     line-height: 1.05; text-align: center;
@@ -265,7 +296,7 @@
   .role-article { display: inline-block; transition: opacity .4s ease; }
   .role-article.out { opacity: 0; }
   .role-smoke {   /* smoke canvas around the role word */
-    left: calc(234 * var(--f)); top: calc(338 * var(--f));
+    left: calc(339.5 * var(--f)); top: calc(338 * var(--f));
     width: calc(740 * var(--f)); height: calc(340 * var(--f));
     /* soft edges, so a puff never shows a hard cut-off */
     -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent);
@@ -295,28 +326,36 @@
       <canvas class="role-smoke" id="roleSmoke" aria-hidden="true"></canvas>
       <p class="intro__role" aria-hidden="true"><span class="role-word" id="roleWord">WEB DESIGNER</span></p>
     </div>
-    <section class="panel" aria-label="Welcome">
+    <section class="panel panel--about" aria-label="About me">
       <h1>Welcome to my Portfolio</h1>
-      <div class="divider"></div>
-      <div class="row"><span class="label">Date</span><span class="value" id="date">—</span></div>
-      <div class="row"><span class="label">Time</span>
-        <span><span class="value" id="time">—</span><div class="zone" id="zone"></div></span>
-      </div>
+      <div class="divider divider--center"></div>
+      <p class="about">I'm a multidisciplinary creative specializing in web design, UX/UI, and digital experiences,
+        with expertise in WordPress development, Figma, and vibe coding. I also work with AI annotation and
+        social media advertising, combining creativity and technology to build engaging, functional,
+        and user-focused solutions.</p>
       <button class="prompt" id="enter" type="button">
         Press <kbd>Enter</kbd> to know more about me and my projects
       </button>
     </section>
-    <div class="anim-toggle">
-      <span class="anim-toggle__label" id="animLabel">Toggle Animation</span>
-      <button class="switch" id="animSwitch" type="button" role="switch" aria-checked="true"
-              aria-labelledby="animLabel" aria-describedby="animHelp">
-        <span class="switch__knob"></span>
-      </button>
-      <p class="anim-toggle__help" id="animHelp">Turn this off to pause the circle, fog and Enter button animations</p>
-    </div>
     <button class="enter-btn" id="enterBtn" type="button" aria-label="Enter the homepage">
       <span class="shape"><span class="label">ENTER</span></span>
     </button>
+  </div>
+  <section class="panel panel--time corner" aria-label="Your local time">
+    <h2 class="panel__title">Your Local Time</h2>
+    <div class="divider"></div>
+    <div class="row"><span class="label">Date</span><span class="value" id="date">—</span></div>
+    <div class="row"><span class="label">Time</span>
+      <span><span class="value" id="time">—</span><div class="zone" id="zone"></div></span>
+    </div>
+  </section>
+  <div class="anim-toggle corner">
+    <span class="anim-toggle__label" id="animLabel">Toggle Animation</span>
+    <button class="switch" id="animSwitch" type="button" role="switch" aria-checked="true"
+            aria-labelledby="animLabel" aria-describedby="animHelp">
+      <span class="switch__knob"></span>
+    </button>
+    <p class="anim-toggle__help" id="animHelp">Turn this off to pause the circle, fog and Enter button animations</p>
   </div>
 </div>
 
