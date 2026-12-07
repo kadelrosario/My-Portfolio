@@ -1,6 +1,6 @@
 /* ===== Homepage arrival: fog warp ease-out =====
  * Add to your homepage's <head>:  <script src="page-transition.js"></script>
- * If the visitor arrived through the banner's warp (banner.html sets the flag),
+ * If the visitor arrived through the banner's warp (index.html sets the flag),
  * the fog keeps rushing past at full speed, then eases out to a stop and clears,
  * the white-blue flash fades away, and the page settles in from a slight zoom.
  */
@@ -64,7 +64,7 @@
   const root = document.documentElement;
   root.classList.add("arriving");
 
-  // ---- fog tunnel (same as the one in banner.html) ----
+  // ---- fog tunnel (same as the one in index.html) ----
   function makeFogTunnel(w, h, cx, cy) {
     const TAU = Math.PI * 2, f = Math.max(w, h) * 0.6, m = Math.min(w, h);
     const sprites = [[88,90,94], [122,124,128], [58,60,64], [150,151,154]].map(([r, g, b]) => {
