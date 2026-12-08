@@ -7,7 +7,7 @@
 (() => {
   const KEY = 'menu-fog';
   const LEAVE_MS = 1200;     // fog rolls in
-  const ARRIVE_MS = 1800;    // fog clears
+  const ARRIVE_MS = 2600;    // fog clears
   const Z = 40;              // below the menu (z-index 50)
   const COVER = 'radial-gradient(130% 100% at 50% 45%, #e6e3eb 0%, #d3cfdc 60%, #c2bdcd 100%)';
   const TINTS = [[238, 236, 242], [206, 201, 215], [178, 172, 190], [220, 213, 203]];   // pale grey, lavender-grey, deep storm grey, warm stone
@@ -15,23 +15,33 @@
   const root = document.documentElement;
 
   // arriving from a menu click? hide the page at once (css/site.css: html.fog-arriving)
-  let arriving = false;
-  try { arriving = sessionStorage.getItem(KEY) === '1'; sessionStorage.removeItem(KEY); } catch (e) {}
+  // The stored number is the seed of the fog the last page drew, so this page can pick up the very same clouds.
+  let seed = null;
+  try { const v = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); if (v && /^\d+$/.test(v)) seed = +v; } catch (e) {}
+  const arriving = seed !== null;
   if (arriving && !reduce) root.classList.add('fog-arriving');
+
+  // repeatable random numbers: the same seed gives the same clouds on both pages
+  function rng(a) {
+    return () => {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
 
   const easeOut = (x) => 1 - Math.pow(1 - x, 3);
   const easeInOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 
   // soft, billowy cloud sprites: several blobs clumped together
-  let sprites = null;
-  function getSprites() {
-    if (sprites) return sprites;
-    sprites = [];
+  function makeSprites(rand) {
+    const sprites = [];
     for (const [r, g, b] of TINTS) for (let k = 0; k < 2; k++) {
       const s = document.createElement('canvas'); s.width = s.height = 160;
       const c = s.getContext('2d');
       for (let i = 0; i < 7; i++) {
-        const x = 80 + (Math.random() - .5) * 64, y = 80 + (Math.random() - .5) * 52, rad = 26 + Math.random() * 30;
+        const x = 80 + (rand() - .5) * 64, y = 80 + (rand() - .5) * 52, rad = 26 + rand() * 30;
         const grd = c.createRadialGradient(x, y, 0, x, y, rad);
         grd.addColorStop(0, `rgba(${r},${g},${b},.7)`);
         grd.addColorStop(.55, `rgba(${r},${g},${b},.3)`);
@@ -52,7 +62,7 @@
       el.style.cssText = `position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:${Z};`;
     }
     cover.style.background = COVER;
-    document.body.append(cover, cvs);
+    (document.body || root).append(cover, cvs);   // before <body> exists (arriving), sit on <html>
     const k = .5;                                // fog is soft: half resolution is plenty
     const w = innerWidth, h = innerHeight;
     cvs.width = Math.ceil(w * k); cvs.height = Math.ceil(h * k);
@@ -61,13 +71,13 @@
   }
 
   // a field of puffs spread over the screen, each drifting away from (or toward) the centre
-  function makePuffs(w, h) {
-    const sp = getSprites(), m = Math.max(w, h);
+  function makePuffs(w, h, seed) {
+    const rand = rng(seed), sp = makeSprites(rand), m = Math.max(w, h);
     return Array.from({ length: 34 }, () => {
-      const x = Math.random() * w, y = Math.random() * h;
-      const ang = Math.atan2(y - h / 2, x - w / 2) + (Math.random() - .5) * .8;
-      return { x, y, ang, r: m * (.16 + Math.random() * .2), a: .55 + Math.random() * .45,
-               spin: (Math.random() - .5) * .6, rot: Math.random() * 6.28, sp: sp[(Math.random() * sp.length) | 0] };
+      const x = rand() * w, y = rand() * h;
+      const ang = Math.atan2(y - h / 2, x - w / 2) + (rand() - .5) * .8;
+      return { x, y, ang, r: m * (.16 + rand() * .2), a: .55 + rand() * .45,
+               spin: (rand() - .5) * .6, rot: rand() * 6.28, sp: sp[(rand() * sp.length) | 0] };
     });
   }
   function drawPuffs(ctx, list, w, h, { grow, push, alpha, time }) {
@@ -89,10 +99,11 @@
     if (leaving) return;
     if (reduce) { location.href = url; return; }
     leaving = true;
-    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+    const s = (Math.random() * 1e9) | 0;
+    try { sessionStorage.setItem(KEY, String(s)); } catch (e) {}
     const { cvs, cover, ctx, w, h } = overlay();
     cover.style.opacity = '0';
-    const list = makePuffs(w, h);
+    const list = makePuffs(w, h, s);
     const start = performance.now();
     (function frame(t) {
       if (!cvs.isConnected) return;
@@ -107,31 +118,31 @@
 
   function arrive() {
     const { cvs, cover, ctx, w, h } = overlay();
-    root.classList.remove('fog-arriving');           // our own layers cover the page now
-    const list = makePuffs(w, h);
-    const start = performance.now();
+    const list = makePuffs(w, h, seed);               // the same clouds the last page ended on
+    const t0 = LEAVE_MS / 1000;                       // ...and the same spin, carried on
+    let start = null;
     (function frame(t) {
       if (!cvs.isConnected) return;
+      if (start === null) start = t;
       const p = Math.min(1, Math.max(0, (t - start) / ARRIVE_MS)), e = easeOut(p);
       // fog thins first, then the puffs drift apart and fade
       cover.style.opacity = 1 - easeOut(Math.min(1, p / .55));
-      drawPuffs(ctx, list, w, h, { grow: 1.3 + .5 * e, push: e, alpha: 1 - e, time: (t - start) / 1000 });
+      drawPuffs(ctx, list, w, h, { grow: 1.3 + .5 * e, push: e, alpha: 1 - e, time: t0 + (t - start) / 1000 });
       if (p < 1) requestAnimationFrame(frame);
       else { cvs.remove(); cover.remove(); }
-    })(start);
+    })(performance.now());
+    root.classList.remove('fog-arriving');           // our own layers (already drawn) cover the page now
   }
 
-  if (arriving && !reduce) {
-    if (document.body) arrive();
-    else document.addEventListener('DOMContentLoaded', arrive, { once: true });
-  }
+  // start at once, before the page is painted, so the clouds never blink out between pages
+  if (arriving && !reduce) arrive();
 
   // back to a page from the browser's cache: clear any fog left on it
   addEventListener('pageshow', (e) => {
     if (!e.persisted) return;
     leaving = false;
     root.classList.remove('fog-arriving');
-    document.querySelectorAll('.fog-layer').forEach((el) => el.remove());
+    root.querySelectorAll('.fog-layer').forEach((el) => el.remove());
   });
 
   window.MenuFog = { leave };
