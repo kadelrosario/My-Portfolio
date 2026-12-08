@@ -10,190 +10,52 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/fog.js"></script>   <!-- fog between pages (menu clicks) -->
 <style>
-  /* ---- palette: marble white, gold trim ---- */
-  :root {
-    --marble: #f7f5f2; --marble-2: #e9e5ec;
-    --gold: #b88a2e; --gold-hi: #e3bd62; --gold-lo: #7d5a17;
-    --ink: #3b3646; --ink-soft: #6c6579;
-    --graphite: #2c2a33;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  html, body { margin: 0; min-height: 100%; }
-  body {
-    color: var(--ink);
-    font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
-    background: #f1f0f3;        /* off-white: light porcelain grey, a hint of the stone tone */
-  }
-
-  /* side gutters: about 8% of the width each side (like the wireframe), never touching the edges,
-     and the content stops growing on very wide screens */
-  :root { --gutter: clamp(20px, 8vw, 180px); }
-  main {
-    width: min(1200px, 100% - 2 * var(--gutter));
-    margin: 0 auto;
-    padding: clamp(40px, 8vh, 70px) 0 150px;   /* room at the bottom for the menu */
-    display: grid; gap: 34px;
-  }
+  /* homepage layout (from the wireframe) */
   .top { display: grid; grid-template-columns: clamp(160px, 22%, 240px) 1fr; gap: 26px; }
-
-  /* ---- containers: marble panels with a gold outline ---- */
-  .box {
-    position: relative; min-height: 120px;
-    display: grid; place-items: center;
-    border: 1px solid var(--gold);
-    border-radius: 6px;
-    background: linear-gradient(180deg, #ffffff, #fcfbfd);   /* clean white panels on the porcelain page */
-    box-shadow:
-      inset 0 0 0 3px #fff,
-      inset 0 0 0 4px rgba(184,138,46,.30),          /* inner gold hairline */
-      0 8px 24px rgba(60,52,80,.08), 0 1px 2px rgba(60,52,80,.06);
-    scroll-margin-top: 30px;
-  }
-  /* gold corner ornaments */
-  .box::before, .box::after {
-    content: ''; position: absolute; width: 18px; height: 18px;
-    border: 2px solid var(--gold-hi); pointer-events: none;
-  }
-  .box::before { top: 7px; left: 7px; border-right: 0; border-bottom: 0; }
-  .box::after  { bottom: 7px; right: 7px; border-left: 0; border-top: 0; }
-  /* ---- gold shimmer: on hover, a band of light runs around the outline ---- */
-  @property --glint { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-  .box { transition: box-shadow .35s ease; }
-  .box__glint {
-    position: absolute; inset: -2px; border-radius: 7px; padding: 3px;   /* sits over the gold border */
-    pointer-events: none;
-    /* two bright bands on opposite sides: white-hot core, rich gold edges */
-    background: conic-gradient(from var(--glint),
-      transparent 0 2%,  rgba(212,160,60,.75) 8%,  #ffe3a0 13%, #fffdf5 16%, #ffd36b 19%, rgba(212,160,60,.75) 24%, transparent 31%,
-      transparent 52%, rgba(212,160,60,.75) 58%, #ffe3a0 63%, #fffdf5 66%, #ffd36b 69%, rgba(212,160,60,.75) 74%, transparent 81%);
-    /* show only the 2px ring, not the middle */
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    filter: drop-shadow(0 0 3px rgba(255,214,120,1)) drop-shadow(0 0 9px rgba(227,170,60,.85));
-    opacity: 0; transition: opacity .35s ease;
-  }
-  .box:hover .box__glint, .box:focus-within .box__glint {
-    opacity: 1;
-    animation: glint 4s linear infinite;         /* one slow lap every 4s; restarts from the top on every hover */
-  }
-  .box:hover, .box:focus-within {
-    border-color: var(--gold-hi);
-    box-shadow:
-      inset 0 0 0 3px #fff,
-      inset 0 0 0 4px rgba(184,138,46,.6),
-      0 0 26px rgba(227,189,98,.45), 0 8px 24px rgba(60,52,80,.10);
-  }
-  @keyframes glint { to { --glint: 360deg; } }
-  @media (prefers-reduced-motion: reduce) {      /* no movement: the outline just glows */
-    .box:hover .box__glint, .box:focus-within .box__glint { animation: none; opacity: .6;
-      background: linear-gradient(var(--gold-hi), var(--gold-hi)); }
-  }
-
   .box--photo   { aspect-ratio: 182 / 186; min-height: 0; }
   .box--contact { min-height: 186px; }
   .box--about   { min-height: 216px; }
   .box--skills  { min-height: 108px; }
-
-  /* placeholder labels (replace with real content later) */
-  .box__label {
-    font-family: 'Cinzel', Georgia, serif; font-weight: 700;
-    font-size: clamp(15px, 1.6vw, 19px); letter-spacing: .14em; text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-  .box__label small { display: block; margin-top: 6px; text-align: center;
-    font-family: 'Rajdhani', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .2em; color: var(--gold); }
-
-  .back { justify-self: center; font-size: 14px; letter-spacing: .12em; color: var(--ink-soft); text-decoration: none;
-    border-bottom: 1px solid rgba(184,138,46,.5); padding-bottom: 2px; }
-  .back:hover, .back:focus-visible { color: var(--gold-lo); border-color: var(--gold); outline: none; }
-
-  /* ---- menu: bottom middle, stays put while scrolling ---- */
-  .menu {
-    position: fixed; z-index: 50; bottom: 22px; left: 0; right: 0; margin: 0 auto; width: fit-content;
-    display: flex; gap: 6px; padding: 8px 14px;
-    border-radius: 999px;
-    background: linear-gradient(180deg, #3a3842, var(--graphite));
-    border: 1px solid var(--gold);
-    box-shadow: inset 0 0 0 3px rgba(0,0,0,.35), inset 0 0 0 4px rgba(227,189,98,.25),
-                0 12px 30px rgba(40,32,58,.35);
-  }
-  .menu a {
-    display: grid; place-items: center; width: 56px; height: 46px; border-radius: 999px;
-    color: #f4efe4; transition: color .25s ease, background .25s ease, transform .25s ease;
-  }
-  .menu svg { width: 26px; height: 26px; }
-  /* the menu belongs to the homepage only: it fades out as soon as a warp to the landing page starts */
-  .menu { transition: opacity .25s ease; }
-  body.is-leaving .menu { opacity: 0; pointer-events: none; }
-  .menu a:hover, .menu a:focus-visible { color: var(--gold-hi); background: rgba(227,189,98,.10); outline: none; }
-  .menu a[aria-current="true"] { color: var(--gold-hi); background: rgba(227,189,98,.16);
-    box-shadow: inset 0 0 0 1px rgba(227,189,98,.45); }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
   @media (max-width: 620px) {
     .top { grid-template-columns: 1fr; }
     .box--photo { width: 182px; justify-self: center; }
-    .menu a { width: 50px; }
   }
 </style>
 </head>
-<body id="top">
+<body>
 
 <main>
   <section class="top">
     <div class="box box--photo" aria-label="Photo"><span class="box__label">Photo</span><i class="box__glint" aria-hidden="true"></i></div>
-    <div class="box box--contact" id="contact" aria-label="Name, LinkedIn and contacts">
-      <span class="box__label">Name · LinkedIn · Contacts</span>
-      <i class="box__glint" aria-hidden="true"></i>
-    </div>
+    <div class="box box--contact" aria-label="Name, LinkedIn and contacts"><span class="box__label">Name · LinkedIn · Contacts</span><i class="box__glint" aria-hidden="true"></i></div>
   </section>
-  <section class="box box--about" id="about" aria-label="About myself"><span class="box__label">About Myself</span><i class="box__glint" aria-hidden="true"></i></section>
-  <section class="box box--skills" id="skills" aria-label="Skills"><span class="box__label">Skills</span><i class="box__glint" aria-hidden="true"></i></section>
+  <section class="box box--about" aria-label="About myself"><span class="box__label">About Myself</span><i class="box__glint" aria-hidden="true"></i></section>
+  <section class="box box--skills" aria-label="Skills"><span class="box__label">Skills</span><i class="box__glint" aria-hidden="true"></i></section>
   <a class="back" href="landing-page.html" data-warp>Back to the landing page</a>
 </main>
 
-<!-- bottom menu (icons drawn here, no icon library needed) -->
+<!-- bottom menu: the same on every page (icons drawn here, no icon library needed) -->
 <nav class="menu" aria-label="Main">
-  <a href="#top" aria-current="true">
+  <a href="index.html">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11.2 12 3.8l9 7.4V20a1 1 0 0 1-1 1h-5.2v-5.6H9.2V21H4a1 1 0 0 1-1-1z"/></svg>
     <span class="sr-only">Home</span>
   </a>
-  <a href="#about">
+  <a href="about-me.html">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.6" r="4.3"/><path d="M3.6 21c0-4.6 3.8-7.4 8.4-7.4s8.4 2.8 8.4 7.4z"/></svg>
-    <span class="sr-only">About me</span>
+    <span class="sr-only">About Me</span>
   </a>
-  <a href="#skills">
+  <a href="my-projects.html">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.3 3.2a1.6 1.6 0 0 1 2.3 0l2.2 2.2a1.6 1.6 0 0 1 0 2.3L10.4 18.1 6 19.2l1.1-4.4z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M2.6 20.6c1.4-2.2 2.9-2.3 3.6-.9.6 1.2 1.9 1.3 3.3.3"/></svg>
-    <span class="sr-only">Skills and work</span>
+    <span class="sr-only">My Projects</span>
   </a>
-  <a href="#contact">
+  <a href="contact-me.html">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.7 10.6a15.6 15.6 0 0 0 6.7 6.7l2.2-2.2a1 1 0 0 1 1-.25 11.5 11.5 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.58 3.6a1 1 0 0 1-.25 1z"/></svg>
-    <span class="sr-only">Contact</span>
+    <span class="sr-only">Contact Me</span>
   </a>
 </nav>
-
-<script>
-// highlight the menu icon for the section on screen
-(() => {
-  const links = [...document.querySelectorAll('.menu a')];
-  const targets = links.map(a => document.querySelector(a.getAttribute('href')));
-  function update() {
-    const line = innerHeight * 0.35;
-    let current = 0;
-    if (scrollY > 20) {
-      targets.forEach((t, i) => { if (i && t && t.getBoundingClientRect().top <= line) current = i; });
-      // contact sits at the top of the page: mark it only when it was the link clicked
-      if (location.hash === '#contact' && scrollY < 40) current = 3;
-    }
-    links.forEach((a, i) => a.setAttribute('aria-current', String(i === current)));
-  }
-  addEventListener('scroll', update, { passive: true });
-  addEventListener('hashchange', update);
-  update();
-})();
-</script>
+<script src="js/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,135 @@
+/* ===== Shared look for the portfolio pages (index, about-me, my-projects, contact-me) =====
+ * Marble-white panels with gold trim on a porcelain off-white page, and the bottom menu.
+ */
+/* ---- palette: marble white, gold trim ---- */
+:root {
+  --marble: #f7f5f2; --marble-2: #e9e5ec;
+  --gold: #b88a2e; --gold-hi: #e3bd62; --gold-lo: #7d5a17;
+  --ink: #3b3646; --ink-soft: #6c6579;
+  --graphite: #2c2a33;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  color: var(--ink);
+  font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+  background: #f1f0f3;        /* off-white: light porcelain grey, a hint of the stone tone */
+}
+
+/* side gutters: about 8% of the width each side (like the wireframe), never touching the edges,
+   and the content stops growing on very wide screens */
+:root { --gutter: clamp(20px, 8vw, 180px); }
+main {
+  width: min(1200px, 100% - 2 * var(--gutter));
+  margin: 0 auto;
+  padding: clamp(40px, 8vh, 70px) 0 150px;   /* room at the bottom for the menu */
+  display: grid; gap: 34px;
+}
+
+/* ---- containers: marble panels with a gold outline ---- */
+.box {
+  position: relative; min-height: 120px;
+  display: grid; place-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ffffff, #fcfbfd);   /* clean white panels on the porcelain page */
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    inset 0 0 0 4px rgba(184,138,46,.30),          /* inner gold hairline */
+    0 8px 24px rgba(60,52,80,.08), 0 1px 2px rgba(60,52,80,.06);
+}
+/* gold corner ornaments */
+.box::before, .box::after {
+  content: ''; position: absolute; width: 18px; height: 18px;
+  border: 2px solid var(--gold-hi); pointer-events: none;
+}
+.box::before { top: 7px; left: 7px; border-right: 0; border-bottom: 0; }
+.box::after  { bottom: 7px; right: 7px; border-left: 0; border-top: 0; }
+/* ---- gold shimmer: on hover, a band of light runs around the outline ---- */
+@property --glint { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.box { transition: box-shadow .35s ease; }
+.box__glint {
+  position: absolute; inset: -2px; border-radius: 7px; padding: 3px;   /* sits over the gold border */
+  pointer-events: none;
+  /* two bright bands on opposite sides: white-hot core, rich gold edges */
+  background: conic-gradient(from var(--glint),
+    transparent 0 2%,  rgba(212,160,60,.75) 8%,  #ffe3a0 13%, #fffdf5 16%, #ffd36b 19%, rgba(212,160,60,.75) 24%, transparent 31%,
+    transparent 52%, rgba(212,160,60,.75) 58%, #ffe3a0 63%, #fffdf5 66%, #ffd36b 69%, rgba(212,160,60,.75) 74%, transparent 81%);
+  /* show only the 2px ring, not the middle */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  filter: drop-shadow(0 0 3px rgba(255,214,120,1)) drop-shadow(0 0 9px rgba(227,170,60,.85));
+  opacity: 0; transition: opacity .35s ease;
+}
+.box:hover .box__glint, .box:focus-within .box__glint {
+  opacity: 1;
+  animation: glint 4s linear infinite;         /* one slow lap every 4s; restarts from the top on every hover */
+}
+.box:hover, .box:focus-within {
+  border-color: var(--gold-hi);
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    inset 0 0 0 4px rgba(184,138,46,.6),
+    0 0 26px rgba(227,189,98,.45), 0 8px 24px rgba(60,52,80,.10);
+}
+@keyframes glint { to { --glint: 360deg; } }
+@media (prefers-reduced-motion: reduce) {      /* no movement: the outline just glows */
+  .box:hover .box__glint, .box:focus-within .box__glint { animation: none; opacity: .6;
+    background: linear-gradient(var(--gold-hi), var(--gold-hi)); }
+}
+
+
+/* placeholder labels (replace with real content later) */
+.box__label {
+  font-family: 'Cinzel', Georgia, serif; font-weight: 700;
+  font-size: clamp(15px, 1.6vw, 19px); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.box__label small { display: block; margin-top: 6px; text-align: center;
+  font-family: 'Rajdhani', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .2em; color: var(--gold); }
+
+.back { justify-self: center; font-size: 14px; letter-spacing: .12em; color: var(--ink-soft); text-decoration: none;
+  border-bottom: 1px solid rgba(184,138,46,.5); padding-bottom: 2px; }
+.back:hover, .back:focus-visible { color: var(--gold-lo); border-color: var(--gold); outline: none; }
+
+/* ---- menu: bottom middle, stays put while scrolling ---- */
+.menu {
+  position: fixed; z-index: 50; bottom: 22px; left: 0; right: 0; margin: 0 auto; width: fit-content;
+  display: flex; gap: 6px; padding: 8px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #3a3842, var(--graphite));
+  border: 1px solid var(--gold);
+  box-shadow: inset 0 0 0 3px rgba(0,0,0,.35), inset 0 0 0 4px rgba(227,189,98,.25),
+              0 12px 30px rgba(40,32,58,.35);
+}
+.menu a {
+  display: grid; place-items: center; width: 56px; height: 46px; border-radius: 999px;
+  color: #f4efe4; transition: color .25s ease, background .25s ease, transform .25s ease;
+}
+.menu svg { width: 26px; height: 26px; }
+/* the menu belongs to these pages only: it fades out as soon as a warp to the landing page starts */
+.menu { transition: opacity .25s ease; }
+body.is-leaving .menu { opacity: 0; pointer-events: none; }
+.menu a:hover, .menu a:focus-visible { color: var(--gold-hi); background: rgba(227,189,98,.10); outline: none; }
+.menu a[aria-current="page"] { color: var(--gold-hi); background: rgba(227,189,98,.16);
+  box-shadow: inset 0 0 0 1px rgba(227,189,98,.45); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 620px) { .menu a { width: 50px; } }
+
+/* ---- quick fade between pages (menu clicks) ---- */
+main { animation: pageIn .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(8px); } }
+body.page-out main { opacity: 0; transform: translateY(-6px); transition: opacity .2s ease, transform .2s ease; }
+@media (prefers-reduced-motion: reduce) { main { animation: none; } body.page-out main { transition: none; } }
+
+/* ---- a page with one large container (about, projects, contact) ---- */
+.box--page { min-height: max(360px, 58vh); }
+
+/* ---- fog between pages (js/fog.js): a page opened from the menu starts hidden under the fog ---- */
+html.fog-arriving::after {
+  content: ''; position: fixed; inset: 0; z-index: 40; pointer-events: none;
+  background: radial-gradient(130% 100% at 50% 45%, #e6e3eb 0%, #d3cfdc 60%, #c2bdcd 100%);
+}
