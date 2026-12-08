@@ -31,6 +31,13 @@
     };
   }
 
+  // the menu's colour on the last page (js/site.js saves it): if it differs here, it animates over (css/site.css)
+  try {
+    const was = sessionStorage.getItem('menu-theme'); sessionStorage.removeItem('menu-theme');
+    const now = root.dataset.menu || 'dark';
+    if ((was === 'dark' || was === 'light') && was !== now) root.classList.add('menu-from-' + was);
+  } catch (e) {}
+
   const easeOut = (x) => 1 - Math.pow(1 - x, 3);
   const easeInOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 

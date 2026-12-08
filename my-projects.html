@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="page-transition.js?v=2"></script>   <!-- warp back to the landing page -->
 <title>My Projects</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/cursor.css">
+<script src="js/cursor.js"></script>   <!-- custom cursors -->
 <script src="js/fog.js"></script>   <!-- fog between pages (menu clicks) -->
 </head>
 <body>
@@ -15,6 +18,8 @@
 <main>
   <section class="box box--page" aria-label="My Projects"><span class="box__label">My Projects</span><i class="box__glint" aria-hidden="true"></i></section>
 </main>
+
+<a class="back" href="landing-page.html" data-warp>Back to the landing page</a>   <!-- pinned top-left (css/site.css) -->
 
 <!-- bottom menu: the same on every page (icons drawn here, no icon library needed) -->
 <nav class="menu" aria-label="Main">

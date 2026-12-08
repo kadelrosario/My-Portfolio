@@ -1,0 +1,27 @@
+/* ===== Custom cursors: gold frame, blue crystal (cursors/*.svg) =====
+ * Linked in the <head> of every page, landing page included.
+ * The hotspot numbers after each url are the exact pixel that clicks (the arrow's tip, or the middle).
+ */
+:root {
+  --cursor-normal: url(../cursors/normal.svg) 3 2, auto;
+  --cursor-hover:  url(../cursors/pointer.svg) 4 2, pointer;    /* gloved hand: over links and buttons */
+  --cursor-click:  url(../cursors/click.svg) 3 2, pointer;      /* while the mouse button is held (js/cursor.js) */
+  --cursor-text:   url(../cursors/text.svg) 16 16, text;
+  --cursor-busy:   url(../cursors/busy.svg) 16 16, progress;
+  --cursor-drag:   url(../cursors/drag.svg) 3 2, grab;
+  --cursor-no:     url(../cursors/not-allowed.svg) 16 16, not-allowed;
+  --cursor-resize: url(../cursors/resize.svg) 16 16, nwse-resize;
+}
+html { cursor: var(--cursor-normal); }
+a[href], button, [role="button"], summary, label[for], select, .menu a { cursor: var(--cursor-hover); }
+input:not([type]), input[type="text"], input[type="email"], input[type="search"], input[type="tel"],
+input[type="url"], input[type="password"], input[type="number"], textarea, [contenteditable="true"] { cursor: var(--cursor-text); }
+[draggable="true"] { cursor: var(--cursor-drag); }
+:disabled, [aria-disabled="true"] { cursor: var(--cursor-no); }
+[aria-busy="true"], html.is-busy, html.is-busy * { cursor: var(--cursor-busy); }
+.resize-nwse { cursor: var(--cursor-resize); }
+
+/* mouse button held down: the crystal flashes (not over text fields or disabled things) */
+html.cursor-down, html.cursor-down *:not(input):not(textarea):not(:disabled) { cursor: var(--cursor-click); }
+/* ...but over a link or button the gloved hand stays */
+html.cursor-down :is(a[href], a[href] *, button, button *, [role="button"], [role="button"] *, summary, label[for], select) { cursor: var(--cursor-hover); }

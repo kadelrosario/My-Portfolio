@@ -1,20 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-menu="light">   <!-- light menu on this page (css/site.css) -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="page-transition.js?v=2"></script>   <!-- warp back to the landing page -->
 <title>About Me</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/cursor.css">
+<script src="js/cursor.js"></script>   <!-- custom cursors -->
 <script src="js/fog.js"></script>   <!-- fog between pages (menu clicks) -->
+<style>
+  /* About Me only: the same graphite as the bottom menu */
+  body { background: linear-gradient(180deg, #3a3842, var(--graphite)) fixed; }
+  .box { background: #f1f0f3; }   /* the container takes the homepage's porcelain */
+  /* icy-blue trim instead of gold on this page's containers */
+  .box {
+    border: 3px solid #5cc8ff;
+    box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 6px rgba(92,200,255,.7),
+                0 0 18px rgba(92,200,255,.6), 0 8px 24px rgba(0,0,0,.25);
+  }
+  .box::before, .box::after { border-color: #3fb8ff; border-width: 2.5px; width: 20px; height: 20px; top: 9px; left: 9px; }
+  .box::after { top: auto; left: auto; bottom: 9px; right: 9px; }
+  .box:hover, .box:focus-within {
+    border-color: #a8e4ff;
+    box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 6px rgba(92,200,255,.9),
+                0 0 34px rgba(110,210,255,.85), 0 8px 24px rgba(0,0,0,.28);
+  }
+  .box__glint {
+    inset: -3px; padding: 3px; border-radius: 7px;   /* covers the thicker outline */
+    background: conic-gradient(from var(--glint),
+      transparent 0 2%,  rgba(60,180,255,.85) 8%,  #bfeaff 13%, #ffffff 16%, #8fdcff 19%, rgba(60,180,255,.85) 24%, transparent 31%,
+      transparent 52%, rgba(60,180,255,.85) 58%, #bfeaff 63%, #ffffff 66%, #8fdcff 69%, rgba(60,180,255,.85) 74%, transparent 81%);
+    filter: drop-shadow(0 0 3px rgba(200,240,255,1)) drop-shadow(0 0 10px rgba(80,190,255,.95));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .box:hover .box__glint, .box:focus-within .box__glint { background: linear-gradient(#a8e4ff, #a8e4ff); }
+  }
+  /* hover: the outline glows bright and dims, slowly, instead of the running shimmer */
+  .box:hover .box__glint, .box:focus-within .box__glint { animation: none; opacity: 0; }
+  .box:hover, .box:focus-within { border-color: #5cc8ff; animation: heartbeat 3s ease-in-out infinite; }
+  @keyframes heartbeat {               /* 1.5s brightening, 1.5s dimming; the box stays still */
+    0%, 100% { border-color: #5cc8ff;
+      box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 6px rgba(92,200,255,.7), 0 0 18px rgba(92,200,255,.55), 0 8px 24px rgba(0,0,0,.28); }
+    50% { border-color: #c8eeff;
+      box-shadow: inset 0 0 0 3px #fff, inset 0 0 8px 6px rgba(120,215,255,.75), 0 0 38px 3px rgba(130,220,255,.75), 0 8px 24px rgba(0,0,0,.28); }
+  }
+  @media (prefers-reduced-motion: reduce) { .box:hover, .box:focus-within { animation: none; } }
+  /* ...and the menu's trim too */
+  [data-menu="light"] .menu {
+    border-color: #5cc8ff;
+    box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(92,200,255,.55),
+                0 0 14px rgba(92,200,255,.45), 0 12px 30px rgba(0,0,0,.45);
+  }
+  [data-menu="light"] .menu a:hover, [data-menu="light"] .menu a:focus-visible { color: #1f8fd6; background: rgba(92,200,255,.14); }
+  [data-menu="light"] .menu a[aria-current="page"] { color: #1f8fd6; background: rgba(92,200,255,.2); box-shadow: inset 0 0 0 1px rgba(63,184,255,.7); }
+</style>
 </head>
 <body>
 
 <main>
   <section class="box box--page" aria-label="About Me"><span class="box__label">About Me</span><i class="box__glint" aria-hidden="true"></i></section>
 </main>
+
+<a class="back" href="landing-page.html" data-warp>Back to the landing page</a>   <!-- pinned top-left (css/site.css) -->
 
 <!-- bottom menu: the same on every page (icons drawn here, no icon library needed) -->
 <nav class="menu" aria-label="Main">

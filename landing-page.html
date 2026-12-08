@@ -6,6 +6,8 @@
 <title>Arcane Ring Banner</title>
 <!-- warp transitions (shared with the homepage) -->
 <script src="page-transition.js?v=2"></script>
+<link rel="stylesheet" href="css/cursor.css">
+<script src="js/cursor.js"></script>   <!-- custom cursors -->
 <style>
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
   .banner { position: relative; width: 100%; height: 100vh; background: #000; }
@@ -123,7 +125,7 @@
   .zone  { font-size: calc(10.5 * var(--u)); color: #6f93a3; letter-spacing: .08em; margin-top: calc(2 * var(--u)); }
 
   .prompt {
-    margin-top: auto; padding: 0; border: 0; background: none; text-align: left; cursor: pointer;
+    margin-top: auto; padding: 0; border: 0; background: none; text-align: left; cursor: var(--cursor-hover, pointer);
     font: inherit; font-size: calc(13.5 * var(--u)); line-height: 1.35; font-weight: 500;
     color: #bfe9f7;
   }
@@ -159,7 +161,7 @@
   .switch {
     --w: calc(64 * var(--u)); --h: calc(28 * var(--u)); --k: calc(20 * var(--u)); --pad: calc(4 * var(--u));
     position: relative; display: block; margin: calc(10 * var(--u)) 0 calc(10 * var(--u));
-    width: var(--w); height: var(--h); padding: 0; cursor: pointer;
+    width: var(--w); height: var(--h); padding: 0; cursor: var(--cursor-hover, pointer);
     border-radius: 999px; border: 1px solid rgba(184,134,44,.75);
     background: linear-gradient(180deg, #0b2236, #050d17);
     box-shadow: inset 0 0 calc(10 * var(--u)) rgba(42,170,255,.45), 0 0 calc(12 * var(--u)) rgba(42,170,255,.35);
@@ -198,7 +200,7 @@
     /* inside the circle: centred on the ring (x 709.5), in its lower part */
     position: absolute; left: calc(709.5 * var(--f)); top: calc(686 * var(--f));
     transform: translate(-50%, -50%);
-    padding: 0; border: 0; background: none; cursor: pointer;
+    padding: 0; border: 0; background: none; cursor: var(--cursor-hover, pointer);
     pointer-events: auto;
     filter: drop-shadow(0 0 calc(12 * var(--f)) rgba(42,170,255,.35));
     transition: filter .3s ease, transform .3s ease;

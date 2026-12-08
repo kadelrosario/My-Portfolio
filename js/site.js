@@ -18,6 +18,7 @@
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       if (current) { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }   // already here
+      try { sessionStorage.setItem('menu-theme', document.documentElement.dataset.menu || 'dark'); } catch (e) {}   // js/fog.js
       if (reduce) { location.href = a.href; return; }
       if (window.MenuFog) { window.MenuFog.leave(a.href); return; }   // fog rolls in, then the next page
       document.body.classList.add('page-out');

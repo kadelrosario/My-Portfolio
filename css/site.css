@@ -23,7 +23,7 @@ body {
 main {
   width: min(1200px, 100% - 2 * var(--gutter));
   margin: 0 auto;
-  padding: clamp(40px, 8vh, 70px) 0 150px;   /* room at the bottom for the menu */
+  padding: clamp(64px, 9vh, 80px) 0 150px;   /* room at the top for the back link, at the bottom for the menu */
   display: grid; gap: 34px;
 }
 
@@ -65,7 +65,7 @@ main {
 }
 .box:hover .box__glint, .box:focus-within .box__glint {
   opacity: 1;
-  animation: glint 4s linear infinite;         /* one slow lap every 4s; restarts from the top on every hover */
+  animation: glint 7s linear infinite;         /* one slow lap every 7s; restarts from the top on every hover */
 }
 .box:hover, .box:focus-within {
   border-color: var(--gold-hi);
@@ -90,16 +90,27 @@ main {
 .box__label small { display: block; margin-top: 6px; text-align: center;
   font-family: 'Rajdhani', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .2em; color: var(--gold); }
 
-.back { justify-self: center; font-size: 14px; letter-spacing: .12em; color: var(--ink-soft); text-decoration: none;
-  border-bottom: 1px solid rgba(184,138,46,.5); padding-bottom: 2px; }
+/* "Back to the landing page": pinned to the top-left corner on every page but the landing page */
+.back {
+  position: fixed; z-index: 50; top: 22px; left: 26px;
+  font-size: 14px; letter-spacing: .12em; color: var(--ink-soft); text-decoration: none;
+  border-bottom: 1px solid rgba(184,138,46,.5); padding-bottom: 2px;
+  transition: color .25s ease, border-color .25s ease, opacity .25s ease;
+}
 .back:hover, .back:focus-visible { color: var(--gold-lo); border-color: var(--gold); outline: none; }
+body.is-leaving .back { opacity: 0; pointer-events: none; }
+/* on the dark pages (light menu) the link turns light so it still shows */
+[data-menu="light"] .back { color: #c9c4d3; border-color: rgba(92,200,255,.6); }
+[data-menu="light"] .back:hover, [data-menu="light"] .back:focus-visible { color: #a8e4ff; border-color: #5cc8ff; }
+@media (max-width: 620px) { .back { top: 14px; left: 16px; font-size: 13px; } }
 
 /* ---- menu: bottom middle, stays put while scrolling ---- */
 .menu {
   position: fixed; z-index: 50; bottom: 22px; left: 0; right: 0; margin: 0 auto; width: fit-content;
   display: flex; gap: 6px; padding: 8px 14px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #3a3842, var(--graphite));
+  background-color: var(--graphite);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));   /* soft top sheen */
   border: 1px solid var(--gold);
   box-shadow: inset 0 0 0 3px rgba(0,0,0,.35), inset 0 0 0 4px rgba(227,189,98,.25),
               0 12px 30px rgba(40,32,58,.35);
@@ -118,6 +129,39 @@ body.is-leaving .menu { opacity: 0; pointer-events: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (max-width: 620px) { .menu a { width: 50px; } }
+
+/* ---- light menu: <html data-menu="light"> (About Me) uses the homepage's porcelain, with dark icons ---- */
+[data-menu="light"] .menu {
+  background-color: #f1f0f3;
+  box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(184,138,46,.30), 0 12px 30px rgba(0,0,0,.45);
+}
+[data-menu="light"] .menu a { color: var(--ink); }
+[data-menu="light"] .menu a:hover, [data-menu="light"] .menu a:focus-visible { color: var(--gold-lo); background: rgba(184,138,46,.12); }
+[data-menu="light"] .menu a[aria-current="page"] { color: var(--gold-lo); background: rgba(184,138,46,.18);
+  box-shadow: inset 0 0 0 1px rgba(184,138,46,.55); }
+
+/* the menu changes colour: when the last page's menu was the other colour (js/fog.js sets the class),
+   it starts in that colour and melts into this page's one while the fog clears */
+html.menu-from-dark .menu  { animation: menuFromDark 1.3s cubic-bezier(.45,0,.2,1) .15s both; }
+html.menu-from-light .menu { animation: menuFromLight 1.3s cubic-bezier(.45,0,.2,1) .15s both; }
+html.menu-from-dark .menu a  { animation: iconFromDark 1.3s cubic-bezier(.45,0,.2,1) .15s both; }
+html.menu-from-light .menu a { animation: iconFromLight 1.3s cubic-bezier(.45,0,.2,1) .15s both; }
+@keyframes menuFromDark {
+  from { background-color: var(--graphite);
+         box-shadow: inset 0 0 0 3px rgba(0,0,0,.35), inset 0 0 0 4px rgba(227,189,98,.25), 0 12px 30px rgba(40,32,58,.35); }
+  45%  { box-shadow: inset 0 0 0 3px rgba(255,255,255,.4), inset 0 0 0 4px rgba(227,189,98,.6), 0 0 26px rgba(227,189,98,.55); }  /* a gold flash halfway */
+}
+@keyframes menuFromLight {
+  from { background-color: #f1f0f3;
+         box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(184,138,46,.30), 0 12px 30px rgba(0,0,0,.45); }
+  45%  { box-shadow: inset 0 0 0 3px rgba(255,255,255,.4), inset 0 0 0 4px rgba(227,189,98,.6), 0 0 26px rgba(227,189,98,.55); }
+}
+@keyframes iconFromDark  { from { color: #f4efe4; } }
+@keyframes iconFromLight { from { color: var(--ink); } }
+@media (prefers-reduced-motion: reduce) {
+  html.menu-from-dark .menu, html.menu-from-light .menu,
+  html.menu-from-dark .menu a, html.menu-from-light .menu a { animation: none; }
+}
 
 /* ---- quick fade between pages (menu clicks) ---- */
 main { animation: pageIn .45s cubic-bezier(.2,.7,.2,1) both; }

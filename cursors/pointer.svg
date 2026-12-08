@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+<defs>
+<linearGradient id="glove" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#d7e8f6"/><stop offset="1" stop-color="#93b6d4"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c6"/><stop offset=".45" stop-color="#d8ab52"/><stop offset="1" stop-color="#86601c"/></linearGradient>
+<radialGradient id="orb" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#f0fcff"/><stop offset=".45" stop-color="#43b8f2"/><stop offset="1" stop-color="#0a3a70"/></radialGradient>
+<filter id="halo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.3"/></filter>
+<path id="hand" d="M11 3 Q11 1 13 1 Q15 1 15 3 L15 11.5 Q16 10.5 17.5 11 Q18.5 10 20 10.8 Q21.2 10.4 22.2 11.6 Q23.5 12.3 23.3 14 L23 19.5 Q22.6 22 20.5 22.5 L12 22.5 Q9.8 22 9.5 19.5 L9.3 17.6 Q7 16.5 6.6 14.2 Q6.6 12.6 8.2 13 Q9.6 13.6 11 15 Z"/>
+</defs>
+<!-- an upright gloved hand, tipped so the finger points up-left; the fingertip is the click point (4,2) -->
+<g transform="translate(4 2) rotate(-30) translate(-13 -1)">
+  <use href="#hand" fill="#061a33" opacity=".6" filter="url(#halo)" transform="translate(.6 .8)"/>
+  <use href="#hand" fill="none" stroke="#38aef5" stroke-width="2.4" opacity=".55" filter="url(#halo)"/>
+  <use href="#hand" fill="url(#glove)" stroke="#557895" stroke-width=".8" stroke-linejoin="round"/>
+  <path d="M15 13.8 Q17 13.4 17.6 14.6 M17.5 12.3 Q19.6 12 20 13.6 M20.2 11.6 Q22 11.7 22.2 13.2" fill="none" stroke="#7d9cb8" stroke-width=".6" stroke-linecap="round"/>
+  <path d="M12.2 3 V9" stroke="#ffffff" stroke-width=".8" stroke-linecap="round" opacity=".8"/>
+  <path d="M9.2 21.6 L23.6 21.6 L24.3 26.6 Q16.5 28.8 8.5 26.6 Z" fill="url(#gold)" stroke="#86601c" stroke-width=".6" stroke-linejoin="round"/>
+  <ellipse cx="16.4" cy="24.4" rx="3.6" ry="2.1" fill="#0b2c52" stroke="#fff2c6" stroke-width=".6"/>
+  <circle cx="16.4" cy="24.4" r="1.5" fill="url(#orb)"/>
+</g>
+</svg>
