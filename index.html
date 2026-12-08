@@ -11,31 +11,204 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/marble-sky.css">   <!-- marble sky background -->
 <link rel="stylesheet" href="css/cursor.css">
 <script src="js/cursor.js"></script>   <!-- custom cursors -->
 <script src="js/fog.js"></script>   <!-- fog between pages (menu clicks) -->
 <style>
-  /* homepage layout (from the wireframe) */
-  .top { display: grid; grid-template-columns: clamp(160px, 22%, 240px) 1fr; gap: 26px; }
-  .box--photo   { aspect-ratio: 182 / 186; min-height: 0; }
-  .box--contact { min-height: 186px; }
-  .box--about   { min-height: 216px; }
-  .box--skills  { min-height: 108px; }
-  @media (max-width: 620px) {
-    .top { grid-template-columns: 1fr; }
-    .box--photo { width: 182px; justify-self: center; }
+  /* ===== Homepage: porcelain page with gold light (the About Me layout, in the homepage's colours) ===== */
+  :root { --gold-soft: rgba(184,138,46,.35); }
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+    background: radial-gradient(60% 45% at 78% 8%, rgba(227,189,98,.14), transparent 70%),
+                radial-gradient(50% 40% at 8% 60%, rgba(227,189,98,.07), transparent 70%);
+  }
+  main { gap: clamp(70px, 10vh, 110px); }
+
+  .kicker { margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+  .section-title {
+    margin: 0 0 28px; font-family: 'Cinzel', Georgia, serif; font-weight: 700;
+    font-size: clamp(24px, 2.8vw, 34px); letter-spacing: .06em; color: var(--ink);
+    display: flex; align-items: center; gap: 18px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold-soft), transparent); }
+  strong { color: var(--gold-lo); font-weight: 700; }
+
+  /* 1. hero: name, roles, contacts + a gold ring badge */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr); gap: clamp(30px, 5vw, 70px); align-items: center; padding-top: 10px; }
+  .hero h1 {
+    margin: 0; font-family: 'Cinzel', Georgia, serif; font-weight: 700; line-height: 1.05;
+    font-size: clamp(38px, 6vw, 76px); letter-spacing: .03em; color: var(--ink);
+  }
+  .hero h1 span { display: block; color: var(--gold); }
+  .roles { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 26px; padding: 0; list-style: none; }
+  .roles li {
+    padding: 6px 14px; border-radius: 999px; font-size: 16px; font-weight: 700; letter-spacing: .04em;
+    color: var(--gold-lo); border: 1px solid rgba(184,138,46,.55); background: linear-gradient(180deg, #fffaf0, #f7ecd2);
+  }
+  .contact { display: flex; flex-wrap: wrap; gap: 12px 26px; margin: 0; padding: 0; list-style: none; font-size: 17px; font-weight: 600; }
+  .contact li, .contact a { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; }
+  .contact svg { width: 19px; height: 19px; color: var(--gold); flex: none; }
+  .contact a { border-bottom: 1px solid var(--gold-soft); padding-bottom: 1px; transition: color .25s, border-color .25s; }
+  .contact a:hover, .contact a:focus-visible { color: var(--gold-lo); border-color: var(--gold); outline: none; }
+
+  .badge { position: relative; justify-self: center; width: min(100%, 300px); aspect-ratio: 1; display: grid; place-items: center; }
+  .badge::before, .badge::after { content: ''; position: absolute; border-radius: 50%; }
+  .badge::before { inset: 0; border: 2px solid var(--gold); background: radial-gradient(circle at 40% 35%, #ffffff, #f7f1e4 70%);
+    box-shadow: 0 0 24px rgba(227,189,98,.45), inset 0 0 24px rgba(227,189,98,.25), 0 14px 30px rgba(60,52,80,.12); animation: breathe 3s ease-in-out infinite; }
+  .badge::after { inset: 14px; border: 1px solid rgba(184,138,46,.55); }
+  .badge b { position: relative; font-family: 'Cinzel', Georgia, serif; font-size: clamp(56px, 7vw, 88px); letter-spacing: .06em; color: var(--gold-lo); text-shadow: 0 0 18px rgba(227,189,98,.45); }
+  .badge small { position: absolute; bottom: 22%; font-size: 13px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--ink-soft); }
+  @keyframes breathe { 50% { box-shadow: 0 0 46px rgba(227,189,98,.75), inset 0 0 32px rgba(227,189,98,.4), 0 14px 30px rgba(60,52,80,.12); border-color: var(--gold-hi); } }
+
+  /* 2. story: sticky heading left, text right */
+  .story { display: grid; grid-template-columns: minmax(180px, .8fr) minmax(0, 2fr); gap: clamp(24px, 5vw, 70px); }
+  .story header { align-self: start; position: sticky; top: 80px; }
+  .story header .section-title { margin: 0; display: block; font-size: clamp(20px, 2vw, 26px); line-height: 1.3; }
+  .story header .section-title::after { display: none; }
+  .story header p.note { margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+  .lead { margin: 0 0 22px; font-size: clamp(20px, 2vw, 26px); font-weight: 600; line-height: 1.45; color: var(--ink); }
+  .text { margin: 0; font-size: clamp(16px, 1.35vw, 18px); line-height: 1.75; color: var(--ink-soft); }
+  .text + .text { margin-top: 16px; }
+
+  /* 3. what I do: a services list; each row opens on hover (or click / tap) */
+  .services { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid rgba(184,138,46,.35); }
+  .svc { position: relative; border-top: 1px solid rgba(184,138,46,.35); }
+  .svc::before {                                 /* a gold line sweeps in along the top of the open row */
+    content: ''; position: absolute; left: 0; top: -1px; height: 1px; width: 0;
+    background: linear-gradient(90deg, var(--gold-hi), var(--gold)); transition: width .6s cubic-bezier(.2,.7,.2,1);
+  }
+  .svc__head {
+    display: flex; align-items: center; gap: clamp(14px, 2vw, 26px); width: 100%; padding: 22px 4px;
+    background: none; border: 0; text-align: left; font: inherit; color: var(--ink); cursor: var(--cursor-hover, pointer);
+  }
+  .svc__num { flex: none; width: 34px; font-size: 14px; font-weight: 700; letter-spacing: .14em; color: var(--gold); }
+  .svc__title {
+    flex: 1; font-size: clamp(20px, 2.4vw, 30px); font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    transition: color .3s ease, transform .4s cubic-bezier(.2,.7,.2,1);
+  }
+  .svc__plus { position: relative; flex: none; width: 18px; height: 18px; transition: transform .4s ease; }
+  .svc__plus::before, .svc__plus::after { content: ''; position: absolute; left: 0; top: 8px; width: 18px; height: 2px; background: var(--gold); border-radius: 2px; }
+  .svc__plus::after { transform: rotate(90deg); transition: transform .4s ease; }
+  .svc__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.2,.7,.2,1); }
+  .svc__body > div { overflow: hidden; }
+  .svc__body p {
+    margin: 0; padding: 0 4px 24px calc(34px + clamp(14px, 2vw, 26px) + 4px); max-width: 86ch;
+    font-size: clamp(16px, 1.35vw, 18px); line-height: 1.7; color: var(--ink-soft);
+    opacity: 0; transform: translateY(-6px); transition: opacity .4s ease .05s, transform .4s ease .05s;
+  }
+  /* open: on hover (mouse) or when clicked / tapped */
+  .svc.open .svc__body { grid-template-rows: 1fr; }
+  .svc.open .svc__body p { opacity: 1; transform: none; }
+  .svc.open::before { width: 100%; }
+  .svc.open .svc__title { color: var(--gold-lo); transform: translateX(6px); }
+  .svc.open .svc__plus::after { transform: rotate(0deg); }
+  @media (hover: hover) {
+    .svc:hover .svc__body { grid-template-rows: 1fr; }
+    .svc:hover .svc__body p { opacity: 1; transform: none; }
+    .svc:hover::before { width: 100%; }
+    .svc:hover .svc__title { color: var(--gold-lo); transform: translateX(6px); }
+    .svc:hover .svc__plus::after { transform: rotate(0deg); }
+  }
+  .svc__head:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    .svc::before, .svc__title, .svc__plus, .svc__plus::after, .svc__body, .svc__body p { transition: none; }
+  }
+
+  /* sections rise in as you scroll (script at the end) */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .badge { width: 200px; order: -1; }
+    .story { grid-template-columns: 1fr; }
+    .story header { position: static; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .badge::before { animation: none; }
+    .card { transition: none; }
   }
 </style>
 </head>
 <body>
 
 <main>
-  <section class="top">
-    <div class="box box--photo" aria-label="Photo"><span class="box__label">Photo</span><i class="box__glint" aria-hidden="true"></i></div>
-    <div class="box box--contact" aria-label="Name, LinkedIn and contacts"><span class="box__label">Name · LinkedIn · Contacts</span><i class="box__glint" aria-hidden="true"></i></div>
+  <!-- 1. who I am -->
+  <section class="hero" aria-labelledby="name">
+    <div>
+      <p class="kicker">Hello, I'm</p>
+      <h1 id="name">Karl Albert <span>del Rosario</span></h1>
+      <ul class="roles" aria-label="Roles">
+        <li>WordPress &amp; Web Developer</li>
+        <li>UI/UX Designer</li>
+        <li>Vibe Coder</li>
+      </ul>
+      <ul class="contact" aria-label="Contact">
+        <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>Calgary, AB</li>
+        <li><a href="mailto:karl_albert25@yahoo.com"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H4v.6l8 5.5 8-5.5V7h-.4z"/></svg>karl_albert25@yahoo.com</a></li>
+        <li><a href="https://www.linkedin.com/in/karl-albert-del-rosario-a00887201/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"/></svg>LinkedIn</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>English · Tagalog</li>
+      </ul>
+    </div>
+    <div class="badge" aria-hidden="true"><b>KA</b><small>Calgary · AB</small></div>
   </section>
-  <section class="box box--about" aria-label="About myself"><span class="box__label">About Myself</span><i class="box__glint" aria-hidden="true"></i></section>
-  <section class="box box--skills" aria-label="Skills"><span class="box__label">Skills</span><i class="box__glint" aria-hidden="true"></i></section>
+
+  <!-- 2. my story (cover letter) -->
+  <section class="story reveal" aria-labelledby="story-title">
+    <header>
+      <p class="kicker">My Story</p>
+      <h2 class="section-title" id="story-title">Websites that work for people and for business</h2>
+      <p class="note">Developer, designer and AI enthusiast, building on the web since 2023.</p>
+    </header>
+    <div>
+      <p class="lead">I build user-friendly websites from the first wireframe to the live site, combining development, design and a growing focus on AI.</p>
+      <p class="text">My work centres on <strong>WordPress</strong>: creating and maintaining sites, customizing layouts, building online stores with WooCommerce and Shopify, and connecting third-party services. Design is part of how I develop. I use <strong>Figma</strong> to plan layouts, build wireframes and map out user-friendly interfaces before I write any code, so the finished site is responsive, functional and visually consistent. Freelancing and my time at GachaCart Hobbies showed me how much a website matters to a business and to its customers.</p>
+      <p class="text">I also work closely with AI. I've applied <strong>Claude AI</strong> to live websites to add features and improve the experience, and I'm a <strong>vibe coder</strong>: I build with <strong>Claude Code</strong>, which is how this portfolio was made. On Meta-related AI projects, I evaluate AI chatbot responses in Tagalog for accuracy, relevance, tone and conversational quality. That work sharpened my analytical thinking and my eye for errors, and it carries straight into website testing, troubleshooting and quality assurance.</p>
+      <p class="text">Through the <strong>Canada Digital Adoption Program</strong>, I helped small businesses explore e-commerce, strengthen their online presence and adopt digital tools. Because of that, I approach every project from both the technical side and the business side.</p>
+    </div>
+  </section>
+
+  <!-- 3. what I do -->
+  <section class="reveal" aria-labelledby="do-title">
+    <h2 class="section-title" id="do-title">What I Do</h2>
+    <!-- services: hover (or click / tap) a row to read more -->
+    <ol class="services">
+      <li class="svc">
+        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-1"><span class="svc__num">01</span><span class="svc__title">Web Development</span><span class="svc__plus" aria-hidden="true"></span></button>
+        <div class="svc__body" id="svc-1"><div><p>I build responsive, fast and accessible websites with HTML, CSS, Sass and JavaScript, so your site looks sharp and works smoothly on every screen, from phones to wide monitors.</p></div></div>
+      </li>
+      <li class="svc">
+        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-2"><span class="svc__num">02</span><span class="svc__title">WordPress Development</span><span class="svc__plus" aria-hidden="true"></span></button>
+        <div class="svc__body" id="svc-2"><div><p>Custom WordPress sites built with Elementor or Divi, with tailored themes and layouts, and a content system you can update yourself without touching code.</p></div></div>
+      </li>
+      <li class="svc">
+        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-3"><span class="svc__num">03</span><span class="svc__title">E-commerce Solutions</span><span class="svc__plus" aria-hidden="true"></span></button>
+        <div class="svc__body" id="svc-3"><div><p>Online stores on WooCommerce and Shopify, from product setup and payments to launch, plus guidance for small businesses taking their first steps into selling online.</p></div></div>
+      </li>
+      <li class="svc">
+        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-4"><span class="svc__num">04</span><span class="svc__title">UI / UX Design</span><span class="svc__plus" aria-hidden="true"></span></button>
+        <div class="svc__body" id="svc-4"><div><p>Great websites start with the user. I plan layouts, wireframes and interfaces in Figma before development, so every page is clear, consistent and easy to use.</p></div></div>
+      </li>
+      <li class="svc">
+        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-5"><span class="svc__num">05</span><span class="svc__title">AI Integration &amp; Vibe Coding</span><span class="svc__plus" aria-hidden="true"></span></button>
+        <div class="svc__body" id="svc-5"><div><p>I build quickly with Claude Code and add AI-powered features to live websites with Claude AI, turning ideas into working tools that make your site smarter and more helpful.</p></div></div>
+      </li>
+      <li class="svc">
+        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-6"><span class="svc__num">06</span><span class="svc__title">SEO &amp; Integrations</span><span class="svc__plus" aria-hidden="true"></span></button>
+        <div class="svc__body" id="svc-6"><div><p>Search-friendly structure and content so people can find you, plus connections to the third-party services your business relies on, like payments, forms, analytics and marketing tools.</p></div></div>
+      </li>
+      <li class="svc">
+        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-7"><span class="svc__num">07</span><span class="svc__title">Maintenance &amp; Troubleshooting</span><span class="svc__plus" aria-hidden="true"></span></button>
+        <div class="svc__body" id="svc-7"><div><p>Keeping your site healthy after launch: updates, fixes for layout and performance issues, and quick, careful troubleshooting when something breaks.</p></div></div>
+      </li>
+      <li class="svc">
+        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-8"><span class="svc__num">08</span><span class="svc__title">AI Quality &amp; Data Annotation</span><span class="svc__plus" aria-hidden="true"></span></button>
+        <div class="svc__body" id="svc-8"><div><p>Reviewing AI chatbot responses for accuracy, tone and intent in English and Tagalog, and labelling text, image, audio and video data so AI models learn from clean, reliable examples.</p></div></div>
+      </li>
+    </ol>
+  </section>
 </main>
 
 <a class="back" href="landing-page.html" data-warp>Back to the landing page</a>   <!-- pinned top-left (css/site.css) -->
@@ -60,5 +233,27 @@
   </a>
 </nav>
 <script src="js/site.js"></script>
+<script src="js/gold-dust.js"></script>   <!-- gold dust in the sky -->
+<script>
+  // services list: click / tap a row to open or close it
+  for (const btn of document.querySelectorAll('.svc__head')) {
+    btn.addEventListener('click', () => {
+      const open = btn.closest('.svc').classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  }
+
+  // sections rise in as they scroll into view
+  (() => {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach((el) => el.classList.add('in')); return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+    els.forEach((el) => io.observe(el));
+  })();
+</script>
 </body>
 </html>

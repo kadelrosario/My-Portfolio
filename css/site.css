@@ -92,17 +92,18 @@ main {
 
 /* "Back to the landing page": pinned to the top-left corner on every page but the landing page */
 .back {
-  position: fixed; z-index: 50; top: 22px; left: 26px;
+  position: fixed; z-index: 50; top: 16px; left: 18px;
   font-size: 14px; letter-spacing: .12em; color: var(--ink-soft); text-decoration: none;
-  border-bottom: 1px solid rgba(184,138,46,.5); padding-bottom: 2px;
+  border-bottom: 1px solid rgba(184,138,46,.5); padding: 6px 12px 5px; border-radius: 6px 6px 0 0;
+  background: rgba(241,240,243,.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);   /* stays readable over content */
   transition: color .25s ease, border-color .25s ease, opacity .25s ease;
 }
 .back:hover, .back:focus-visible { color: var(--gold-lo); border-color: var(--gold); outline: none; }
 body.is-leaving .back { opacity: 0; pointer-events: none; }
 /* on the dark pages (light menu) the link turns light so it still shows */
-[data-menu="light"] .back { color: #c9c4d3; border-color: rgba(92,200,255,.6); }
+[data-menu="light"] .back { color: #c9c4d3; border-color: rgba(92,200,255,.6); background: rgba(44,42,51,.8); }
 [data-menu="light"] .back:hover, [data-menu="light"] .back:focus-visible { color: #a8e4ff; border-color: #5cc8ff; }
-@media (max-width: 620px) { .back { top: 14px; left: 16px; font-size: 13px; } }
+@media (max-width: 620px) { .back { top: 10px; left: 10px; font-size: 13px; } }
 
 /* ---- menu: bottom middle, stays put while scrolling ---- */
 .menu {

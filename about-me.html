@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="page-transition.js?v=2"></script>   <!-- warp back to the landing page -->
-<title>About Me</title>
+<title>About Me · Karl Albert del Rosario</title>
+<meta name="description" content="Karl Albert del Rosario: WordPress and web developer, UI/UX designer and vibe coder in Calgary, AB.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
@@ -13,56 +14,271 @@
 <script src="js/cursor.js"></script>   <!-- custom cursors -->
 <script src="js/fog.js"></script>   <!-- fog between pages (menu clicks) -->
 <style>
-  /* About Me only: the same graphite as the bottom menu */
-  body { background: linear-gradient(180deg, #3a3842, var(--graphite)) fixed; }
-  .box { background: #f1f0f3; }   /* the container takes the homepage's porcelain */
-  /* icy-blue trim instead of gold on this page's containers */
-  .box {
-    border: 3px solid #5cc8ff;
-    box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 6px rgba(92,200,255,.7),
-                0 0 18px rgba(92,200,255,.6), 0 8px 24px rgba(0,0,0,.25);
+  /* ===== About Me: graphite page, porcelain cards, icy-blue light ===== */
+  :root {
+    --ice: #5cc8ff; --ice-hi: #c8eeff; --ice-deep: #1f8fd6; --ice-soft: rgba(92,200,255,.35);
+    --on-dark: #ecebf1; --on-dark-soft: #b5b0c2; --porcelain: #f1f0f3;
   }
-  .box::before, .box::after { border-color: #3fb8ff; border-width: 2.5px; width: 20px; height: 20px; top: 9px; left: 9px; }
-  .box::after { top: auto; left: auto; bottom: 9px; right: 9px; }
-  .box:hover, .box:focus-within {
-    border-color: #a8e4ff;
-    box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 6px rgba(92,200,255,.9),
-                0 0 34px rgba(110,210,255,.85), 0 8px 24px rgba(0,0,0,.28);
+  body { color: var(--on-dark); }   /* background: css/frost-sky.css */
+  /* a faint icy glow behind the top of the page */
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+    background: radial-gradient(60% 45% at 78% 8%, rgba(92,200,255,.10), transparent 70%),
+                radial-gradient(50% 40% at 8% 60%, rgba(92,200,255,.05), transparent 70%);
   }
-  .box__glint {
-    inset: -3px; padding: 3px; border-radius: 7px;   /* covers the thicker outline */
-    background: conic-gradient(from var(--glint),
-      transparent 0 2%,  rgba(60,180,255,.85) 8%,  #bfeaff 13%, #ffffff 16%, #8fdcff 19%, rgba(60,180,255,.85) 24%, transparent 31%,
-      transparent 52%, rgba(60,180,255,.85) 58%, #bfeaff 63%, #ffffff 66%, #8fdcff 69%, rgba(60,180,255,.85) 74%, transparent 81%);
-    filter: drop-shadow(0 0 3px rgba(200,240,255,1)) drop-shadow(0 0 10px rgba(80,190,255,.95));
+  main { gap: clamp(70px, 10vh, 110px); }
+
+  /* menu: icy trim on this page */
+  [data-menu="light"] .menu {
+    border-color: var(--ice);
+    box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(92,200,255,.55), 0 0 14px rgba(92,200,255,.45), 0 12px 30px rgba(0,0,0,.45);
+  }
+  [data-menu="light"] .menu a:hover, [data-menu="light"] .menu a:focus-visible { color: var(--ice-deep); background: rgba(92,200,255,.14); }
+  [data-menu="light"] .menu a[aria-current="page"] { color: var(--ice-deep); background: rgba(92,200,255,.2); box-shadow: inset 0 0 0 1px rgba(63,184,255,.7); }
+
+  /* ---- shared bits ---- */
+  .kicker { margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--ice); }
+  .section-title {
+    margin: 0 0 28px; font-family: 'Cinzel', Georgia, serif; font-weight: 700;
+    font-size: clamp(24px, 2.8vw, 34px); letter-spacing: .06em; color: var(--on-dark);
+    display: flex; align-items: center; gap: 18px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--ice-soft), transparent); }
+  strong { color: var(--ice-hi); font-weight: 700; }
+
+  /* ---- page title ---- */
+  .page-head { text-align: center; padding-top: 10px; margin-bottom: calc(-1 * clamp(20px, 4vh, 50px)); }
+  .page-head h1 {
+    margin: 0; font-family: 'Cinzel', Georgia, serif; font-weight: 700; line-height: 1.1;
+    font-size: clamp(40px, 6vw, 72px); letter-spacing: .08em; color: var(--on-dark);
+    text-shadow: 0 0 30px rgba(92,200,255,.3);
+  }
+  .page-head__line {
+    display: block; width: min(320px, 60%); height: 1px; margin: 18px auto 0;
+    background: linear-gradient(90deg, transparent, var(--ice), transparent); box-shadow: 0 0 10px rgba(92,200,255,.6);
+  }
+  .page-head__contact { justify-content: center; margin-top: 22px; }
+
+  /* ---- 1. hero: name, roles, contacts ---- */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr); gap: clamp(30px, 5vw, 70px); align-items: center; padding-top: 10px; }
+  .hero h1 {
+    margin: 0; font-family: 'Cinzel', Georgia, serif; font-weight: 700; line-height: 1.05;
+    font-size: clamp(38px, 6vw, 76px); letter-spacing: .03em; color: var(--on-dark);
+    text-shadow: 0 0 30px rgba(92,200,255,.25);
+  }
+  .hero h1 span { display: block; color: var(--ice-hi); }
+  .roles { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 26px; padding: 0; list-style: none; }
+  .roles li {
+    padding: 6px 14px; border-radius: 999px; font-size: 16px; font-weight: 700; letter-spacing: .04em;
+    color: var(--ice-hi); border: 1px solid var(--ice-soft); background: rgba(92,200,255,.07);
+  }
+  .contact { display: flex; flex-wrap: wrap; gap: 12px 26px; margin: 0; padding: 0; list-style: none; font-size: 17px; font-weight: 600; }
+  .contact li, .contact a { display: inline-flex; align-items: center; gap: 9px; color: var(--on-dark); text-decoration: none; }
+  .contact svg { width: 19px; height: 19px; color: var(--ice); flex: none; }
+  .contact a { border-bottom: 1px solid var(--ice-soft); padding-bottom: 1px; transition: color .25s, border-color .25s; }
+  .contact a:hover, .contact a:focus-visible { color: var(--ice-hi); border-color: var(--ice); outline: none; }
+
+  /* the hero's glowing badge: an icy ring with the initials */
+  .badge { position: relative; justify-self: center; width: min(100%, 300px); aspect-ratio: 1; display: grid; place-items: center; }
+  .badge::before, .badge::after { content: ''; position: absolute; border-radius: 50%; }
+  .badge::before { inset: 0; border: 2px solid var(--ice); box-shadow: 0 0 24px rgba(92,200,255,.55), inset 0 0 24px rgba(92,200,255,.35); animation: breathe 3s ease-in-out infinite; }
+  .badge::after { inset: 14px; border: 1px solid rgba(184,138,46,.7); }
+  .badge b { font-family: 'Cinzel', Georgia, serif; font-size: clamp(56px, 7vw, 88px); letter-spacing: .06em; color: var(--ice-hi); text-shadow: 0 0 22px rgba(92,200,255,.6); }
+  .badge small { position: absolute; bottom: 22%; font-size: 13px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--on-dark-soft); }
+  @keyframes breathe { 50% { box-shadow: 0 0 46px rgba(130,220,255,.8), inset 0 0 34px rgba(130,220,255,.5); border-color: var(--ice-hi); } }
+
+  /* ---- 2. story: sticky heading on the left, text on the right ---- */
+  .story { display: grid; grid-template-columns: minmax(180px, .8fr) minmax(0, 2fr); gap: clamp(24px, 5vw, 70px); }
+  .story header { align-self: start; position: sticky; top: 80px; }
+  .story header .section-title { margin: 0; display: block; font-size: clamp(20px, 2vw, 26px); line-height: 1.3; }
+  .story header .section-title::after { display: none; }
+  .story header p.note { margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: var(--on-dark-soft); }
+  .lead { margin: 0 0 22px; font-size: clamp(20px, 2vw, 26px); font-weight: 600; line-height: 1.45; color: var(--on-dark); }
+  .text { margin: 0; font-size: clamp(16px, 1.35vw, 18px); line-height: 1.75; color: var(--on-dark-soft); }
+  .text + .text { margin-top: 16px; }
+
+  /* ---- 3. what I do: porcelain cards with an icy top edge ---- */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; }
+  .card {
+    position: relative; padding: 28px 26px 26px; border-radius: 10px; background: var(--porcelain); color: var(--ink);
+    border: 1px solid rgba(92,200,255,.5); border-top: 4px solid var(--ice);
+    box-shadow: 0 0 0 rgba(92,200,255,0), 0 14px 30px rgba(0,0,0,.3);
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 0 30px rgba(92,200,255,.45), 0 18px 34px rgba(0,0,0,.35); }
+  .card svg { width: 34px; height: 34px; color: var(--ice-deep); }
+  .card h3 { margin: 12px 0 8px; font-size: 21px; font-weight: 700; letter-spacing: .03em; color: var(--ink); }
+  .card p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink-soft); }
+
+  /* ---- 4. skills: groups of icy chips ---- */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 34px; }
+  .skills h3 { margin: 0 0 12px; font-size: 14px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--on-dark-soft); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .tags li {
+    padding: 5px 13px; border-radius: 999px; font-size: 16px; font-weight: 600; color: var(--on-dark);
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.16); transition: border-color .25s, background .25s, color .25s;
+  }
+  .tags li:hover { border-color: var(--ice); color: var(--ice-hi); background: rgba(92,200,255,.1); }
+  .tags li.key { color: #10324a; background: linear-gradient(180deg, #d9f3ff, #9fdcfb); border-color: var(--ice-hi); box-shadow: 0 0 12px rgba(92,200,255,.35); }
+
+  /* ---- 5. experience: a glowing timeline ---- */
+  .timeline { margin: 0; padding: 0; list-style: none; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--ice), rgba(92,200,255,.08)); }
+  .timeline li { position: relative; display: grid; grid-template-columns: 150px 1fr; gap: 6px 26px; padding: 0 0 34px 40px; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before {
+    content: ''; position: absolute; left: 1px; top: 4px; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--graphite); border: 2px solid var(--ice); box-shadow: 0 0 10px rgba(92,200,255,.8);
+  }
+  .when { font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ice); padding-top: 2px; }
+  .timeline h3 { margin: 0 0 3px; font-size: 20px; font-weight: 700; color: var(--on-dark); }
+  .where { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--ice-hi); opacity: .85; }
+  .what { margin: 0; font-size: 16px; line-height: 1.65; color: var(--on-dark-soft); }
+
+  /* ---- 6. education + what I bring ---- */
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(30px, 5vw, 60px); }
+  .pair .section-title { font-size: clamp(20px, 2.2vw, 26px); margin-bottom: 20px; }
+  .list { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+  .list b { display: block; font-size: 18px; color: var(--on-dark); }
+  .list span { font-size: 15px; font-weight: 600; color: var(--on-dark-soft); }
+  .bring li { display: flex; gap: 12px; align-items: baseline; font-size: 17px; line-height: 1.5; color: var(--on-dark); }
+  .bring li::before { content: '◆'; font-size: 11px; color: var(--ice); transform: translateY(-2px); text-shadow: 0 0 8px var(--ice); }
+
+  /* ---- 7. call to action ---- */
+  .cta {
+    text-align: center; padding: clamp(34px, 5vw, 54px) 24px; border-radius: 14px;
+    background: radial-gradient(120% 140% at 50% 0%, rgba(92,200,255,.16), rgba(92,200,255,.03) 70%);
+    border: 1px solid var(--ice-soft);
+  }
+  .cta h2 { margin: 0 0 10px; font-family: 'Cinzel', Georgia, serif; font-size: clamp(24px, 3vw, 36px); letter-spacing: .05em; color: var(--on-dark); }
+  .cta p { margin: 0 auto 24px; max-width: 56ch; font-size: 17px; line-height: 1.6; color: var(--on-dark-soft); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 28px; border-radius: 999px;
+    font-size: 17px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+    color: #0d2a40; background: linear-gradient(180deg, #e2f6ff, #8fd6fb); border: 1px solid var(--ice-hi);
+    box-shadow: 0 0 18px rgba(92,200,255,.45); transition: box-shadow .3s ease, transform .3s ease;
+  }
+  .btn:hover, .btn:focus-visible { box-shadow: 0 0 34px rgba(130,220,255,.8); transform: translateY(-2px); outline: none; }
+
+  /* ---- sections rise in as you scroll (js below) ---- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .badge { width: 200px; order: -1; }
+    .story { grid-template-columns: 1fr; }
+    .story header { position: static; }
+    .timeline li { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .box:hover .box__glint, .box:focus-within .box__glint { background: linear-gradient(#a8e4ff, #a8e4ff); }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .badge::before { animation: none; }
+    .card, .btn { transition: none; }
   }
-  /* hover: the outline glows bright and dims, slowly, instead of the running shimmer */
-  .box:hover .box__glint, .box:focus-within .box__glint { animation: none; opacity: 0; }
-  .box:hover, .box:focus-within { border-color: #5cc8ff; animation: heartbeat 3s ease-in-out infinite; }
-  @keyframes heartbeat {               /* 1.5s brightening, 1.5s dimming; the box stays still */
-    0%, 100% { border-color: #5cc8ff;
-      box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 6px rgba(92,200,255,.7), 0 0 18px rgba(92,200,255,.55), 0 8px 24px rgba(0,0,0,.28); }
-    50% { border-color: #c8eeff;
-      box-shadow: inset 0 0 0 3px #fff, inset 0 0 8px 6px rgba(120,215,255,.75), 0 0 38px 3px rgba(130,220,255,.75), 0 8px 24px rgba(0,0,0,.28); }
-  }
-  @media (prefers-reduced-motion: reduce) { .box:hover, .box:focus-within { animation: none; } }
-  /* ...and the menu's trim too */
-  [data-menu="light"] .menu {
-    border-color: #5cc8ff;
-    box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(92,200,255,.55),
-                0 0 14px rgba(92,200,255,.45), 0 12px 30px rgba(0,0,0,.45);
-  }
-  [data-menu="light"] .menu a:hover, [data-menu="light"] .menu a:focus-visible { color: #1f8fd6; background: rgba(92,200,255,.14); }
-  [data-menu="light"] .menu a[aria-current="page"] { color: #1f8fd6; background: rgba(92,200,255,.2); box-shadow: inset 0 0 0 1px rgba(63,184,255,.7); }
 </style>
+<link rel="stylesheet" href="css/frost-sky.css">   <!-- clean graphite background -->
 </head>
 <body>
 
 <main>
-  <section class="box box--page" aria-label="About Me"><span class="box__label">About Me</span><i class="box__glint" aria-hidden="true"></i></section>
+  <!-- page title -->
+  <header class="page-head">
+    <h1>About Me</h1>
+    <span class="page-head__line" aria-hidden="true"></span>
+    <ul class="contact page-head__contact" aria-label="Contact">
+      <li><a href="https://www.linkedin.com/in/karl-albert-del-rosario-a00887201/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"/></svg>LinkedIn</a></li>
+      <li><a href="mailto:karl_albert25@yahoo.com"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H4v.6l8 5.5 8-5.5V7h-.4z"/></svg>karl_albert25@yahoo.com</a></li>
+    </ul>
+  </header>
+
+  <!-- 4. skills -->
+  <section class="reveal" aria-labelledby="skills-title">
+    <h2 class="section-title" id="skills-title">Skills</h2>
+    <div class="skills">
+      <div><h3>Web Development</h3><ul class="tags"><li>HTML</li><li>CSS</li><li>Sass / SCSS</li><li>JavaScript</li></ul></div>
+      <div><h3>CMS &amp; E-commerce</h3><ul class="tags"><li class="key">WordPress</li><li>WooCommerce</li><li>Elementor</li><li>Divi</li><li>Shopify</li></ul></div>
+      <div><h3>Design</h3><ul class="tags"><li class="key">Figma</li><li>UI/UX Design</li><li>Responsive Design</li><li>Photoshop</li><li>Canva</li></ul></div>
+      <div><h3>AI &amp; Vibe Coding</h3><ul class="tags"><li class="key">Claude Code</li><li>Claude AI</li><li>AI-Powered Integrations</li><li>AI Chatbot Evaluation</li><li>Data Annotation</li></ul></div>
+      <div><h3>Web Operations</h3><ul class="tags"><li>SEO</li><li>Troubleshooting</li><li>Third-Party Integrations</li><li>Website Maintenance</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 5. experience (resume) -->
+  <section class="reveal" aria-labelledby="exp-title">
+    <h2 class="section-title" id="exp-title">Experience</h2>
+    <ol class="timeline">
+      <li>
+        <span class="when">2025 – Present</span>
+        <div>
+          <h3>Data Labeling Analyst II</h3>
+          <p class="where">Meta, via Tundra Technical Solutions (2026 – present) and TEKsystems (2025 – 2026) · Remote</p>
+          <p class="what">Evaluate AI chatbot responses in Tagalog for accuracy, relevance, tone, intent and cultural context, and flag errors and quality gaps.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2023 – Present</span>
+        <div>
+          <h3>WordPress / Web Developer</h3>
+          <p class="where">Freelance · Calgary, AB</p>
+          <p class="what">Design, build and maintain responsive websites and WooCommerce stores, customize themes and layouts, and fix layout and performance issues.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2024 – 2025</span>
+        <div>
+          <h3>Data Annotator</h3>
+          <p class="where">Data Annotation · Remote</p>
+          <p class="what">Annotated text, image, audio and video datasets, and wrote custom scripts and automated checks to improve accuracy and efficiency.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2023 – 2024</span>
+        <div>
+          <h3>E-commerce Advisory Support</h3>
+          <p class="where">Canada Digital Adoption Program, Mosaic · Calgary, AB</p>
+          <p class="what">Guided small businesses through the Grow Your Business Online program and helped launch and improve their e-commerce sites.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2023</span>
+        <div>
+          <h3>Full Stack E-commerce Developer</h3>
+          <p class="where">GachaCart Hobbies Corp · Calgary, AB</p>
+          <p class="what">Worked with clients on their business goals and audience, and delivered tailored e-commerce solutions.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 6. education and strengths -->
+  <section class="pair reveal" aria-label="Education and strengths">
+    <div>
+      <h2 class="section-title">Education</h2>
+      <ul class="list">
+        <li><b>Diploma, Web Design &amp; Development</b><span>ABM College, Calgary · 2023</span></li>
+        <li><b>BSc in Information Technology</b><span>Bicol University, Philippines · 2017</span></li>
+        <li><b>Languages</b><span>Tagalog (native) · English (professional)</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="section-title">What I Bring</h2>
+      <ul class="list bring">
+        <li>Analytical thinking and a sharp eye for detail</li>
+        <li>Testing, troubleshooting and quality assurance</li>
+        <li>Both a technical and a business perspective</li>
+        <li>Hands-on AI expertise, from building to evaluating</li>
+        <li>Always learning new tools and technologies</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. call to action -->
+  <section class="cta reveal" aria-labelledby="cta-title">
+    <h2 id="cta-title">Let's build something together</h2>
+    <p>Whether you need a new website, an online store or a fresh idea brought to life with AI, I'd love to hear about it.</p>
+    <a class="btn" href="contact-me.html">Contact Me →</a>
+  </section>
 </main>
 
 <a class="back" href="landing-page.html" data-warp>Back to the landing page</a>   <!-- pinned top-left (css/site.css) -->
@@ -87,5 +303,18 @@
   </a>
 </nav>
 <script src="js/site.js"></script>
+<script>
+  // sections rise in as they scroll into view
+  (() => {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach((el) => el.classList.add('in')); return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+    els.forEach((el) => io.observe(el));
+  })();
+</script>
 </body>
 </html>

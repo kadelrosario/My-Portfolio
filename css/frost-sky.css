@@ -1,0 +1,20 @@
+/* ===== Clean graphite background (About Me, Contact Me) =====
+ * Calm and minimal: a smooth graphite gradient, a soft icy glow from above,
+ * and a faint diamond pattern that fades away toward the middle of the page.
+ * Use: <link rel="stylesheet" href="css/frost-sky.css"> after the page's own styles.
+ */
+body {
+  background:
+    radial-gradient(70% 45% at 50% -8%, rgba(92,200,255,.16), transparent 70%),
+    radial-gradient(45% 35% at 100% 100%, rgba(92,200,255,.07), transparent 70%),
+    linear-gradient(180deg, #37353f 0%, #2b2931 55%, #232129 100%);
+  background-attachment: fixed;
+}
+/* the diamond pattern: thin lines with a tiny icy point at each crossing */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 0 56 28 28 56 0 28Z' fill='none' stroke='%23ffffff' stroke-opacity='.05' stroke-width='1'/%3E%3Ccircle cx='28' cy='0' r='1.2' fill='%235cc8ff' fill-opacity='.35'/%3E%3Ccircle cx='28' cy='56' r='1.2' fill='%235cc8ff' fill-opacity='.35'/%3E%3Ccircle cx='0' cy='28' r='1.2' fill='%235cc8ff' fill-opacity='.35'/%3E%3Ccircle cx='56' cy='28' r='1.2' fill='%235cc8ff' fill-opacity='.35'/%3E%3C/svg%3E");
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 35%, #000 90%);
+          mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 35%, #000 90%);
+}
