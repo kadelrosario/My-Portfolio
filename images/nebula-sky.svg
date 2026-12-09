@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <!-- Nebula sky: the night twin of the homepage's marble sky (images/marble-sky.svg), same shapes in a
+       violet, blue and gold palette. A swirling vortex of glowing wisps with a warm portal light at its
+       heart, cyan and gold threads, violet clouds rolling below and faint cyan marble veins at the edges.
+       Used by css/nebula-sky.css. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1840"/>
+      <stop offset=".5" stop-color="#16132f"/>
+      <stop offset="1" stop-color="#1d1636"/>
+    </linearGradient>
+    <!-- warm portal light at the heart of the vortex -->
+    <radialGradient id="portal" cx=".5" cy=".07" r=".42">
+      <stop offset="0" stop-color="#fffaf0" stop-opacity=".85"/>
+      <stop offset=".14" stop-color="#ffe3a8" stop-opacity=".45"/>
+      <stop offset=".5" stop-color="#b67cff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#b67cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blueGlow" cx=".88" cy=".2" r=".5">
+      <stop offset="0" stop-color="#3f8cff" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#3f8cff" stop-opacity="0"/>
+    </radialGradient>
+    <!-- calm, darker middle so the page's light text reads clearly -->
+    <radialGradient id="calm" cx=".5" cy=".55" r=".55">
+      <stop offset="0" stop-color="#0d0b1e" stop-opacity=".62"/>
+      <stop offset=".6" stop-color="#0d0b1e" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#0d0b1e" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- bends the smooth rings into wispy, wind-blown streaks (same as the homepage) -->
+    <filter id="wisp" x="-10%" y="-30%" width="120%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0035 0.018" numOctaves="3" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="120" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="4.5"/>
+    </filter>
+    <filter id="wispSoft" x="-10%" y="-30%" width="120%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.003 0.012" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="160" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="14"/>
+    </filter>
+    <filter id="thread" x="-10%" y="-30%" width="120%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0035 0.018" numOctaves="3" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="120" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="3.5" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="g"/><feMergeNode in="d"/></feMerge>
+    </filter>
+
+    <!-- billowing clouds from noise: violet bodies with a blue-lit top -->
+    <filter id="clouds" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="5" seed="21"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .46   0 0 0 0 .36   0 0 0 0 .82   1.6 0 0 0 -0.55"/>
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <filter id="cloudShade" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="5" seed="21"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .05   0 0 0 0 .04   0 0 0 0 .14   -1.4 0 0 0 .9"/>
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+
+    <!-- fine cyan marble veins -->
+    <filter id="veins" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="turbulence" baseFrequency="0.0022 0.006" numOctaves="4" seed="8" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="a"/>
+      <feComponentTransfer in="a" result="line">
+        <feFuncA type="table" tableValues="0 0 .95 0 0 0 0 0 0 0 0 0 0 0 0 0"/>
+      </feComponentTransfer>
+      <feFlood flood-color="#5cc8ff"/>
+      <feComposite in2="line" operator="in"/>
+    </filter>
+
+    <!-- a few stars, fewer lower down -->
+    <filter id="stars" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="1" seed="17"/>
+      <feColorMatrix values="0 0 0 0 .92  0 0 0 0 .95  0 0 0 0 1  0 0 0 11 -7.9"/>
+    </filter>
+
+    <linearGradient id="fadeDown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="lower"><rect width="1600" height="1000" fill="url(#fadeDown)"/></mask>
+    <linearGradient id="fadeUp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="upper"><rect width="1600" height="1000" fill="url(#fadeUp)"/></mask>
+    <radialGradient id="edgesG" cx=".5" cy=".45" r=".75">
+      <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+    </radialGradient>
+    <mask id="edges"><rect width="1600" height="1000" fill="url(#edgesG)"/></mask>
+  </defs>
+
+  <!-- night sky, a few stars, blue glow on the right, warm portal light above -->
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <rect width="1600" height="1000" filter="url(#stars)" mask="url(#upper)" opacity=".7"/>
+  <rect width="1600" height="1000" fill="url(#blueGlow)"/>
+  <rect width="1600" height="1000" fill="url(#portal)"/>
+
+  <!-- the vortex: soft glowing body, then crisp wisps, then cyan and gold threads -->
+  <g transform="translate(800 70)" fill="none">
+    <g filter="url(#wispSoft)" opacity=".55">
+      <ellipse rx="1250" ry="420" stroke="#4a3a9a" stroke-width="80"/>
+      <ellipse rx="1000" ry="330" stroke="#7b63d8" stroke-width="90"/>
+      <ellipse rx="760" ry="245" stroke="#3f5fc0" stroke-width="60"/>
+      <ellipse rx="540" ry="168" stroke="#a08cf0" stroke-width="60"/>
+      <ellipse rx="330" ry="98" stroke="#ffe8c0" stroke-width="40"/>
+    </g>
+    <g filter="url(#wisp)" opacity=".75">
+      <ellipse rx="1180" ry="395" stroke="#c9bcff" stroke-width="14" opacity=".55"/>
+      <ellipse rx="1100" ry="365" stroke="#6f8fe0" stroke-width="5" opacity=".6"/>
+      <ellipse rx="900" ry="296" stroke="#d6ccff" stroke-width="12" opacity=".6"/>
+      <ellipse rx="840" ry="274" stroke="#7aa6ff" stroke-width="4" opacity=".55"/>
+      <ellipse rx="660" ry="212" stroke="#e3dcff" stroke-width="10" opacity=".65"/>
+      <ellipse rx="610" ry="194" stroke="#8fc0ff" stroke-width="4" opacity=".55"/>
+      <ellipse rx="450" ry="138" stroke="#fff0d8" stroke-width="8" opacity=".75"/>
+      <ellipse rx="400" ry="120" stroke="#ffd59a" stroke-width="3" opacity=".6"/>
+      <ellipse rx="250" ry="72" stroke="#fff6e6" stroke-width="6" opacity=".85"/>
+    </g>
+    <g filter="url(#thread)" stroke-linecap="round" opacity=".95">
+      <ellipse rx="1000" ry="330" stroke="#6fdcff" stroke-width="1.8" stroke-dasharray="1500 3200" stroke-dashoffset="-150"/>
+      <ellipse rx="720" ry="232" stroke="#ffd27a" stroke-width="1.6" stroke-dasharray="900 2400" stroke-dashoffset="1900"/>
+      <ellipse rx="500" ry="154" stroke="#8fe6ff" stroke-width="1.4" stroke-dasharray="500 1600" stroke-dashoffset="200"/>
+      <ellipse rx="1180" ry="395" stroke="#ffcf80" stroke-width="1.4" stroke-dasharray="700 3600" stroke-dashoffset="2600"/>
+    </g>
+  </g>
+
+  <!-- violet clouds rolling below, with deep shade underneath -->
+  <g mask="url(#lower)">
+    <rect width="1600" height="1000" filter="url(#cloudShade)" opacity=".6"/>
+    <rect width="1600" height="1000" filter="url(#clouds)" opacity=".8"/>
+  </g>
+
+  <!-- faint cyan marble veins toward the edges -->
+  <g mask="url(#edges)" opacity=".4">
+    <rect width="1600" height="1000" filter="url(#veins)"/>
+  </g>
+
+  <!-- calm the middle so text stays easy to read -->
+  <rect width="1600" height="1000" fill="url(#calm)"/>
+</svg>

@@ -19,7 +19,7 @@
     --ice: #5cc8ff; --ice-hi: #c8eeff; --ice-deep: #1f8fd6; --ice-soft: rgba(92,200,255,.35);
     --on-dark: #ecebf1; --on-dark-soft: #b5b0c2; --porcelain: #f1f0f3;
   }
-  body { color: var(--on-dark); }   /* background: css/frost-sky.css */
+  body { color: var(--on-dark); }   /* background: css/nebula-sky.css */
   /* a faint icy glow behind the top of the page */
   body::before {
     content: ''; position: fixed; inset: 0; pointer-events: none; z-index: -1;
@@ -177,7 +177,7 @@
     .card, .btn { transition: none; }
   }
 </style>
-<link rel="stylesheet" href="css/frost-sky.css">   <!-- clean graphite background -->
+<link rel="stylesheet" href="css/nebula-sky.css">   <!-- nebula sky background -->
 </head>
 <body>
 
@@ -342,5 +342,6 @@
     els.forEach((el) => io.observe(el));
   })();
 </script>
+<script src="js/gold-dust.js" data-tint="ice"></script>   <!-- icy dust in the sky -->
 </body>
 </html>
