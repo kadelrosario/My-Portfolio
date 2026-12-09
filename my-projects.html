@@ -13,11 +13,107 @@
 <link rel="stylesheet" href="css/cursor.css">
 <script src="js/cursor.js"></script>   <!-- custom cursors -->
 <script src="js/fog.js"></script>   <!-- fog between pages (menu clicks) -->
+<style>
+  /* ===== My Projects: one gold-trimmed card per case study ===== */
+  :root { --gold-soft: rgba(184,138,46,.35); }
+  main { grid-template-columns: minmax(0, 1fr); }
+  .kicker { margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+  .section-title {
+    margin: 0; font-family: 'Cinzel', Georgia, serif; font-weight: 700;
+    font-size: clamp(26px, 3vw, 38px); letter-spacing: .06em; color: var(--ink);
+    display: flex; align-items: center; gap: 18px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold-soft), transparent); }
+  .intro-text { margin: 14px 0 0; max-width: 62ch; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.7; color: var(--ink-soft); }
+
+  .projects { display: grid; gap: 30px; }
+  .card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(22px, 3vw, 40px);
+    place-items: stretch; align-items: center; padding: 14px; }
+  .card__pic { position: relative; overflow: hidden; border-radius: 4px; aspect-ratio: 16 / 10; }
+  .card__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; display: block;
+    transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .card:hover .card__pic img, .card:focus-within .card__pic img { transform: scale(1.05); }
+  .card__body { display: grid; gap: 14px; padding: 10px clamp(8px, 2vw, 26px) 10px 0; }
+  .card__body .kicker { margin: 0; font-size: 13px; }
+  .card h2 { margin: 0; font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; color: var(--ink); }
+  .card h2 a { color: inherit; text-decoration: none; }
+  .card h2 a::after { content: ''; position: absolute; inset: 0; z-index: 1; }   /* the whole card opens the case study */
+  .card p { margin: 0; font-size: 17px; line-height: 1.65; color: var(--ink-soft); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .tags li { padding: 4px 12px; border: 1px solid var(--gold-soft); border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: .06em; color: var(--gold-lo); background: rgba(255,252,244,.8); }
+  .card__more { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-lo); }
+  .card__more svg { width: 18px; height: 18px; transition: transform .3s ease; }
+  .card:hover .card__more svg, .card:focus-within .card__more svg { transform: translateX(5px); }
+  .card h2 a:focus-visible { outline: none; }
+  .card:has(h2 a:focus-visible) { outline: 2px solid var(--gold); outline-offset: 4px; }
+  @media (max-width: 800px) {
+    .card { grid-template-columns: minmax(0, 1fr); }
+    .card__body { padding: 4px 8px 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card__pic img, .card__more svg { transition: none; } }
+</style>
 </head>
 <body>
 
 <main>
-  <section class="box box--page" aria-label="My Projects"><span class="box__label">My Projects</span><i class="box__glint" aria-hidden="true"></i></section>
+  <header>
+    <p class="kicker">My Projects</p>
+    <h1 class="section-title">Case Studies</h1>
+    <p class="intro-text">A closer look at how I design and build: the goal behind each project, the decisions along the way, and how it all comes together on every screen size.</p>
+  </header>
+
+  <div class="projects">
+    <article class="box card">
+      <div class="card__pic">
+        <img src="images/case-studies/museum/stained-glass.jpg" width="1500" height="875" alt="">
+      </div>
+      <div class="card__body">
+        <p class="kicker">Website Design &amp; Development</p>
+        <h2><a href="museum-of-arts-and-heritage.html">Museum of Arts &amp; Heritage</a></h2>
+        <p>A responsive one-page museum website, built around a stained-glass window that lights up from behind as you move across it.</p>
+        <ul class="tags" aria-label="Built with">
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>WebGL</li>
+        </ul>
+        <span class="card__more" aria-hidden="true">Read the case study
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <i class="box__glint" aria-hidden="true"></i>
+    </article>
+
+    <article class="box card">
+      <div class="card__pic">
+        <img src="images/case-studies/aetheria/world-map.webp" width="1672" height="941" alt="" style="object-position: 50% 40%">
+      </div>
+      <div class="card__body">
+        <p class="kicker">UX/UI Design &amp; Front-end</p>
+        <h2><a href="aetheria-online.html">Aetheria Online</a></h2>
+        <p>The official website for a fantasy online RPG, with an animated starfield landing page, an interactive character showcase and a world map.</p>
+        <ul class="tags" aria-label="Built with">
+          <li>Figma</li><li>HTML</li><li>CSS</li><li>JavaScript</li>
+        </ul>
+        <span class="card__more" aria-hidden="true">Read the case study
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <i class="box__glint" aria-hidden="true"></i>
+    </article>
+
+    <article class="box card">
+      <div class="card__pic">
+        <img src="images/case-studies/otaku/banner.jpg" width="1600" height="760" alt="" style="object-position: 50% 30%">
+      </div>
+      <div class="card__body">
+        <p class="kicker">UX/UI Design &amp; Front-end</p>
+        <h2><a href="otaku-central.html">Otaku Central</a></h2>
+        <p>A bold, responsive website for an anime and cosplay convention, with a video hero, a tabbed calendar of events and an interactive ticket picker.</p>
+        <ul class="tags" aria-label="Built with">
+          <li>HTML</li><li>CSS</li><li>JavaScript</li>
+        </ul>
+        <span class="card__more" aria-hidden="true">Read the case study
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <i class="box__glint" aria-hidden="true"></i>
+    </article>
+  </div>
 </main>
 
 <a class="back" href="landing-page.html" data-warp>Back to the landing page</a>   <!-- pinned top-left (css/site.css) -->

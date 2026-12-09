@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-section="my-projects.html">   <!-- part of My Projects: its menu icon stays lit (js/site.js) -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="page-transition.js?v=2"></script>   <!-- warp back to the landing page -->
+<title>Museum of Arts &amp; Heritage · Case Study · Karl Albert del Rosario</title>
+<meta name="description" content="Case study: a responsive one-page museum website built around a stained-glass window that lights up from behind as you move across it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/marble-sky.css">   <!-- marble sky background, same as My Projects -->
+<link rel="stylesheet" href="css/cursor.css">
+<script src="js/cursor.js"></script>   <!-- custom cursors -->
+<script src="js/fog.js"></script>   <!-- fog between pages (menu clicks) -->
+<link rel="stylesheet" href="css/case-study.css">   <!-- shared case study layout -->
+</head>
+<body>
+
+<main>
+  <!-- 1. banner -->
+  <section class="banner" aria-label="Project banner">
+    <figure class="frame" id="banner">
+      <img src="images/case-studies/museum/stained-glass.jpg" width="1500" height="875"
+           alt="The Nativity stained-glass window: Joseph and Mary with their halos, the centrepiece of the museum website">
+    </figure>
+  </section>
+
+  <!-- 2. title -->
+  <header class="head">
+    <p class="kicker" style="margin:0">Website Design &amp; Development · Case Study</p>
+    <h1>Museum of Arts &amp; Heritage</h1>
+    <p class="lead">A responsive one-page museum website, built around a stained-glass window that lights up from behind as you move across it.</p>
+    <span class="head__line" aria-hidden="true"></span>
+    <ul class="facts">
+      <li><span>Project</span><b>Responsive one-page website</b></li>
+      <li><span>Built with</span><b>HTML · CSS · JavaScript · WebGL</b></li>
+      <li><span>Year</span><b>2026</b></li>
+      <li><span>Live site</span><b><a href="https://kadelrosario.github.io/Museum-of-Arts-and-Heritage/" target="_blank" rel="noopener">kadelrosario.github.io/Museum-of-Arts-and-Heritage</a></b></li>
+    </ul>
+    <div class="btns">
+      <a class="gbtn gbtn--solid" href="https://kadelrosario.github.io/Museum-of-Arts-and-Heritage/" target="_blank" rel="noopener">Visit the live site
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="gbtn gbtn--line" href="https://github.com/kadelrosario/Museum-of-Arts-and-Heritage" target="_blank" rel="noopener">Source code</a>
+    </div>
+    <p class="credits"><b>Photo credits</b> · The photography on the museum website (and in the screenshots on this page) is from free stock libraries:
+      <a href="https://www.shopify.com/stock-photos" target="_blank" rel="noopener">Shopify Burst</a>,
+      <a href="https://kaboompics.com/" target="_blank" rel="noopener">Kaboompics</a>,
+      <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>,
+      <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> and
+      <a href="https://pixabay.com/" target="_blank" rel="noopener">Pixabay</a>.</p>
+  </header>
+
+  <!-- 3. overview -->
+  <section class="reveal" aria-labelledby="t-overview">
+    <h2 class="section-title" id="t-overview"><span class="num">01</span> Overview</h2>
+    <div class="split">
+      <div class="prose">
+        <p>The goal was a museum homepage that feels as calm as walking into a gallery: <b>warm paper tones, generous space, a classic serif typeface</b>, and photography given room to breathe.</p>
+        <p>The one place the page performs is the opening banner. Instead of a static photo, the Nativity stained-glass window is shown unlit, and <b>light streams through the glass wherever the visitor points</b>.</p>
+        <p>A single warm off-white runs across every section, with soft gold hairlines marking where one section ends and the next begins. Backgrounds run edge to edge while content sits in a centred column with consistent side gutters, and every layout was designed and checked at desktop, tablet and phone sizes.</p>
+      </div>
+      <figure>
+        <div class="frame compare" id="compare">
+          <img src="images/case-studies/museum/hero-lit.jpg" width="1800" height="1125" alt="After: the cursor lights the glass and beams of coloured light stream out">
+          <img class="before" src="images/case-studies/museum/hero-unlit.jpg" width="1800" height="1125" alt="Before: the stained-glass window at rest, unlit">
+          <span class="compare__bar" aria-hidden="true"></span>
+          <span class="compare__tag compare__tag--l" aria-hidden="true">Before</span>
+          <span class="compare__tag compare__tag--r" aria-hidden="true">After</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare the window unlit and lit">
+        </div>
+        <figcaption><b>Drag to compare.</b> Before: the window at rest, unlit. After: the cursor lights the glass and beams stream out.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. signature feature -->
+  <section class="reveal" aria-labelledby="t-feature">
+    <h2 class="section-title" id="t-feature"><span class="num">02</span> Signature Feature</h2>
+    <div class="split split--flip">
+      <div class="prose">
+        <p>The banner is drawn with a custom <b>WebGL shader</b>. For every pixel, it traces a path back toward the light, collecting the colour of each piece of glass it passes. Bright glass lets light through and the dark lead lines block it, which is what carves the light into separate coloured beams.</p>
+        <ul class="points">
+          <li><b>Desktop:</b> the light fades in on hover, follows the cursor with a gentle lag, and lingers briefly before slowly fading out.</li>
+          <li><b>Phones and tablets:</b> with no cursor, the light drifts on its own along a slow, never-repeating path.</li>
+          <li><b>Framing:</b> on tablets and desktops the photo is positioned so Mary's and Joseph's faces are never cropped.</li>
+          <li><b>Accessibility:</b> visitors who prefer reduced motion get a still light instead of a drifting one.</li>
+          <li><b>Performance:</b> the beams render at half resolution and scale up (they're soft, so it looks identical), and drawing pauses when the banner is off screen, the tab is hidden, or nothing has changed.</li>
+        </ul>
+      </div>
+      <figure>
+        <div class="frame"><img class="zoom" src="images/case-studies/museum/hero-lit.jpg" width="1800" height="1125" loading="lazy"
+             alt="Desktop: the light follows the cursor, lighting the glass under it and casting coloured shafts of light outward"></div>
+        <figcaption><b>Desktop:</b> the light follows the cursor, lighting the glass under it and casting coloured shafts of light outward.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5. design system -->
+  <section class="reveal" aria-labelledby="t-design">
+    <h2 class="section-title" id="t-design"><span class="num">03</span> Design System</h2>
+    <ul class="swatches">
+      <li><i style="background:#F5F1EA"></i><b>Paper</b><code>#F5F1EA</code>Page sections</li>
+      <li><i style="background:#1A1714"></i><b>Ink</b><code>#1A1714</code>Text</li>
+      <li><i style="background:#6F675C"></i><b>Stone</b><code>#6F675C</code>Secondary text</li>
+      <li><i style="background:#9A7533"></i><b>Antique gold</b><code>#9A7533</code>Buttons, labels</li>
+      <li><i style="background:#D6AE64"></i><b>Light gold</b><code>#D6AE64</code>Accents on dark</li>
+      <li><i style="background:#0D0C0B"></i><b>Night</b><code>#0D0C0B</code>Menu bar, footer</li>
+    </ul>
+    <div class="ds">
+      <div class="box">
+        <h3>Typography</h3>
+        <p class="sample">Aa Bb Cc Dd Ee Ff Gg · 0123456789 · &amp; ?!</p>
+        <p>Every heading and all body copy use <b>Amstelvar</b>, a classic serif with the feel of museum labels and printed catalogues. Large section titles are sized to the width of their section, so long titles like "A Symphony of Art" always fit on one line on wide screens.</p>
+      </div>
+      <div class="box">
+        <h3>Buttons &amp; Details</h3>
+        <button class="demo-btn" type="button">Learn More</button>
+        <p>One button style across the whole site: a thin antique-gold outline that fills with gold on hover (try it). The same gold appears in small uppercase labels, a few key numbers, and the hairlines between sections. Photos have soft, eased fades instead of hard edges, so they melt into the paper background.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. sections -->
+  <section class="reveal" aria-labelledby="t-sections">
+    <h2 class="section-title" id="t-sections"><span class="num">04</span> The Sections</h2>
+    <div class="tour">
+      <div class="split">
+        <div><h3>What's New</h3><p class="prose">Three current exhibitions, each with a photo, title, category, a one-line description, dates and a "Learn More" button. Titles stay on one line on desktop, and on phones each exhibition stacks with the photo on top.</p></div>
+        <div class="frame"><img class="zoom" src="images/case-studies/museum/whats-new.jpg" width="1800" height="1250" loading="lazy" alt="The What's New section with three current exhibitions"></div>
+      </div>
+      <div class="split split--flip">
+        <div><h3>Featured Masterpiece</h3><p class="prose">A closer look at the Nativity window from the banner, cropped tightly on Mary and the Child and set inside a thin gold frame. Three key facts sit in gold beneath the story.</p></div>
+        <div class="frame"><img class="zoom" src="images/case-studies/museum/nativity.jpg" width="1800" height="1125" loading="lazy" alt="The Featured Masterpiece section about the Nativity window"></div>
+      </div>
+      <div class="split">
+        <div><h3>Explore the Collections</h3><p class="prose">Three galleries (Arms &amp; Armour, European Paintings and Classical Sculpture), each with a written description. On hover, the photo zooms in slowly, a gold frame appears and the arrow nudges forward.</p></div>
+        <div class="frame"><img class="zoom" src="images/case-studies/museum/collections.jpg" width="1800" height="1625" loading="lazy" alt="The Explore the Collections section with three galleries"></div>
+      </div>
+      <div class="split split--flip">
+        <div><h3>A Symphony of Art</h3><p class="prose">An evening concert event. The black-and-white concert photo dissolves into the paper background, and the oversized title overlaps its lower edge, echoing an event poster.</p></div>
+        <div class="frame"><img class="zoom" src="images/case-studies/museum/symphony.jpg" width="1800" height="1625" loading="lazy" alt="The A Symphony of Art concert event section"></div>
+      </div>
+      <div class="split">
+        <div><h3>Visit</h3><p class="prose">Admission prices and opening hours side by side in clean tables, then the address and visitor information below. Everything stacks into a single column on phones.</p></div>
+        <div class="frame"><img class="zoom" src="images/case-studies/museum/visit.jpg" width="1800" height="1250" loading="lazy" alt="The Visit section with admission, hours and location"></div>
+      </div>
+      <div class="split split--flip">
+        <div><h3>Footer</h3><p class="prose">A dark footer anchors the page: the museum name and a short description, visiting details, quick links, social links, and a "Back to top" link that glides smoothly up to the banner.</p></div>
+        <div class="frame"><img class="zoom" src="images/case-studies/museum/footer.jpg" width="1800" height="1125" loading="lazy" alt="The dark footer with visiting details and links"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. navigation -->
+  <section class="reveal" aria-labelledby="t-nav">
+    <h2 class="section-title" id="t-nav"><span class="num">05</span> Navigation</h2>
+    <div class="split">
+      <ul class="points">
+        <li>The menu bar stays at the top of the screen the whole time.</li>
+        <li><b>Over the banner</b> it has no background, so the stained glass shows through the white text.</li>
+        <li><b>Past the banner</b> it fades to solid black with a thin gold line underneath.</li>
+        <li><b>Every link glides</b> smoothly to its section and stops just below the bar, so headings are never hidden.</li>
+        <li><b>Smooth scrolling</b> (using the Lenis library) makes mouse-wheel scrolling glide. Touch devices keep their own native scrolling.</li>
+        <li><b>On tablets and phones</b> the links move into a full-screen menu.</li>
+      </ul>
+      <div class="devices" style="justify-content:center">
+        <figure><div class="frame"><img class="zoom" src="images/case-studies/museum/phone-banner.jpg" width="750" height="1624" loading="lazy" alt="Phone: the see-through menu bar over the banner"></div><figcaption>Over the banner</figcaption></figure>
+        <figure><div class="frame"><img class="zoom" src="images/case-studies/museum/phone-menu.jpg" width="750" height="1624" loading="lazy" alt="Phone: the full-screen menu"></div><figcaption>Full-screen menu</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. responsive design -->
+  <section class="reveal" aria-labelledby="t-responsive">
+    <h2 class="section-title" id="t-responsive"><span class="num">06</span> Responsive Design</h2>
+    <div class="prose" style="margin-bottom:24px">
+      <p>Desktop, tablet (up to 900px) and phone (up to 599px) each get their own spacing, type sizes and column layout. Devices without a cursor get the drifting light, and an iPad with a mouse switches back to cursor-following automatically. On tablets and phones the concert photo runs edge to edge, and each photo is re-cropped to keep its subject in view.</p>
+    </div>
+    <div class="devices">
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/museum/tablet-hero.jpg" width="900" height="1200" loading="lazy" alt="Tablet: the light drifts across the window on its own"></div><figcaption>Tablet · the light drifts on its own</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/museum/phone-whats-new.jpg" width="750" height="1624" loading="lazy" alt="Phone: What's New"></div><figcaption>Phone · What's New</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/museum/phone-collections.jpg" width="750" height="1624" loading="lazy" alt="Phone: Collections"></div><figcaption>Phone · Collections</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/museum/phone-symphony.jpg" width="750" height="1624" loading="lazy" alt="Phone: A Symphony of Art"></div><figcaption>Phone · Symphony</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 9. build -->
+  <section class="reveal" aria-labelledby="t-build">
+    <h2 class="section-title" id="t-build"><span class="num">07</span> The Build</h2>
+    <ul class="stats">
+      <li><b>1</b><span>HTML file</span></li>
+      <li><b>0</b><span>Build steps</span></li>
+      <li><b>80</b><span>Light samples per pixel</span></li>
+    </ul>
+    <ul class="points">
+      <li><b>HTML &amp; CSS:</b> CSS custom properties for the shared gutter and colours, container-query units for the event title, and CSS masks for the soft photo edges.</li>
+      <li><b>WebGL (GLSL):</b> a two-pass renderer. Volumetric light is drawn at low resolution, then combined with the full-resolution glass.</li>
+      <li><b>JavaScript:</b> pointer-type detection for cursor vs. touch, an IntersectionObserver to pause the effect off screen, and the sticky menu's scroll behaviour.</li>
+      <li><b>Lenis</b> for smooth scrolling, switched off for reduced-motion users.</li>
+      <li><b>Hosting:</b> GitHub Pages.</li>
+    </ul>
+  </section>
+
+  <!-- 10. see it live -->
+  <section class="end reveal" aria-label="See it live">
+    <span class="head__line" aria-hidden="true"></span>
+    <p class="kicker" style="margin:0">See it live</p>
+    <div class="btns">
+      <a class="gbtn gbtn--solid" href="https://kadelrosario.github.io/Museum-of-Arts-and-Heritage/" target="_blank" rel="noopener">Visit the live site
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="gbtn gbtn--line" href="https://github.com/kadelrosario/Museum-of-Arts-and-Heritage" target="_blank" rel="noopener">Source code</a>
+      <a class="gbtn gbtn--line" href="my-projects.html">All projects</a>
+    </div>
+  </section>
+</main>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot">
+  <button type="button" aria-label="Close">×</button>
+  <img alt="">
+</dialog>
+
+<a class="back" href="my-projects.html">Back to My Projects</a>   <!-- pinned top-left (css/site.css) -->
+
+<!-- bottom menu: the same on every page (icons drawn here, no icon library needed) -->
+<nav class="menu" aria-label="Main">
+  <a href="index.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11.2 12 3.8l9 7.4V20a1 1 0 0 1-1 1h-5.2v-5.6H9.2V21H4a1 1 0 0 1-1-1z"/></svg>
+    <span class="sr-only">Home</span>
+  </a>
+  <a href="about-me.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.6" r="4.3"/><path d="M3.6 21c0-4.6 3.8-7.4 8.4-7.4s8.4 2.8 8.4 7.4z"/></svg>
+    <span class="sr-only">About Me</span>
+  </a>
+  <a href="my-projects.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.3 3.2a1.6 1.6 0 0 1 2.3 0l2.2 2.2a1.6 1.6 0 0 1 0 2.3L10.4 18.1 6 19.2l1.1-4.4z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M2.6 20.6c1.4-2.2 2.9-2.3 3.6-.9.6 1.2 1.9 1.3 3.3.3"/></svg>
+    <span class="sr-only">My Projects</span>
+  </a>
+  <a href="contact-me.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.7 10.6a15.6 15.6 0 0 0 6.7 6.7l2.2-2.2a1 1 0 0 1 1-.25 11.5 11.5 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.58 3.6a1 1 0 0 1-.25 1z"/></svg>
+    <span class="sr-only">Contact Me</span>
+  </a>
+</nav>
+<script src="js/site.js"></script>
+<script src="js/gold-dust.js"></script>   <!-- gold dust in the sky -->
+<script src="js/case-study.js"></script>   <!-- banner light, slider, lightbox, reveal -->
+</body>
+</html>

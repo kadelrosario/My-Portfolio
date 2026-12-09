@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" data-section="my-projects.html">   <!-- part of My Projects: its menu icon stays lit (js/site.js) -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="page-transition.js?v=2"></script>   <!-- warp back to the landing page -->
+<title>Aetheria Online · Case Study · Karl Albert del Rosario</title>
+<meta name="description" content="Case study: UX/UI design and responsive front-end build for a fantasy online RPG website, with an animated starfield landing page, an interactive character showcase and a world map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Rajdhani:wght@500;600;700&family=Alegreya:wght@800&family=Noto+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/marble-sky.css">   <!-- marble sky background, same as My Projects -->
+<link rel="stylesheet" href="css/cursor.css">
+<script src="js/cursor.js"></script>   <!-- custom cursors -->
+<script src="js/fog.js"></script>   <!-- fog between pages (menu clicks) -->
+<link rel="stylesheet" href="css/case-study.css">   <!-- shared case study layout -->
+</head>
+<body>
+
+<main>
+  <!-- 1. banner -->
+  <section class="banner" aria-label="Project banner">
+    <figure class="frame" id="banner">
+      <img src="images/case-studies/aetheria/world-map.webp" width="1672" height="941" style="object-position: 50% 38%"
+           alt="The world of Aetheria: rivers, waterfalls and mountains under the clouds, with a crystal castle in the distance">
+    </figure>
+  </section>
+
+  <!-- 2. title -->
+  <header class="head">
+    <p class="kicker" style="margin:0">UX/UI Design &amp; Front-end · Case Study</p>
+    <h1>Aetheria Online</h1>
+    <p class="lead">The official website for a fantasy online RPG: an animated starfield landing page, an interactive character showcase, a world map and a design that adapts to desktop, tablet and phone.</p>
+    <span class="head__line" aria-hidden="true"></span>
+    <ul class="facts">
+      <li><span>Role</span><b>UX/UI Design · Front-end</b></li>
+      <li><span>Tools</span><b>Figma · HTML · CSS · JavaScript</b></li>
+      <li><span>Platforms</span><b>Desktop · Tablet · Phone</b></li>
+      <li><span>Live site</span><b><a href="https://kadelrosario.github.io/aetheria-online/" target="_blank" rel="noopener">kadelrosario.github.io/aetheria-online</a></b></li>
+    </ul>
+    <div class="btns">
+      <a class="gbtn gbtn--solid" href="https://kadelrosario.github.io/aetheria-online/" target="_blank" rel="noopener">Visit the live site
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="gbtn gbtn--line" href="https://github.com/kadelrosario/aetheria-online" target="_blank" rel="noopener">Source code</a>
+    </div>
+    <p class="note"><b>Note</b> · The character designs are AI-generated mock-up artwork, made to show how the website presents its heroes. They are not final game art.</p>
+  </header>
+
+  <!-- 3. overview -->
+  <section class="reveal" aria-labelledby="t-overview">
+    <h2 class="section-title" id="t-overview"><span class="num">01</span> Project Overview</h2>
+    <div class="split">
+      <div class="prose">
+        <p>Aetheria Online is a fantasy online RPG. Its website introduces the world, invites players to explore <b>seven character classes</b> and leads them to <b>Play for Free</b>.</p>
+        <p>The site was designed in <b>Figma</b> screen by screen, then built as a static website and published online with GitHub Pages.</p>
+        <div>
+          <h3 class="label">Highlights</h3>
+          <ul class="chips">
+            <li>Animated starfield</li><li>Shooting stars</li><li>Warp page transition</li><li>Glowing interactive stars</li>
+            <li>0.5s character fades</li><li>Swipe &amp; arrow controls</li><li>3D gold buttons</li><li>Blended section backgrounds</li>
+            <li>Boxed wide-screen layout</li><li>Sticky scrollable mobile menu</li><li>Separate HTML / CSS / JS</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box" style="place-items:stretch; align-content:start; gap:14px; padding:26px; min-height:0">
+        <h3 class="label" style="margin:0">Goals</h3>
+        <ul class="points">
+          <li>Make a <b>memorable first impression</b> with a cinematic landing page.</li>
+          <li>Let visitors <b>discover the characters</b> through playful interaction instead of a plain list.</li>
+          <li>Tell the <b>story of the world</b> through the map and lore.</li>
+          <li>Work well on <b>desktop, tablet and phone</b>.</li>
+        </ul>
+        <i class="box__glint" aria-hidden="true"></i>
+      </div>
+    </div>
+    <h3 class="label" style="margin-top:34px">User flow</h3>
+    <ol class="flow">
+      <li><b>Landing page</b>Starfield, logo and two calls to action</li>
+      <li><b>Warp transition</b>"Official Website" jumps to light speed</li>
+      <li><b>Story &amp; stars</b>Story intro and seven glowing stars</li>
+      <li><b>Characters</b>The chosen character appears</li>
+      <li><b>World &amp; play</b>World map, lore, then Play for Free and the footer</li>
+    </ol>
+  </section>
+
+  <!-- 4. landing page -->
+  <section class="reveal" aria-labelledby="t-landing">
+    <h2 class="section-title" id="t-landing"><span class="num">02</span> First Impression</h2>
+    <div class="split">
+      <div class="stack">
+        <p class="prose"><b class="lead-in">A living night sky.</b> The landing page background is drawn live on an HTML canvas, so it is never a static picture.</p>
+        <div>
+          <h3 class="label">Realistic starfield</h3>
+          <ul class="points">
+            <li>Mostly faint stars with a few bright ones, like a real sky.</li>
+            <li>Natural star colours: white, blue-white, pale yellow and warm orange.</li>
+            <li>A gentle, uneven twinkle; bright stars get a soft glow.</li>
+            <li>Random <b>shooting stars</b> every few seconds.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="label">Warp transition</h3>
+          <ul class="points">
+            <li>"Official Website" starts a <b>hyperspace jump</b>: the stars stream toward the viewer as the logo rushes forward.</li>
+            <li>The screen flashes white-blue, and the homepage opens on the same flash before fading in, so the two pages feel like one continuous move.</li>
+          </ul>
+        </div>
+      </div>
+      <figure>
+        <div class="frame"><img class="zoom" src="images/case-studies/aetheria/landing.jpg" width="1440" height="900" loading="lazy" alt="The landing page: the Aetheria Online logo over a starfield, with Play for Free and Official Website buttons"></div>
+        <figcaption><b>Desktop landing page</b> (1440 × 900)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5. container 1 -->
+  <section class="reveal" aria-labelledby="t-stars">
+    <h2 class="section-title" id="t-stars"><span class="num">03</span> Story Intro &amp; the Seven Stars</h2>
+    <div class="split split--flip">
+      <div class="stack">
+        <p class="prose"><b class="lead-in">Exploration instead of a list.</b> The story is framed by ornate gold-and-crystal bars. Below it, seven glowing stars are scattered over the landscape, one for each character class.</p>
+        <div>
+          <h3 class="label">Star → character</h3>
+          <ul class="chips">
+            <li><i style="--c:#e53935"></i>Warrior <small>Red</small></li>
+            <li><i style="--c:#2f7fff"></i>Cleric <small>Blue</small></li>
+            <li><i style="--c:#9b4dff"></i>Mage <small>Purple</small></li>
+            <li><i style="--c:#2ecc55"></i>Archer <small>Green</small></li>
+            <li><i style="--c:#f2b51d"></i>Alchemist <small>Gold</small></li>
+            <li><i style="--c:#8b1020"></i>Assassin <small>Dark red</small></li>
+            <li><i style="--c:#b8743a"></i>Mechanic <small>Bronze</small></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="label">Interaction</h3>
+          <ul class="points">
+            <li>Each star glows in its own colour with a soft <b>heartbeat mist</b> pulse.</li>
+            <li>Clicking a star scrolls to the character showcase and reveals that character.</li>
+            <li>A hint line tells visitors to "click the stars".</li>
+            <li>The menu bar stays pinned at the top while scrolling.</li>
+          </ul>
+        </div>
+      </div>
+      <figure>
+        <div class="frame"><img class="zoom" src="images/case-studies/aetheria/container-1.jpg" width="1440" height="900" loading="lazy" alt="The story intro over a landscape, with seven coloured stars scattered below it"></div>
+        <figcaption><b>Container 1</b> on desktop, with the sticky menu bar</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 6. characters -->
+  <section class="reveal" aria-labelledby="t-chars">
+    <h2 class="section-title" id="t-chars"><span class="num">04</span> Character Showcase</h2>
+    <div class="split">
+      <div class="stack">
+        <p class="prose"><b class="lead-in">One stage, seven heroes.</b> Each class has its own portrait, back-story and frame colour. The layout stays still while the content changes, so switching feels smooth and focused.</p>
+        <ul class="chips">
+          <li>Warrior <small>Royal guard</small></li><li>Cleric <small>Temple of Light</small></li><li>Mage <small>Arcane Arts</small></li>
+          <li>Archer <small>Elven forests</small></li><li>Alchemist <small>Science Guild</small></li><li>Assassin <small>Shadow Order</small></li>
+          <li>Mechanic <small>Gearhaven</small></li>
+        </ul>
+        <div>
+          <h3 class="label">Motion</h3>
+          <ul class="points">
+            <li>Only the <b>portrait and description</b> fade out and in (0.5s each way). The rest of the container never moves.</li>
+            <li>The portrait frame changes to the character's colour.</li>
+            <li>Fast repeated clicks are handled safely: the newest choice always wins.</li>
+          </ul>
+        </div>
+      </div>
+      <figure>
+        <div class="frame"><img class="zoom" src="images/case-studies/aetheria/characters.jpg" width="1440" height="844" loading="lazy" alt="The character showcase: the Warrior's portrait in a framed stage beside his back-story"></div>
+        <figcaption><b>The Warrior</b> in the showcase. Character art is AI-generated mock-up artwork.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 7. world -->
+  <section class="reveal" aria-labelledby="t-world">
+    <h2 class="section-title" id="t-world"><span class="num">05</span> The World of Aetheria</h2>
+    <div class="split split--flip">
+      <div class="stack">
+        <p class="prose"><b class="lead-in">Lore you can see.</b> A hand-drawn style map shows the six realms, from Leona and Thornwick to Frosthelm and the Black Dragon's Den. A short story beneath it sets up the threat the heroes must face.</p>
+        <div>
+          <h3 class="label">Design details</h3>
+          <ul class="points">
+            <li><b>Seamless backgrounds:</b> every container fades into the next with soft gradients matched to the background colours, so there are no hard cuts between sections.</li>
+            <li>A brush-script heading ("The Aetheria") gives a storybook feel.</li>
+            <li>The whole section <b>fades in once</b>, the first time it scrolls into view, so it feels like turning a page.</li>
+            <li>The map is shown large, up to 1080px wide, so place names stay readable.</li>
+          </ul>
+        </div>
+      </div>
+      <figure>
+        <div class="frame"><img class="zoom" src="images/case-studies/aetheria/world.jpg" width="1440" height="1380" loading="lazy" alt="The world map of Aetheria with the lore text below it"></div>
+        <figcaption><b>Container 3:</b> the world map and lore</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 8. call to action -->
+  <section class="reveal" aria-labelledby="t-play">
+    <h2 class="section-title" id="t-play"><span class="num">06</span> Call to Action &amp; Footer</h2>
+    <div class="split">
+      <div class="stack">
+        <p class="prose"><b class="lead-in">Ending on the journey.</b> A sweeping landscape of rivers, waterfalls and a distant castle frames a single, clear action: <b>Play for Free</b>. A gentle pulsing ring draws the eye without being pushy.</p>
+        <div>
+          <h3 class="label">Footer</h3>
+          <ul class="points">
+            <li>Dark navy with a fine gold line, matching the menu bar.</li>
+            <li>Explore and Community links, social icons and legal links.</li>
+            <li>A back-to-top button, and a copyright year that updates itself.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="label">Wide screens</h3>
+          <p class="prose">On large monitors the content sits in a <b>centred 1440px column</b> with dark side space, while the menu bar and footer stretch the full width.</p>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="frame"><img class="zoom" src="images/case-studies/aetheria/play.jpg" width="1440" height="900" loading="lazy" alt="The Play for Free section over a landscape of rivers and waterfalls"></div>
+        <div class="frame"><img class="zoom" src="images/case-studies/aetheria/footer.jpg" width="1440" height="357" loading="lazy" alt="The dark navy footer with links and social icons"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. responsive -->
+  <section class="reveal" aria-labelledby="t-responsive">
+    <h2 class="section-title" id="t-responsive"><span class="num">07</span> Responsive Design</h2>
+    <h3 class="label">Tablet</h3>
+    <div class="devices">
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/aetheria/tablet-landing.jpg" width="768" height="1024" loading="lazy" alt="Tablet: landing page"></div><figcaption>Landing</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/aetheria/tablet-container-1.jpg" width="768" height="1024" loading="lazy" alt="Tablet: story intro and stars"></div><figcaption>Container 1</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/aetheria/tablet-characters.jpg" width="768" height="1024" loading="lazy" alt="Tablet: character showcase"></div><figcaption>Characters</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/aetheria/tablet-world.jpg" width="768" height="1024" loading="lazy" alt="Tablet: world map"></div><figcaption>World map</figcaption></figure>
+    </div>
+    <div class="cards" style="margin:8px 0 40px">
+      <div class="box"><h3>Navigation</h3><p>The menu moves to a <b>sticky bar at the bottom</b>, within thumb reach. If the links don't fit, it scrolls sideways.</p><i class="box__glint" aria-hidden="true"></i></div>
+      <div class="box"><h3>Characters</h3><p><b>« » arrows</b> with a soft gold glow, plus swiping, step through all seven heroes. The character's own glowing star sits under the portrait.</p><i class="box__glint" aria-hidden="true"></i></div>
+      <div class="box"><h3>Layout</h3><p>The logo, account icon and Register move into a header. The landing buttons stack, and the map text gains ornate frame bars.</p><i class="box__glint" aria-hidden="true"></i></div>
+    </div>
+    <h3 class="label">Phone</h3>
+    <div class="devices">
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/aetheria/phone-landing.jpg" width="390" height="844" loading="lazy" alt="Phone: landing page"></div><figcaption>Landing</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/aetheria/phone-container-1.jpg" width="390" height="844" loading="lazy" alt="Phone: story intro and stars"></div><figcaption>Container 1</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/aetheria/phone-characters.jpg" width="390" height="844" loading="lazy" alt="Phone: character showcase"></div><figcaption>Characters</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/aetheria/phone-world.jpg" width="390" height="844" loading="lazy" alt="Phone: world map"></div><figcaption>World map</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/aetheria/phone-play.jpg" width="390" height="844" loading="lazy" alt="Phone: Play for Free"></div><figcaption>Play for Free</figcaption></figure>
+    </div>
+    <div class="cards" style="margin-top:8px">
+      <div class="box"><h3>Built for one hand</h3><p>Swipeable bottom menu, large tap targets and a full-screen Play for Free section.</p><i class="box__glint" aria-hidden="true"></i></div>
+      <div class="box"><h3>Readable</h3><p>Text sizes tuned for small screens, and wider frame bars that stay elegant at phone size.</p><i class="box__glint" aria-hidden="true"></i></div>
+      <div class="box"><h3>Same experience</h3><p>All the content, animations and glowing effects of the desktop version, rearranged for a narrow screen.</p><i class="box__glint" aria-hidden="true"></i></div>
+    </div>
+  </section>
+
+  <!-- 10. design system -->
+  <section class="reveal" aria-labelledby="t-design">
+    <h2 class="section-title" id="t-design"><span class="num">08</span> Design System</h2>
+    <ul class="swatches" style="grid-template-columns: repeat(auto-fit, minmax(120px, 1fr))">
+      <li><i style="background:#0A0E18"></i><b>Night navy</b><code>#0A0E18</code>Menu</li>
+      <li><i style="background:#121A2E"></i><b>Deep navy</b><code>#121A2E</code>Footer</li>
+      <li><i style="background:#C9A24B"></i><b>Royal gold</b><code>#C9A24B</code>Accents</li>
+      <li><i style="background:#FFD21F"></i><b>Hero yellow</b><code>#FFD21F</code>Buttons</li>
+      <li><i style="background:#F6F3F1"></i><b>Pearl cream</b><code>#F6F3F1</code>Pages</li>
+      <li><i style="background:linear-gradient(180deg,rgba(90,98,115,.85),rgba(70,78,95,.95))"></i><b>Slate glass</b><code>&nbsp;</code>Text boxes</li>
+      <li><i style="background:linear-gradient(90deg,#b9dcff,#6aa8e8,#d8ecff)"></i><b>Crystal blue</b><code>&nbsp;</code>Frame bars</li>
+      <li><i style="background:conic-gradient(#e53935,#2f7fff,#9b4dff,#2ecc55,#f2b51d,#8b1020,#b8743a,#e53935)"></i><b>Star colours</b><code>&nbsp;</code>One per class</li>
+    </ul>
+    <div class="ds">
+      <div class="box">
+        <h3>Typography</h3>
+        <p class="sample" style="font-family:'Alegreya', Georgia, serif; font-weight:800">Alegreya ExtraBold</p>
+        <p>Menu, headings and footer.</p>
+        <p class="sample" style="font-family:'Noto Sans Mono', Consolas, monospace; font-size:clamp(18px,2vw,24px)">Noto Sans Mono</p>
+        <p>Story text, descriptions and buttons.</p>
+        <p class="sample" style="font-family:'Brush Script MT', 'Segoe Script', cursive; font-style:italic">The Aetheria</p>
+        <p>A brush script for the world map title.</p>
+        <i class="box__glint" aria-hidden="true"></i>
+      </div>
+      <div class="box">
+        <h3>Components</h3>
+        <button class="btn3d" type="button">Play for Free</button>
+        <p><b>3D gold buttons:</b> a soft gradient, a thin raised edge, a light sweep on hover and a press-down on click (try it).</p>
+        <p>Text sits in a <b>glass box</b> framed by ornate crystal bars, and the stars glow with a <b>heartbeat mist</b>.</p>
+        <h3 style="margin-top:8px">Breakpoints</h3>
+        <table class="bp">
+          <thead><tr><th scope="col">Screen</th><th scope="col">Layout</th></tr></thead>
+          <tbody>
+            <tr><td>Wider than 1440px</td><td>Boxed 1440px column with dark side space</td></tr>
+            <tr><td>1025 – 1440px</td><td>Full-width desktop design</td></tr>
+            <tr><td>601 – 1024px</td><td>Tablet: bottom menu, arrows, stacked layout</td></tr>
+            <tr><td>600px and below</td><td>Phone: tuned text and frames, full-screen sections</td></tr>
+          </tbody>
+        </table>
+        <i class="box__glint" aria-hidden="true"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. build -->
+  <section class="reveal" aria-labelledby="t-build">
+    <h2 class="section-title" id="t-build"><span class="num">09</span> Behind the Scenes</h2>
+    <div class="split">
+<pre class="tree" aria-label="Project folders">aetheria-online/
+├── index.html           <em>landing page</em>
+├── pages/
+│   └── home.html        <em>homepage (containers 1–4)</em>
+├── css/
+│   ├── landing.css      <em>landing page</em>
+│   ├── home.css         <em>homepage, desktop</em>
+│   ├── responsive.css   <em>tablet &amp; phone</em>
+│   └── buttons.css      <em>shared 3D buttons</em>
+├── js/
+│   ├── landing.js       <em>starfield, warp</em>
+│   ├── page-transition.js
+│   ├── characters.js    <em>character data</em>
+│   └── home.js          <em>stars, fades, arrows</em>
+└── assets/images/
+    backgrounds · characters · logo · stars · ui</pre>
+      <div class="cards">
+        <div class="box"><h3>Clean structure</h3><p>HTML, CSS and JavaScript live in separate files and folders, and character content lives in one data file, so it's easy to update.</p><i class="box__glint" aria-hidden="true"></i></div>
+        <div class="box"><h3>No frameworks</h3><p>Plain HTML, CSS and JavaScript: canvas animation for the sky, CSS animations for the glow, and scroll detection for the one-time fade-in.</p><i class="box__glint" aria-hidden="true"></i></div>
+        <div class="box"><h3>Responsive</h3><p>One set of pages adapts to desktop, tablet and phone using CSS breakpoints, with a dedicated stylesheet for smaller screens.</p><i class="box__glint" aria-hidden="true"></i></div>
+        <div class="box"><h3>Live online</h3><p>Hosted free on GitHub Pages. Version numbers on the files make sure visitors always get the latest design.</p><i class="box__glint" aria-hidden="true"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. see it live -->
+  <section class="end reveal" aria-label="See it live">
+    <span class="head__line" aria-hidden="true"></span>
+    <p class="kicker" style="margin:0">See it live</p>
+    <div class="btns">
+      <a class="gbtn gbtn--solid" href="https://kadelrosario.github.io/aetheria-online/" target="_blank" rel="noopener">Visit the live site
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="gbtn gbtn--line" href="https://github.com/kadelrosario/aetheria-online" target="_blank" rel="noopener">Source code</a>
+      <a class="gbtn gbtn--line" href="my-projects.html">All projects</a>
+    </div>
+  </section>
+</main>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot">
+  <button type="button" aria-label="Close">×</button>
+  <img alt="">
+</dialog>
+
+<a class="back" href="my-projects.html">Back to My Projects</a>   <!-- pinned top-left (css/site.css) -->
+
+<!-- bottom menu: the same on every page (icons drawn here, no icon library needed) -->
+<nav class="menu" aria-label="Main">
+  <a href="index.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11.2 12 3.8l9 7.4V20a1 1 0 0 1-1 1h-5.2v-5.6H9.2V21H4a1 1 0 0 1-1-1z"/></svg>
+    <span class="sr-only">Home</span>
+  </a>
+  <a href="about-me.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.6" r="4.3"/><path d="M3.6 21c0-4.6 3.8-7.4 8.4-7.4s8.4 2.8 8.4 7.4z"/></svg>
+    <span class="sr-only">About Me</span>
+  </a>
+  <a href="my-projects.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.3 3.2a1.6 1.6 0 0 1 2.3 0l2.2 2.2a1.6 1.6 0 0 1 0 2.3L10.4 18.1 6 19.2l1.1-4.4z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M2.6 20.6c1.4-2.2 2.9-2.3 3.6-.9.6 1.2 1.9 1.3 3.3.3"/></svg>
+    <span class="sr-only">My Projects</span>
+  </a>
+  <a href="contact-me.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.7 10.6a15.6 15.6 0 0 0 6.7 6.7l2.2-2.2a1 1 0 0 1 1-.25 11.5 11.5 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.58 3.6a1 1 0 0 1-.25 1z"/></svg>
+    <span class="sr-only">Contact Me</span>
+  </a>
+</nav>
+<script src="js/site.js"></script>
+<script src="js/gold-dust.js"></script>   <!-- gold dust in the sky -->
+<script src="js/case-study.js"></script>   <!-- banner light, lightbox, reveal -->
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-section="my-projects.html">   <!-- part of My Projects: its menu icon stays lit (js/site.js) -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="page-transition.js?v=2"></script>   <!-- warp back to the landing page -->
+<title>Otaku Central · Case Study · Karl Albert del Rosario</title>
+<meta name="description" content="Case study: a bold, responsive website for an anime and cosplay convention, with a video hero, a tabbed calendar of events and an interactive ticket picker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Rajdhani:wght@500;600;700&family=Unbounded:wght@700;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/marble-sky.css">   <!-- marble sky background, same as My Projects -->
+<link rel="stylesheet" href="css/cursor.css">
+<script src="js/cursor.js"></script>   <!-- custom cursors -->
+<script src="js/fog.js"></script>   <!-- fog between pages (menu clicks) -->
+<link rel="stylesheet" href="css/case-study.css">   <!-- shared case study layout -->
+</head>
+<body>
+
+<main>
+  <!-- 1. banner -->
+  <section class="banner" aria-label="Project banner">
+    <figure class="frame" id="banner">
+      <img src="images/case-studies/otaku/banner.jpg" width="1600" height="760" style="object-position: 50% 16%"
+           alt="Two cosplayers at a convention, one in silver fantasy armour holding an axe, the other in a bright magical-girl costume">
+    </figure>
+  </section>
+
+  <!-- 2. title -->
+  <header class="head">
+    <p class="kicker" style="margin:0">UX/UI Design &amp; Front-end · Case Study</p>
+    <h1>Otaku Central</h1>
+    <p class="lead">A bold, responsive website for an anime and cosplay convention: a full-screen video welcome, a tabbed three-day calendar and a ticket picker that explains every pass before you buy.</p>
+    <span class="head__line" aria-hidden="true"></span>
+    <ul class="facts">
+      <li><span>Project</span><b>Convention website</b></li>
+      <li><span>Built with</span><b>HTML · CSS · JavaScript</b></li>
+      <li><span>Platforms</span><b>Desktop · Tablet · Phone</b></li>
+      <li><span>Live site</span><b><a href="https://kadelrosario.github.io/otaku-central/" target="_blank" rel="noopener">kadelrosario.github.io/otaku-central</a></b></li>
+    </ul>
+    <div class="btns">
+      <a class="gbtn gbtn--solid" href="https://kadelrosario.github.io/otaku-central/" target="_blank" rel="noopener">Visit the live site
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="gbtn gbtn--line" href="https://github.com/kadelrosario/otaku-central" target="_blank" rel="noopener">Source code</a>
+    </div>
+    <p class="note"><b>Note</b> · Otaku Central is a concept project. The event, schedule, prices and contact details are made up to show how a real convention site would work, and checkout is not connected.</p>
+  </header>
+
+  <!-- 3. overview -->
+  <section class="reveal" aria-labelledby="t-overview">
+    <h2 class="section-title" id="t-overview"><span class="num">01</span> Project Overview</h2>
+    <div class="split">
+      <div class="prose">
+        <p>Otaku Central is a three-day convention for <b>cosplay, anime, gaming and community</b>. Its tagline sets the tone: <b>"More than a convention. A world where you belong."</b></p>
+        <p>Convention sites are often crowded and hard to scan. The goal here was the opposite: a homepage with <b>the energy of the show floor</b>, but where the two things visitors actually come for, <b>what's on</b> and <b>how much a ticket costs</b>, are always one tap away.</p>
+        <div>
+          <h3 class="label">Highlights</h3>
+          <ul class="chips">
+            <li>Full-screen video hero</li><li>Quick-link grid</li><li>Tabbed 3-day calendar</li><li>Keyboard arrow navigation</li>
+            <li>Live ticket details panel</li><li>Day passes</li><li>Swipeable news carousel</li><li>Barcode ticket motif</li>
+            <li>Reduced-motion support</li><li>No frameworks</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box" style="place-items:stretch; align-content:start; gap:14px; padding:26px; min-height:0">
+        <h3 class="label" style="margin:0">Goals</h3>
+        <ul class="points">
+          <li>Capture the <b>excitement of a live convention</b> in the first second.</li>
+          <li>Make the <b>schedule easy to scan</b> day by day, without long pages.</li>
+          <li>Help visitors <b>compare passes</b> and see exactly what each includes.</li>
+          <li>Feel just as good <b>on a phone</b>, where most fans will check the times.</li>
+        </ul>
+        <i class="box__glint" aria-hidden="true"></i>
+      </div>
+    </div>
+    <h3 class="label" style="margin-top:34px">User flow</h3>
+    <ol class="flow">
+      <li><b>Welcome</b>Video hero with six quick links</li>
+      <li><b>Latest news</b>Four stories from the convention</li>
+      <li><b>Calendar</b>Pick a day, scan its events</li>
+      <li><b>Tickets</b>Compare passes, see the details</li>
+      <li><b>Footer</b>Newsletter, links and contact</li>
+    </ol>
+  </section>
+
+  <!-- 4. hero -->
+  <section class="reveal" aria-labelledby="t-hero">
+    <h2 class="section-title" id="t-hero"><span class="num">02</span> First Impression</h2>
+    <div class="split">
+      <div class="stack">
+        <p class="prose"><b class="lead-in">The show floor, on screen.</b> The page opens on a full-screen video of cosplayers walking the convention hall, so the first thing visitors feel is the crowd and the costumes.</p>
+        <div>
+          <h3 class="label">Details</h3>
+          <ul class="points">
+            <li>A huge, slanted <b>OTAKU</b> wordmark with a black outline, sitting on a navy and coral <b>CENTRAL</b> tag, like an anime title card.</li>
+            <li>Six orange <b>quick links</b> (Pricing, Calendar, Merchants, Cosplay, Guests, About Us) replace a hidden menu, so every main section is visible straight away.</li>
+            <li>A frosted-glass header keeps <b>Buy Tickets</b> in reach and turns solid once you scroll.</li>
+            <li>The video is muted and looping, and it <b>pauses for visitors who prefer reduced motion</b>.</li>
+          </ul>
+        </div>
+      </div>
+      <figure>
+        <div class="frame"><img class="zoom" src="images/case-studies/otaku/hero.jpg" width="1440" height="900" loading="lazy" alt="The Otaku Central homepage: the OTAKU CENTRAL title and six orange buttons over a video of cosplayers"></div>
+        <figcaption><b>Desktop hero</b> (1440 × 900)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5. news + tagline -->
+  <section class="reveal" aria-labelledby="t-news">
+    <h2 class="section-title" id="t-news"><span class="num">03</span> News &amp; Identity</h2>
+    <div class="split split--flip">
+      <div class="stack">
+        <p class="prose"><b class="lead-in">Stories first, then the brand.</b> Right under the hero, four news cards (Behind the Costumes, Tournament Brackets, Meet the Voice Actors, Artist Alley Preview) give returning fans a reason to scroll.</p>
+        <div>
+          <h3 class="label">The mountain and the red sun</h3>
+          <ul class="points">
+            <li>A minimal illustration of a mountain under a <b>red sun</b> carries the tagline "More than a convention / World where you belong", a nod to Japanese design.</li>
+            <li>A <b>barcode</b> stamped "Otaku Central" turns the brand into a ticket. The same barcode returns on every pass and in the footer.</li>
+            <li>The news illustrations are drawn as <b>lightweight SVG</b> files, so they stay sharp on any screen.</li>
+          </ul>
+        </div>
+      </div>
+      <figure>
+        <div class="frame"><img class="zoom" src="images/case-studies/otaku/news.jpg" width="1440" height="930" loading="lazy" alt="Four news cards above a mountain illustration with a red sun and the tagline More than a convention, World where you belong"></div>
+        <figcaption><b>News cards</b> and the tagline artwork</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 6. calendar -->
+  <section class="reveal" aria-labelledby="t-cal">
+    <h2 class="section-title" id="t-cal"><span class="num">04</span> Calendar of Events</h2>
+    <div class="split">
+      <div class="stack">
+        <p class="prose"><b class="lead-in">Three days, one board.</b> Instead of a long schedule page, the calendar is a single board with a tab for each day: Kickoff Day, Competition Day and the Finale.</p>
+        <div>
+          <h3 class="label">How it works</h3>
+          <ul class="points">
+            <li>Choosing a day swaps in its <b>title, short summary and events</b>, with a quick fade so the change is easy to notice.</li>
+            <li>Small stats are worked out from the data: <b>number of events, number of locations</b> and the opening hours.</li>
+            <li>Built as proper <b>accessible tabs</b>: the arrow keys move between days, and screen readers hear the new day as it loads.</li>
+            <li>On phones the three columns become <b>stacked cards</b>, with time, event and location on separate lines.</li>
+          </ul>
+        </div>
+      </div>
+      <figure>
+        <div class="frame"><img class="zoom" src="images/case-studies/otaku/calendar.jpg" width="1440" height="1210" loading="lazy" alt="The Calendar of Events board with Day 1, Day 2 and Day 3 tabs and a table of times, events and locations"></div>
+        <figcaption><b>Day 1 · Kickoff Day</b> on desktop</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 7. tickets -->
+  <section class="reveal" aria-labelledby="t-tix">
+    <h2 class="section-title" id="t-tix"><span class="num">05</span> Tickets</h2>
+    <div class="split split--flip">
+      <div class="stack">
+        <p class="prose"><b class="lead-in">Compare, then commit.</b> Three weekend passes sit side by side, each styled like a real ticket in its own colour: <b>Platinum</b> blue, <b>Gold</b> yellow and <b>Silver</b> grey, with a tear-off barcode stub.</p>
+        <div>
+          <h3 class="label">Interaction</h3>
+          <ul class="points">
+            <li>Selecting a pass fills the <b>Selected pass</b> panel with its price, description, perks, validity, delivery and refund policy.</li>
+            <li><b>Buy Now</b> also selects that pass and shows a friendly message (checkout is not connected in this concept).</li>
+            <li>Below, four <b>Day Passes</b> (Adult, Kids, Family, Seniors) cover single-day visits. The Family pass is highlighted as the best value.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="frame"><img class="zoom" src="images/case-studies/otaku/tickets.jpg" width="1440" height="1068" loading="lazy" alt="The Tickets section: a selected pass panel beside Platinum, Gold and Silver ticket cards"></div>
+        <div class="frame"><img class="zoom" src="images/case-studies/otaku/day-passes.jpg" width="1440" height="622" loading="lazy" alt="Four day pass cards: Adult, Kids, Family and Seniors"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. footer -->
+  <section class="reveal" aria-labelledby="t-footer">
+    <h2 class="section-title" id="t-footer"><span class="num">06</span> Footer</h2>
+    <div class="split">
+      <div class="stack">
+        <p class="prose"><b class="lead-in">Everything else, in one place.</b> A deep navy footer brings the brand back with a short welcome, a newsletter sign-up and three columns of links: Explore, Tickets and Contact.</p>
+        <ul class="points">
+          <li>Social icons, legal links and a <b>Back to top</b> link.</li>
+          <li>The barcode returns one last time, closing the ticket theme.</li>
+        </ul>
+      </div>
+      <figure>
+        <div class="frame"><img class="zoom" src="images/case-studies/otaku/footer.jpg" width="1440" height="412" loading="lazy" alt="The navy footer with a newsletter form, link columns and social icons"></div>
+        <figcaption><b>Footer</b> on desktop</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 9. responsive -->
+  <section class="reveal" aria-labelledby="t-responsive">
+    <h2 class="section-title" id="t-responsive"><span class="num">07</span> Responsive Design</h2>
+    <h3 class="label">Tablet</h3>
+    <div class="devices">
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/otaku/tablet-hero.jpg" width="768" height="1024" loading="lazy" alt="Tablet: hero"></div><figcaption>Hero</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/otaku/tablet-news.jpg" width="768" height="1024" loading="lazy" alt="Tablet: news cards in two columns"></div><figcaption>News</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/otaku/tablet-calendar.jpg" width="768" height="1024" loading="lazy" alt="Tablet: calendar of events"></div><figcaption>Calendar</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/otaku/tablet-tickets.jpg" width="768" height="1024" loading="lazy" alt="Tablet: tickets"></div><figcaption>Tickets</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/otaku/tablet-footer.jpg" width="768" height="1024" loading="lazy" alt="Tablet: day passes and footer"></div><figcaption>Footer</figcaption></figure>
+    </div>
+    <h3 class="label" style="margin-top:30px">Phone</h3>
+    <div class="devices">
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/otaku/phone-hero.jpg" width="390" height="844" loading="lazy" alt="Phone: hero with the quick links in two columns"></div><figcaption>Hero</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/otaku/phone-news.jpg" width="390" height="844" loading="lazy" alt="Phone: swipeable news carousel"></div><figcaption>News carousel</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/otaku/phone-calendar.jpg" width="390" height="844" loading="lazy" alt="Phone: calendar events as stacked cards"></div><figcaption>Calendar</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/otaku/phone-tickets.jpg" width="390" height="844" loading="lazy" alt="Phone: Platinum and Gold ticket cards stacked"></div><figcaption>Tickets</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/otaku/phone-day-passes.jpg" width="390" height="844" loading="lazy" alt="Phone: day pass cards"></div><figcaption>Day passes</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/otaku/phone-footer.jpg" width="390" height="844" loading="lazy" alt="Phone: footer"></div><figcaption>Footer</figcaption></figure>
+    </div>
+    <div class="cards" style="margin-top:8px">
+      <div class="box"><h3>News carousel</h3><p>On phones the four news cards become a <b>swipeable carousel</b> that snaps to each card, with arrows and dots that track where you are.</p><i class="box__glint" aria-hidden="true"></i></div>
+      <div class="box"><h3>Readable schedule</h3><p>The calendar table turns into <b>stacked event cards</b>, so long event names never get squeezed into narrow columns.</p><i class="box__glint" aria-hidden="true"></i></div>
+      <div class="box"><h3>Thumb-friendly</h3><p>Quick links fall into <b>two columns</b>, ticket cards stack, and every button stays large enough to tap.</p><i class="box__glint" aria-hidden="true"></i></div>
+    </div>
+  </section>
+
+  <!-- 10. design system -->
+  <section class="reveal" aria-labelledby="t-design">
+    <h2 class="section-title" id="t-design"><span class="num">08</span> Design System</h2>
+    <ul class="swatches" style="grid-template-columns: repeat(auto-fit, minmax(120px, 1fr))">
+      <li><i style="background:#FF7F1E"></i><b>Orange</b><code>#FF7F1E</code>Buttons &amp; links</li>
+      <li><i style="background:#221F3E"></i><b>Navy</b><code>#221F3E</code>Tag &amp; footer</li>
+      <li><i style="background:#FF4D5A"></i><b>Coral</b><code>#FF4D5A</code>Accents</li>
+      <li><i style="background:#FF0000"></i><b>Sun red</b><code>#FF0000</code>Artwork</li>
+      <li><i style="background:#34455F"></i><b>Mountain</b><code>#34455F</code>Artwork</li>
+      <li><i style="background:#003C96"></i><b>Platinum</b><code>#003C96</code>Pass</li>
+      <li><i style="background:#E0A400"></i><b>Gold</b><code>#E0A400</code>Pass</li>
+      <li><i style="background:#CDC9C2"></i><b>Silver</b><code>#CDC9C2</code>Pass</li>
+    </ul>
+    <div class="ds">
+      <div class="box">
+        <h3>Typography</h3>
+        <p class="sample" style="font-family:'Unbounded', 'Arial Black', sans-serif; font-weight:900; text-transform:uppercase">Unbounded</p>
+        <p>Titles, buttons, tabs and prices: wide, heavy and loud, like convention signage.</p>
+        <p class="sample" style="font-family:'Outfit', system-ui, sans-serif; font-weight:600">Outfit</p>
+        <p>Body text, descriptions and small labels: clean and easy to read.</p>
+        <i class="box__glint" aria-hidden="true"></i>
+      </div>
+      <div class="box">
+        <h3>Components &amp; breakpoints</h3>
+        <p><b>Orange buttons</b> with uppercase labels, <b>ticket cards</b> with a barcode stub, rounded <b>day pass cards</b> and a <b>toast</b> message for feedback.</p>
+        <table class="bp">
+          <thead><tr><th scope="col">Screen</th><th scope="col">Layout</th></tr></thead>
+          <tbody>
+            <tr><td>Above 1000px</td><td>Full desktop: 4 news cards, 4 day passes</td></tr>
+            <tr><td>Up to 1000px</td><td>News and day passes in two columns</td></tr>
+            <tr><td>Up to 900px</td><td>Tickets stack, footer in two columns</td></tr>
+            <tr><td>Up to 680px</td><td>Calendar rows become stacked cards</td></tr>
+            <tr><td>560px and below</td><td>Phone: news carousel, 2-column quick links</td></tr>
+          </tbody>
+        </table>
+        <i class="box__glint" aria-hidden="true"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. build -->
+  <section class="reveal" aria-labelledby="t-build">
+    <h2 class="section-title" id="t-build"><span class="num">09</span> Behind the Scenes</h2>
+    <div class="split">
+<pre class="tree" aria-label="Project files">otaku-central/
+├── index.html      <em>the whole one-page site</em>
+├── styles.css      <em>layout, colours, breakpoints</em>
+├── main.js         <em>calendar, tickets, carousel</em>
+├── hero.mp4        <em>looping hero video</em>
+├── news-1…4.svg    <em>news illustrations</em>
+└── .github/workflows/
+    └── static.yml  <em>auto-deploy to GitHub Pages</em></pre>
+      <div class="cards">
+        <div class="box"><h3>Data-driven</h3><p>The calendar and passes are stored as data in <b>main.js</b>. Change a time or a price once and the page updates everywhere it appears.</p><i class="box__glint" aria-hidden="true"></i></div>
+        <div class="box"><h3>No frameworks</h3><p>Plain HTML, CSS and JavaScript in three small files, so the page loads quickly and is easy to maintain.</p><i class="box__glint" aria-hidden="true"></i></div>
+        <div class="box"><h3>Accessible</h3><p>Real tab controls with arrow keys, pressed states on the passes, announcements for changing content, and support for reduced motion.</p><i class="box__glint" aria-hidden="true"></i></div>
+        <div class="box"><h3>Auto-deploy</h3><p>A GitHub Actions workflow publishes the site to GitHub Pages every time a change is pushed.</p><i class="box__glint" aria-hidden="true"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. see it live -->
+  <section class="end reveal" aria-label="See it live">
+    <span class="head__line" aria-hidden="true"></span>
+    <p class="kicker" style="margin:0">See it live</p>
+    <div class="btns">
+      <a class="gbtn gbtn--solid" href="https://kadelrosario.github.io/otaku-central/" target="_blank" rel="noopener">Visit the live site
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="gbtn gbtn--line" href="https://github.com/kadelrosario/otaku-central" target="_blank" rel="noopener">Source code</a>
+      <a class="gbtn gbtn--line" href="my-projects.html">All projects</a>
+    </div>
+  </section>
+</main>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot">
+  <button type="button" aria-label="Close">×</button>
+  <img alt="">
+</dialog>
+
+<a class="back" href="my-projects.html">Back to My Projects</a>   <!-- pinned top-left (css/site.css) -->
+
+<!-- bottom menu: the same on every page (icons drawn here, no icon library needed) -->
+<nav class="menu" aria-label="Main">
+  <a href="index.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11.2 12 3.8l9 7.4V20a1 1 0 0 1-1 1h-5.2v-5.6H9.2V21H4a1 1 0 0 1-1-1z"/></svg>
+    <span class="sr-only">Home</span>
+  </a>
+  <a href="about-me.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.6" r="4.3"/><path d="M3.6 21c0-4.6 3.8-7.4 8.4-7.4s8.4 2.8 8.4 7.4z"/></svg>
+    <span class="sr-only">About Me</span>
+  </a>
+  <a href="my-projects.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.3 3.2a1.6 1.6 0 0 1 2.3 0l2.2 2.2a1.6 1.6 0 0 1 0 2.3L10.4 18.1 6 19.2l1.1-4.4z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M2.6 20.6c1.4-2.2 2.9-2.3 3.6-.9.6 1.2 1.9 1.3 3.3.3"/></svg>
+    <span class="sr-only">My Projects</span>
+  </a>
+  <a href="contact-me.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.7 10.6a15.6 15.6 0 0 0 6.7 6.7l2.2-2.2a1 1 0 0 1 1-.25 11.5 11.5 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.58 3.6a1 1 0 0 1-.25 1z"/></svg>
+    <span class="sr-only">Contact Me</span>
+  </a>
+</nav>
+<script src="js/site.js"></script>
+<script src="js/gold-dust.js"></script>   <!-- gold dust in the sky -->
+<script src="js/case-study.js"></script>   <!-- banner light, lightbox, reveal -->
+</body>
+</html>

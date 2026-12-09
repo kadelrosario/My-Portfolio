@@ -8,10 +8,12 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pageOf = (url) => (new URL(url, location.href).pathname.split('/').pop() || 'index.html');
   const here = pageOf(location.href);
+  const section = document.documentElement.dataset.section;   // a sub-page (like a case study) lights its parent's icon
 
   for (const a of document.querySelectorAll('.menu a')) {
     const current = pageOf(a.href) === here;
     if (current) a.setAttribute('aria-current', 'page');
+    else if (section && pageOf(a.href) === section) a.setAttribute('aria-current', 'true');
     else a.removeAttribute('aria-current');
 
     a.addEventListener('click', (e) => {
