@@ -1,11 +1,16 @@
 /* ===== Nebula sky background (About Me, Contact Me) =====
  * The night twin of the homepage's marble sky: the same swirling cloud vortex in violet and blue,
  * with a warm portal light at its heart, cyan and gold threads, violet clouds below
- * (images/nebula-sky.svg) and icy dust drifting up (js/gold-dust.js with data-tint="ice").
+ * (images/nebula-sky.svg).
  * Use: <link rel="stylesheet" href="css/nebula-sky.css"> after the page's own styles.
  */
-body {
-  background: #16132f url(../images/nebula-sky.svg) center / cover no-repeat fixed;
+/* the sky sits on its own fixed layer, so scrolling only moves the page over it instead of redrawing it.
+   images/nebula-sky.jpg is images/nebula-sky.svg rendered once (its noise filters were too slow to redraw on every scroll) */
+html { background: #16132f; }
+body { background: transparent; }
+html::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: #16132f url(../images/nebula-sky.jpg) center / cover no-repeat;
+  transform: translateZ(0);   /* its own layer: drawn once, never repainted while scrolling */
 }
-.gold-dust { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-main { position: relative; z-index: 1; }   /* content above the dust */
+main { position: relative; z-index: 1; }
