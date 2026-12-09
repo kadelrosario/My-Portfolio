@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" data-section="my-projects.html">   <!-- part of My Projects: its menu icon stays lit (js/site.js) -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="page-transition.js?v=2"></script>   <!-- warp back to the landing page -->
+<title>The Bare · Case Study · Karl Albert del Rosario</title>
+<meta name="description" content="Case study: a one-frame skincare store, designed in Figma and built by hand in HTML, CSS and JavaScript, with a full shopping flow from browsing to checkout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Rajdhani:wght@500;600;700&family=Cutive+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/marble-sky.css">   <!-- marble sky background, same as My Projects -->
+<link rel="stylesheet" href="css/cursor.css">
+<script src="js/cursor.js"></script>   <!-- custom cursors -->
+<script src="js/fog.js"></script>   <!-- fog between pages (menu clicks) -->
+<link rel="stylesheet" href="css/case-study.css">   <!-- shared case study layout -->
+<style>
+  .stats--4 { grid-template-columns: repeat(4, 1fr); }
+  .stats--4 small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+  @media (max-width: 760px) {
+    .stats--4 { grid-template-columns: 1fr 1fr; }
+    .stats--4 li:nth-child(3) { border-left: 0; }
+    .stats--4 li:nth-child(n+3) { border-top: 1px solid var(--gold-soft); }
+  }
+  .mono { font-family: 'Cutive Mono', 'Courier New', monospace; }
+  /* a wide desktop screenshot beside a narrow phone one, at every size */
+  .pair--wide { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) !important; align-items: start; }
+  @media print { .stats--4 { grid-template-columns: repeat(4, 1fr) !important; } }
+</style>
+</head>
+<body>
+
+<main>
+  <!-- 1. banner -->
+  <section class="banner" aria-label="Project banner">
+    <figure class="frame" id="banner">
+      <img src="images/case-studies/the-bare/banner.jpg" width="2120" height="520" style="object-position: 50% 75%"
+           alt="The Bare's five products in a row on a linen background: a bath kit, Bergamot and Hinoki body wash, body lotion, a stack of soaps and face cream">
+    </figure>
+  </section>
+
+  <!-- 2. title -->
+  <header class="head">
+    <p class="kicker" style="margin:0">UX/UI Design &amp; Front-end · Case Study</p>
+    <h1>The Bare</h1>
+    <p class="lead">A one-frame skincare store, designed in Figma and built by hand in HTML, CSS and JavaScript, with the whole shopping journey from browsing to checkout.</p>
+    <span class="head__line" aria-hidden="true"></span>
+    <ul class="facts">
+      <li><span>Role</span><b>UI/UX Design · Front-end</b></li>
+      <li><span>Tools</span><b>Figma · HTML · CSS · JavaScript</b></li>
+      <li><span>Scope</span><b>4 sections + 5 store pages</b></li>
+      <li><span>Live site</span><b><a href="https://kadelrosario.github.io/the-bare/" target="_blank" rel="noopener">kadelrosario.github.io/the-bare</a></b></li>
+    </ul>
+    <div class="btns">
+      <a class="gbtn gbtn--solid" href="https://kadelrosario.github.io/the-bare/" target="_blank" rel="noopener">Visit the live site
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="gbtn gbtn--line" href="https://github.com/kadelrosario/the-bare" target="_blank" rel="noopener">Source code</a>
+    </div>
+    <p class="credits"><b>Photo credits</b> · The product photography on The Bare website (and in the banner and screenshots on this page) is from free stock libraries:
+      <a href="https://www.shopify.com/stock-photos" target="_blank" rel="noopener">Shopify Burst</a>,
+      <a href="https://kaboompics.com/" target="_blank" rel="noopener">Kaboompics</a>,
+      <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>,
+      <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> and
+      <a href="https://pixabay.com/" target="_blank" rel="noopener">Pixabay</a>.</p>
+    <p class="note"><b>Note</b> · The Bare is a fictional brand. The "Product image" cards are placeholders, and checkout is a working demo: no real payments are taken.</p>
+  </header>
+
+  <!-- 3. overview -->
+  <section class="reveal" aria-labelledby="t-overview">
+    <h2 class="section-title" id="t-overview"><span class="num">01</span> Project Overview</h2>
+    <ul class="stats stats--4">
+      <li><b>4</b><span>Sections</span><small>Home, New Arrivals, Shop, Stay in Touch</small></li>
+      <li><b>5</b><span>Store pages</span><small>Login/Register, Cart, Checkout, Thank-you, Error 404</small></li>
+      <li><b>3</b><span>Layouts</span><small>Desktop, tablet and phone, each matched to its own mockup</small></li>
+      <li><b>0</b><span>Frameworks</span><small>Plain HTML, CSS and JavaScript</small></li>
+    </ul>
+    <div class="split">
+      <div class="prose">
+        <p>The Bare is a fictional minimalist skincare brand. The brief was a <b>calm, gallery-like online store</b> where the products do the talking: soft neutrals, generous white space and a single typewriter typeface.</p>
+        <p>Instead of a long scrolling page, the site is a <b>one-frame experience</b>. The header and footer stay fixed, and four full-screen sections slide up and down inside the frame, like turning the pages of a printed catalogue.</p>
+        <div>
+          <h3 class="label">Tools</h3>
+          <ul class="chips">
+            <li>Figma</li><li>HTML5</li><li>CSS3 (Grid, Flexbox, clamp)</li><li>Vanilla JavaScript</li>
+            <li>Web Animations API</li><li>WebP images</li><li>Git &amp; GitHub Pages</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box" style="place-items:stretch; align-content:start; gap:14px; padding:26px; min-height:0">
+        <h3 class="label" style="margin:0">Goals</h3>
+        <ul class="points">
+          <li>Keep the <b>editorial, print-like feel</b> from the Figma mockups on every screen size.</li>
+          <li>Make shopping <b>complete</b>: browse, product details, cart, checkout and confirmation.</li>
+          <li>Keep navigation <b>obvious</b>: dots, numbered pager arrows, keyboard, wheel and swipe.</li>
+          <li>Stay <b>light and fast</b>: one HTML file, no frameworks, no build step.</li>
+        </ul>
+        <i class="box__glint" aria-hidden="true"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. design system -->
+  <section class="reveal" aria-labelledby="t-design">
+    <h2 class="section-title" id="t-design"><span class="num">02</span> Design System</h2>
+    <div class="split">
+      <div class="stack">
+        <p class="prose"><b class="lead-in">Quiet, typewritten, neutral.</b> <b>Cutive Mono</b> is used for every word on the site. The wide letter-spacing (0.06–0.12em) and typewriter shapes give the brand an honest, handmade, "label on a bottle" voice. Sizes scale with the screen using CSS <code>clamp()</code>, so headings stay balanced from 375px phones to 1440px desktops.</p>
+        <ul class="swatches" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+          <li><i style="background:#111"></i><b>Ink</b><code>#111</code>Text</li>
+          <li><i style="background:#555"></i><b>Hover</b><code>#555</code>Hover states</li>
+          <li><i style="background:#D9D9D9"></i><b>Buttons</b><code>#D9D9D9</code>Buttons</li>
+          <li><i style="background:#F6F4F0"></i><b>Linen</b><code>#F6F4F0</code>Product cards</li>
+          <li><i style="background:#FFF"></i><b>Paper</b><code>#FFF</code>Page</li>
+          <li><i style="background:#9B2C2C"></i><b>Errors</b><code>#9B2C2C</code>Form errors</li>
+        </ul>
+        <p class="prose">Colour is kept almost entirely monochrome so the warm product photos carry the page. A single muted red is reserved for form errors.</p>
+      </div>
+      <div class="stack">
+        <div class="box" style="place-items:stretch; align-content:start; gap:12px; padding:26px; min-height:0">
+          <h3 class="label" style="margin:0">Typography</h3>
+          <p class="mono" style="font-size:clamp(34px,4vw,52px); letter-spacing:.12em; color:#111; line-height:1.1">Aa Bb Cc</p>
+          <p class="mono" style="font-size:18px; letter-spacing:.08em; color:#111">The Bare Body Lotion</p>
+          <i class="box__glint" aria-hidden="true"></i>
+        </div>
+        <div>
+          <h3 class="label">Layout &amp; motion</h3>
+          <ul class="points">
+            <li><b>Fixed frame.</b> The logo, menu, account, cart, footer and the corner pager arrows never move. Only the content inside the frame changes.</li>
+            <li><b>Page transitions.</b> Sections glide vertically with a soft ease-out curve, and the "01 / 04" counter rolls with them.</li>
+            <li><b>Small, consistent details.</b> Round dots for position, « » arrows for paging, + / − for accordions and a red border plus a short message for errors.</li>
+            <li><b>Respectful motion.</b> All animation is switched off for visitors whose system asks for reduced motion.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. home carousel -->
+  <section class="reveal" aria-labelledby="t-home">
+    <h2 class="section-title" id="t-home"><span class="num">03</span> Home: a Five-Product Carousel</h2>
+    <div class="split">
+      <div class="stack">
+        <p class="prose">The landing section introduces five hero products, one at a time: <b>Body Lotion, Bergamot &amp; Hinoki, Earth &amp; Oath soap, Pure Bath Kit</b> and <b>Face Cream</b>.</p>
+        <ul class="points">
+          <li>Slides change on their own, and <b>pause</b> while the visitor hovers over them, leaves the section or switches browser tabs.</li>
+          <li>Dots under the copy let the visitor jump to any product. On touch screens a left or right <b>swipe</b> changes the product.</li>
+          <li>Each "Shop Now" button takes the visitor straight to the Shop section.</li>
+          <li>Product photos are cut-outs saved as <b>WebP</b>, so the page stays light (about 30–220 KB each).</li>
+        </ul>
+      </div>
+      <figure>
+        <div class="frame"><img class="zoom" src="images/case-studies/the-bare/home-lotion.jpg" width="2000" height="1250" loading="lazy" alt="The Bare homepage: The Bare Body Lotion beside its description and a Shop Now button"></div>
+        <figcaption><b>Slide 1</b> · Body Lotion, with the fixed header, footer, side dots and corner pager</figcaption>
+      </figure>
+    </div>
+    <div class="cards" style="margin-top:22px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))">
+      <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/the-bare/home-bergamot.jpg" width="2000" height="1250" loading="lazy" alt="Slide 2: Bergamot and Hinoki body wash"></div><figcaption>Slide 2 · Bergamot &amp; Hinoki</figcaption></figure>
+      <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/the-bare/home-earth-oath.jpg" width="2000" height="1250" loading="lazy" alt="Slide 3: Earth and Oath soap"></div><figcaption>Slide 3 · Earth &amp; Oath</figcaption></figure>
+      <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/the-bare/home-bath-kit.jpg" width="2000" height="1250" loading="lazy" alt="Slide 4: Pure Bath Kit"></div><figcaption>Slide 4 · Pure Bath Kit</figcaption></figure>
+      <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/the-bare/home-face-cream.jpg" width="2000" height="1250" loading="lazy" alt="Slide 5: Face Cream"></div><figcaption>Slide 5 · Face Cream</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 6. browsing -->
+  <section class="reveal" aria-labelledby="t-browse">
+    <h2 class="section-title" id="t-browse"><span class="num">04</span> Browsing the Collection</h2>
+    <div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))">
+      <div class="stack">
+        <div class="frame"><img class="zoom" src="images/case-studies/the-bare/new-arrivals.jpg" width="2000" height="1250" loading="lazy" alt="The New Arrivals section with four product cards"></div>
+        <p class="prose"><b class="lead-in">New Arrivals</b> Four of the newest products in a clean row, with a short intro. Every card opens the product pop-up.</p>
+      </div>
+      <div class="stack">
+        <div class="frame"><img class="zoom" src="images/case-studies/the-bare/shop.jpg" width="2000" height="1250" loading="lazy" alt="The Shop section with a grid of product cards"></div>
+        <p class="prose"><b class="lead-in">Shop</b> The full catalogue scrolls inside the frame, with numbered pages (« 1 2 3 ») underneath. The page always opens at the "Shop" title.</p>
+      </div>
+      <div class="stack">
+        <div class="frame"><img class="zoom" src="images/case-studies/the-bare/shop-filter.jpg" width="2000" height="1250" loading="lazy" alt="The Shop section with the filter panel open"></div>
+        <p class="prose"><b class="lead-in">Filter</b> The Filter button slides open a panel for Category, Volume, Brand and Price. It closes again with the same button, and Reset clears every choice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. product pop-up -->
+  <section class="reveal" aria-labelledby="t-product">
+    <h2 class="section-title" id="t-product"><span class="num">05</span> Product Details</h2>
+    <div class="split split--flip">
+      <div class="stack">
+        <p class="prose"><b class="lead-in">A pop-up instead of a new page.</b> The shop blurs behind the pop-up, so the visitor never loses their place.</p>
+        <ul class="points">
+          <li>Clicking any product card opens details: photo, price, description, <b>quantity stepper</b>, Add to cart and Save.</li>
+          <li>Ingredients, Shipping and Exchanges &amp; Returns open as <b>accordions</b> (+ / −).</li>
+          <li>"You may like" shows six related products. On tablet and phone it becomes a <b>swipeable row</b> with « dots » under it.</li>
+          <li>The pop-up closes with ×, the Esc key or a click on the blurred background. <b>Focus returns</b> to the card the visitor came from.</li>
+        </ul>
+      </div>
+      <div class="pair pair--wide">
+        <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/the-bare/product-popup.jpg" width="2000" height="1250" loading="lazy" alt="The product pop-up over a blurred shop page"></div><figcaption>Desktop pop-up</figcaption></figure>
+        <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/the-bare/phone-you-may-like.jpg" width="750" height="1624" loading="lazy" alt="Phone: the You may like row inside the product pop-up"></div><figcaption>Phone · "You may like"</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. menu + newsletter -->
+  <section class="reveal" aria-labelledby="t-menu">
+    <h2 class="section-title" id="t-menu"><span class="num">06</span> Mega Menu &amp; Newsletter</h2>
+    <div class="split">
+      <div class="stack">
+        <p class="prose"><b class="lead-in">One menu, two shapes.</b> The hamburger opens a full-screen black menu. On desktop, the Body, Hand, Face and Accessories categories sit in four columns that fade in one after another.</p>
+        <p class="prose">On tablet and phone the same menu becomes a list of dropdowns. The header links (Home, Shop, New Arrivals, Sale) sit under "Main Menu", and only one dropdown is open at a time.</p>
+        <p class="prose"><b>Stay in Touch</b>, the fourth section, is a simple newsletter sign-up. The email is checked before the visitor is signed up.</p>
+      </div>
+      <div class="stack">
+        <div class="pair pair--wide">
+          <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/the-bare/mega-menu.jpg" width="2000" height="1250" loading="lazy" alt="The full-screen black mega menu with four category columns"></div><figcaption>Desktop mega menu</figcaption></figure>
+          <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/the-bare/phone-menu.jpg" width="750" height="1624" loading="lazy" alt="Phone: the menu as a list of dropdowns"></div><figcaption>Phone menu</figcaption></figure>
+        </div>
+        <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/the-bare/stay-in-touch.jpg" width="2000" height="1250" loading="lazy" alt="The Stay in Touch newsletter section"></div><figcaption>Stay in Touch</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. store pages -->
+  <section class="reveal" aria-labelledby="t-store">
+    <h2 class="section-title" id="t-store"><span class="num">07</span> Store Pages</h2>
+    <div class="pair">
+      <div class="stack">
+        <div class="frame"><img class="zoom" src="images/case-studies/the-bare/login.jpg" width="2000" height="1250" loading="lazy" alt="The Login and Register page"></div>
+        <p class="prose"><b class="lead-in">Login / Register</b> Opens from the account icon. Both forms are checked as the visitor types: a valid email address, and a password of at least 8 characters to register. Each problem is shown in red under its own field.</p>
+      </div>
+      <div class="stack">
+        <div class="frame"><img class="zoom" src="images/case-studies/the-bare/cart.jpg" width="2000" height="1250" loading="lazy" alt="The Cart page with three items and an order summary"></div>
+        <p class="prose"><b class="lead-in">Cart</b> Opens from the cart icon, whose badge shows the item count. Quantities and removals update the order summary live. The summary adds the delivery fee and 8% tax, and the promo code <code>BARE10</code> takes 10% off.</p>
+      </div>
+    </div>
+
+    <h3 class="label" style="margin-top:40px">Checkout: a form that helps, not blocks</h3>
+    <div class="pair">
+      <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/the-bare/checkout.jpg" width="2000" height="1250" loading="lazy" alt="The Checkout page with billing details"></div><figcaption>Billing details</figcaption></figure>
+      <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/the-bare/checkout-delivery.jpg" width="2000" height="1250" loading="lazy" alt="Checkout with a second Delivery Address form open"></div><figcaption>"Ship to a different address?" ticked: a second form drops down</figcaption></figure>
+    </div>
+    <div class="cards" style="margin-top:18px">
+      <div class="box"><h3>Drop-down delivery form</h3><p>Ticking the box slides open a second address form, and unticking it slides the form closed. A closed form is never required.</p><i class="box__glint" aria-hidden="true"></i></div>
+      <div class="box"><h3>Smart inputs</h3><p>Card numbers group into fours and light up the matching card logo. The expiry date adds its own slash, and phone fields accept digits only.</p><i class="box__glint" aria-hidden="true"></i></div>
+      <div class="box"><h3>Real validation</h3><p>The card number is checked with the Luhn checksum and the expiry must not be in the past. Every error appears under its field, and the page scrolls to the first one.</p><i class="box__glint" aria-hidden="true"></i></div>
+    </div>
+
+    <h3 class="label" style="margin-top:40px">Edge cases</h3>
+    <div class="pair">
+      <div class="stack">
+        <div class="frame"><img class="zoom" src="images/case-studies/the-bare/thank-you.jpg" width="2000" height="1250" loading="lazy" alt="The Thank you for your order page"></div>
+        <p class="prose"><b class="lead-in">Thank-you page</b> Shown only after an order really goes through. Typing the address by hand sends the visitor home. The cart empties, and the browser's Back button skips the finished checkout.</p>
+      </div>
+      <div class="stack">
+        <div class="frame"><img class="zoom" src="images/case-studies/the-bare/error-404.jpg" width="2000" height="1250" loading="lazy" alt="The Error 404 page"></div>
+        <p class="prose"><b class="lead-in">Error 404</b> Any unknown address inside the site, or a broken link on the host, lands on a friendly 404 page. It keeps the header and footer and links back to the homepage.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. responsive -->
+  <section class="reveal" aria-labelledby="t-responsive">
+    <h2 class="section-title" id="t-responsive"><span class="num">08</span> Responsive Design</h2>
+    <p class="prose" style="margin-bottom:18px"><b class="lead-in">Re-composed for tablets (768px).</b> The header keeps only the logo, account, cart and menu. The carousel stacks its photo above the copy, New Arrivals becomes a 3 + 1 grid, the Shop uses three columns, and the product pop-up turns into one long, scrollable page.</p>
+    <div class="devices">
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/the-bare/tablet-home.jpg" width="1536" height="2048" loading="lazy" alt="Tablet: home"></div><figcaption>Home</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/the-bare/tablet-new-arrivals.jpg" width="1536" height="2048" loading="lazy" alt="Tablet: New Arrivals"></div><figcaption>New Arrivals</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/the-bare/tablet-shop.jpg" width="1536" height="2048" loading="lazy" alt="Tablet: Shop"></div><figcaption>Shop</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/the-bare/tablet-product.jpg" width="1536" height="2048" loading="lazy" alt="Tablet: product page"></div><figcaption>Product</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/the-bare/tablet-menu.jpg" width="1536" height="2048" loading="lazy" alt="Tablet: menu"></div><figcaption>Menu</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/the-bare/tablet-cart.jpg" width="1536" height="2048" loading="lazy" alt="Tablet: cart"></div><figcaption>Cart</figcaption></figure>
+    </div>
+    <p class="prose" style="margin:30px 0 18px"><b class="lead-in">Built for one thumb (375px).</b> On phones everything fits in one column. The footer stacks, New Arrivals and the Shop use 2-column grids, and the photos shrink so short phones (667px tall) never overflow the frame. The store pages follow the same rules: columns stack, form fields go full width, and buttons stay large enough to tap.</p>
+    <div class="devices">
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/the-bare/phone-home.jpg" width="750" height="1624" loading="lazy" alt="Phone: home"></div><figcaption>Home</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/the-bare/phone-new-arrivals.jpg" width="750" height="1624" loading="lazy" alt="Phone: New Arrivals"></div><figcaption>New Arrivals</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/the-bare/phone-shop-filter.jpg" width="750" height="1624" loading="lazy" alt="Phone: Shop with the filter open"></div><figcaption>Shop + Filter</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/the-bare/phone-product.jpg" width="750" height="1624" loading="lazy" alt="Phone: product page"></div><figcaption>Product</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/the-bare/phone-stay-in-touch.jpg" width="750" height="1624" loading="lazy" alt="Phone: Stay in Touch"></div><figcaption>Stay in Touch</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/the-bare/phone-login.jpg" width="750" height="1624" loading="lazy" alt="Phone: login and register"></div><figcaption>Login</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/the-bare/phone-cart.jpg" width="750" height="1624" loading="lazy" alt="Phone: cart"></div><figcaption>Cart</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/the-bare/phone-checkout.jpg" width="750" height="1624" loading="lazy" alt="Phone: checkout"></div><figcaption>Checkout</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/the-bare/phone-thank-you.jpg" width="750" height="1624" loading="lazy" alt="Phone: thank-you page"></div><figcaption>Thank-you</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 11. build -->
+  <section class="reveal" aria-labelledby="t-build">
+    <h2 class="section-title" id="t-build"><span class="num">09</span> How It's Built</h2>
+    <div class="split">
+      <ul class="points">
+        <li><b>One file.</b> The whole site, with every section, store page, style and script, lives in a single HTML file of about 26 KB when gzipped.</li>
+        <li><b>Hash routing.</b> Store pages open at addresses like <code>#cart</code> and <code>#checkout</code>, so the browser's Back and Forward buttons work and links can be shared.</li>
+        <li><b>Accessible.</b> Semantic sections and dialogs, ARIA labels and states, and full keyboard control (arrows, Page Up/Down, Esc). The page behind an open pop-up is locked, and the site respects reduced-motion settings.</li>
+        <li><b>Smooth input everywhere.</b> Mouse wheel, trackpad, touch swipe, keyboard, the dots and the corner arrows all drive the same page controller.</li>
+        <li><b>Responsive by design.</b> Fluid <code>clamp()</code> sizing, plus breakpoints at 820px (tablet), 600px (phone) and a short-phone rule for 740px-tall screens.</li>
+        <li><b>Deployed</b> on GitHub Pages, with a custom 404 fallback.</li>
+      </ul>
+      <div class="box" style="place-items:stretch; align-content:start; gap:12px; padding:26px; min-height:0">
+        <h3 class="label" style="margin:0">What I learned</h3>
+        <p class="prose">Designing one frame for three screen sizes meant thinking in <b>systems rather than single pages</b>. Each section had to be re-composed, not just shrunk, so it still feels calm and intentional on a phone.</p>
+        <i class="box__glint" aria-hidden="true"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. see it live -->
+  <section class="end reveal" aria-label="See it live">
+    <span class="head__line" aria-hidden="true"></span>
+    <p class="kicker" style="margin:0">See it live</p>
+    <div class="btns">
+      <a class="gbtn gbtn--solid" href="https://kadelrosario.github.io/the-bare/" target="_blank" rel="noopener">Visit the live site
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="gbtn gbtn--line" href="https://github.com/kadelrosario/the-bare" target="_blank" rel="noopener">Source code</a>
+      <a class="gbtn gbtn--line" href="my-projects.html">All projects</a>
+    </div>
+  </section>
+</main>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot">
+  <button type="button" aria-label="Close">×</button>
+  <img alt="">
+</dialog>
+
+<a class="back" href="my-projects.html">Back to My Projects</a>   <!-- pinned top-left (css/site.css) -->
+
+<!-- bottom menu: the same on every page (icons drawn here, no icon library needed) -->
+<nav class="menu" aria-label="Main">
+  <a href="index.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11.2 12 3.8l9 7.4V20a1 1 0 0 1-1 1h-5.2v-5.6H9.2V21H4a1 1 0 0 1-1-1z"/></svg>
+    <span class="sr-only">Home</span>
+  </a>
+  <a href="about-me.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.6" r="4.3"/><path d="M3.6 21c0-4.6 3.8-7.4 8.4-7.4s8.4 2.8 8.4 7.4z"/></svg>
+    <span class="sr-only">About Me</span>
+  </a>
+  <a href="my-projects.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.3 3.2a1.6 1.6 0 0 1 2.3 0l2.2 2.2a1.6 1.6 0 0 1 0 2.3L10.4 18.1 6 19.2l1.1-4.4z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M2.6 20.6c1.4-2.2 2.9-2.3 3.6-.9.6 1.2 1.9 1.3 3.3.3"/></svg>
+    <span class="sr-only">My Projects</span>
+  </a>
+  <a href="contact-me.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.7 10.6a15.6 15.6 0 0 0 6.7 6.7l2.2-2.2a1 1 0 0 1 1-.25 11.5 11.5 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.58 3.6a1 1 0 0 1-.25 1z"/></svg>
+    <span class="sr-only">Contact Me</span>
+  </a>
+</nav>
+<script src="js/site.js"></script>
+<script src="js/gold-dust.js"></script>   <!-- gold dust in the sky -->
+<script src="js/case-study.js"></script>   <!-- banner light, lightbox, reveal -->
+</body>
+</html>
