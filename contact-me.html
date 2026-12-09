@@ -110,6 +110,20 @@
   .btn:hover, .btn:focus-visible { box-shadow: 0 0 34px rgba(130,220,255,.8); transform: translateY(-2px); outline: none; }
   .btn:hover svg, .btn:focus-visible svg { transform: translate(3px, -3px); }
 
+  /* email card */
+  .mail-card__addr { display: inline-block; margin: 0 0 22px; font-size: clamp(20px, 2.6vw, 30px); font-weight: 700; letter-spacing: .02em;
+    color: var(--ice-deep); text-decoration: none; overflow-wrap: anywhere; border-bottom: 2px solid rgba(31,143,214,.35); transition: border-color .25s, color .25s; }
+  .mail-card__addr:hover, .mail-card__addr:focus-visible { color: #136aa3; border-color: var(--ice-deep); outline: none; }
+  .mail-card__btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn--line { color: var(--ice-deep); background: #fff; box-shadow: none; }
+  .btn--line:hover, .btn--line:focus-visible { box-shadow: 0 0 22px rgba(92,200,255,.5); }
+  .mail-card__copied { min-height: 1.4em; margin: 10px 0 0; font-size: 14px; font-weight: 700; color: var(--ice-deep); }
+  .mail-card__tips { margin-top: 18px; padding-top: 20px; border-top: 1px solid #d9d5e0; }
+  .mail-card__tips h3 { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+  .mail-card__tips ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .mail-card__tips li { display: flex; gap: 10px; align-items: baseline; font-size: 16px; line-height: 1.5; color: var(--ink-soft); }
+  .mail-card__tips li::before { content: '◆'; font-size: 10px; color: var(--ice-deep); transform: translateY(-2px); }
+
   /* ways to reach me: glassy rows on the night sky */
   .ways { display: grid; gap: 14px; }
   .way {
@@ -176,54 +190,28 @@
     <p class="status"><i aria-hidden="true"></i>Open to UX/UI roles and freelance projects</p>
   </section>
 
-  <!-- 2. form + ways to reach me -->
+  <!-- 2. email + ways to reach me -->
   <section class="connect reveal" aria-label="Get in touch">
-    <div class="form-card">
-      <h2>Send me a message</h2>
-      <p>Fill this in and press send. Your message comes straight to my inbox, and I'll reply to the email you give.</p>
-      <p class="form__done" id="formSent" role="status" hidden>Thank you, your message is on its way! I'll get back to you soon.</p>
-      <!-- sent by FormSubmit (formsubmit.co): GitHub Pages can't send email itself.
-           The first message triggers a one-time confirmation email to this address. -->
-      <form class="form" id="contactForm" action="https://formsubmit.co/kirinwebstudio@gmail.com" method="POST" novalidate>
-        <input type="hidden" name="_subject" id="cf-subject" value="New message from your portfolio">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" id="cf-next" value="https://kadelrosario.github.io/My-Portfolio/contact-me.html?sent=1">
-        <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">   <!-- spam trap: people never see it, bots fill it in -->
-        <div class="field">
-          <label for="cf-name">Your name</label>
-          <input id="cf-name" name="name" type="text" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="cf-email">Your email</label>
-          <input id="cf-email" name="email" type="email" autocomplete="email" required>
-        </div>
-        <fieldset class="field field--full">
-          <legend>What's it about?</legend>
-          <div class="topics">
-            <input type="radio" name="topic" id="t1" value="A job opportunity" checked><label for="t1">A job opportunity</label>
-            <input type="radio" name="topic" id="t2" value="A new website"><label for="t2">A new website</label>
-            <input type="radio" name="topic" id="t3" value="Help with my website"><label for="t3">Help with my website</label>
-            <input type="radio" name="topic" id="t4" value="Just saying hi"><label for="t4">Just saying hi</label>
-          </div>
-        </fieldset>
-        <div class="field field--full">
-          <label for="cf-msg">Message</label>
-          <textarea id="cf-msg" name="message" required placeholder="A few lines about the role or the project..."></textarea>
-        </div>
-        <div class="form__foot">
-          <button class="btn" type="submit">Send message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
-          <p class="form__note">Messages are delivered by <a href="https://formsubmit.co/" target="_blank" rel="noopener">FormSubmit</a>, a free form service. Nothing is stored on this site.</p>
-        </div>
-      </form>
+    <div class="form-card mail-card">
+      <h2>Email me</h2>
+      <p>The quickest way to reach me. Send a note about the role or the project and I'll get back to you.</p>
+      <a class="mail-card__addr" href="mailto:karl_albert25@yahoo.com?subject=Hello%20from%20your%20portfolio">karl_albert25@yahoo.com</a>
+      <div class="mail-card__btns">
+        <a class="btn" href="mailto:karl_albert25@yahoo.com?subject=Hello%20from%20your%20portfolio">Write an email <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></a>
+        <button class="btn btn--line" type="button" id="copyEmail" data-email="karl_albert25@yahoo.com">Copy address</button>
+      </div>
+      <p class="mail-card__copied" id="copied" role="status"></p>
+      <div class="mail-card__tips">
+        <h3>Helpful to include</h3>
+        <ul>
+          <li>Who you are and your company or business</li>
+          <li>The role, or what the website needs to do</li>
+          <li>Your timeline, and a link to your current site if you have one</li>
+        </ul>
+      </div>
     </div>
 
     <div class="ways">
-      <div class="way">
-        <span class="way__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H4v.6l8 5.5 8-5.5V7h-.4z"/></svg></span>
-        <a class="way__text" href="mailto:karl_albert25@yahoo.com"><span>Email</span><b>karl_albert25@yahoo.com</b></a>
-        <button class="copy" type="button" id="copyEmail" data-email="karl_albert25@yahoo.com" aria-label="Copy email address">Copy</button>
-      </div>
       <a class="way" href="https://www.linkedin.com/in/karl-albert-del-rosario-a00887201/" target="_blank" rel="noopener">
         <span class="way__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-4.9c0-1.170-.02-2.68-1.63-2.68-1.640 0-1.89 1.28-1.89 2.6V21h-4z"/></svg></span>
         <div class="way__text"><span>LinkedIn</span><b>Karl Albert del Rosario</b></div>
@@ -249,7 +237,7 @@
   <section class="reveal" aria-labelledby="next-title">
     <h2 class="section-title" id="next-title">What Happens Next</h2>
     <ol class="steps">
-      <li><h3>You reach out</h3><p>Send a message about the role or the project: your goals, your timeline, anything that helps me understand what you need.</p></li>
+      <li><h3>You reach out</h3><p>Email me about the role or the project: your goals, your timeline, anything that helps me understand what you need.</p></li>
       <li><h3>We talk it through</h3><p>I reply to set up a quick chat, so we can go over the details, who the site is for and what success looks like.</p></li>
       <li><h3>I design and build</h3><p>From the first wireframes in Figma to the live site, with you seeing the work at every step along the way.</p></li>
     </ol>
@@ -279,32 +267,15 @@
 </nav>
 <script src="js/site.js"></script>
 <script>
-  // the form posts to FormSubmit, which emails the message to me, then sends the visitor back here with ?sent=1
   (() => {
-    const form = document.getElementById('contactForm'), sent = document.getElementById('formSent');
-    const btn0 = form.querySelector('button[type=submit]');
-    // back here after sending: show the thank-you note instead of the form
-    if (new URLSearchParams(location.search).has('sent')) {
-      sent.hidden = false; form.hidden = true;
-      history.replaceState(null, '', location.pathname);   // a refresh shows the form again
-    }
-    // come back to this same page (live site, or the local preview)
-    document.getElementById('cf-next').value = location.origin + location.pathname + '?sent=1';
-    form.addEventListener('submit', (e) => {
-      if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); return; }
-      const d = new FormData(form);
-      document.getElementById('cf-subject').value = `Portfolio: ${d.get('topic')}, from ${d.get('name')}`;
-      btn0.disabled = true; btn0.firstChild.textContent = 'Sending... ';
-    });
-    // coming back with the Back button: the button works again
-    addEventListener('pageshow', () => { btn0.disabled = false; btn0.firstChild.textContent = 'Send message '; });
 
     // copy the email address
-    const btn = document.getElementById('copyEmail');
+    const btn = document.getElementById('copyEmail'), msg = document.getElementById('copied');
     btn.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(btn.dataset.email); btn.textContent = 'Copied'; btn.classList.add('done'); }
-      catch (err) { location.href = 'mailto:' + btn.dataset.email; return; }
-      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1800);
+      try { await navigator.clipboard.writeText(btn.dataset.email); }
+      catch (err) { msg.textContent = "Couldn't copy automatically: select the address above and copy it."; return; }
+      btn.textContent = 'Copied!'; msg.textContent = 'Email address copied.';
+      setTimeout(() => { btn.textContent = 'Copy address'; msg.textContent = ''; }, 2000);
     });
   })();
 
