@@ -34,42 +34,46 @@
   .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold-soft), transparent); }
   strong { color: var(--gold-lo); font-weight: 700; }
 
-  /* 1. hero: name, roles, contacts + a gold ring badge */
-  .hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr); gap: clamp(30px, 5vw, 70px); align-items: center; padding-top: 10px; }
-  .hero h1 {
-    margin: 0; font-family: 'Cinzel', Georgia, serif; font-weight: 700; line-height: 1.05;
-    font-size: clamp(38px, 6vw, 76px); letter-spacing: .03em; color: var(--ink);
+  /* 1. intro: "Hello my name is ALBERT, and I am a ..." with a role that changes through a puff of gold smoke
+        (the landing page's ring intro, restyled for the porcelain homepage) */
+  .intro {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr);   /* one column, never wider than the page */
+    justify-items: center; text-align: center;
+    padding: clamp(0px, 2vh, 24px) 0 0;   /* no bottom padding: the welcome section sets the gap below */
+    animation: introIn 1.2s .2s cubic-bezier(.2,.7,.2,1) both;
   }
-  .hero h1 span { display: block; color: var(--gold); }
-  .roles { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 26px; padding: 0; list-style: none; }
-  .roles li {
-    padding: 6px 14px; border-radius: 999px; font-size: 16px; font-weight: 700; letter-spacing: .04em;
-    color: var(--gold-lo); border: 1px solid rgba(184,138,46,.55); background: linear-gradient(180deg, #fffaf0, #f7ecd2);
+  @keyframes introIn { from { opacity: 0; filter: blur(6px); } }
+  .intro > p { position: relative; z-index: 1; margin: 0; }
+  .intro__hello { font-size: clamp(18px, 2vw, 24px); font-weight: 600; letter-spacing: .12em; color: var(--ink-soft); }
+  .intro__name {
+    margin-top: 6px !important; font-family: 'Cinzel', Georgia, serif; font-weight: 700;
+    font-size: clamp(40px, 6vw, 72px); letter-spacing: .22em; padding-left: .22em; line-height: 1.1;
+    background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, var(--gold-lo));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 14px rgba(227,189,98,.4));
   }
-  .contact { display: flex; flex-wrap: wrap; gap: 12px 26px; margin: 0; padding: 0; list-style: none; font-size: 17px; font-weight: 600; }
-  .contact li, .contact a { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; }
-  .contact svg { width: 19px; height: 19px; color: var(--gold); flex: none; }
-  .contact a { border-bottom: 1px solid var(--gold-soft); padding-bottom: 1px; transition: color .25s, border-color .25s; }
-  .contact a:hover, .contact a:focus-visible { color: var(--gold-lo); border-color: var(--gold); outline: none; }
-
-  .badge { position: relative; justify-self: center; width: min(100%, 300px); aspect-ratio: 1; display: grid; place-items: center; }
-  .badge::before, .badge::after { content: ''; position: absolute; border-radius: 50%; }
-  .badge::before { inset: 0; border: 2px solid var(--gold); background: radial-gradient(circle at 40% 35%, #ffffff, #f7f1e4 70%);
-    box-shadow: 0 0 24px rgba(227,189,98,.45), inset 0 0 24px rgba(227,189,98,.25), 0 14px 30px rgba(60,52,80,.12); animation: breathe 3s ease-in-out infinite; }
-  .badge::after { inset: 14px; border: 1px solid rgba(184,138,46,.55); }
-  .badge b { position: relative; font-family: 'Cinzel', Georgia, serif; font-size: clamp(56px, 7vw, 88px); letter-spacing: .06em; color: var(--gold-lo); text-shadow: 0 0 18px rgba(227,189,98,.45); }
-  .badge small { position: absolute; bottom: 22%; font-size: 13px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--ink-soft); }
-  @keyframes breathe { 50% { box-shadow: 0 0 46px rgba(227,189,98,.75), inset 0 0 32px rgba(227,189,98,.4), 0 14px 30px rgba(60,52,80,.12); border-color: var(--gold-hi); } }
-
-  /* 2. story: sticky heading left, text right */
-  .story { display: grid; grid-template-columns: minmax(180px, .8fr) minmax(0, 2fr); gap: clamp(24px, 5vw, 70px); }
-  .story header { align-self: start; position: sticky; top: 80px; }
-  .story header .section-title { margin: 0; display: block; font-size: clamp(20px, 2vw, 26px); line-height: 1.3; }
-  .story header .section-title::after { display: none; }
-  .story header p.note { margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
-  .lead { margin: 0 0 22px; font-size: clamp(20px, 2vw, 26px); font-weight: 600; line-height: 1.45; color: var(--ink); }
-  .text { margin: 0; font-size: clamp(16px, 1.35vw, 18px); line-height: 1.75; color: var(--ink-soft); }
-  .text + .text { margin-top: 16px; }
+  .intro__iam {
+    justify-self: start; width: min(100%, 760px); margin: clamp(26px, 4vh, 40px) auto 0 !important; text-align: left;
+    font-size: clamp(16px, 1.7vw, 20px); font-weight: 600; letter-spacing: .12em; color: var(--gold);
+  }
+  .intro__role {
+    width: min(100%, 1200px); min-height: 1.2em; margin-top: clamp(24px, 3.5vh, 36px) !important;
+    font-family: 'Cinzel', Georgia, serif; font-weight: 700; line-height: 1.05;
+    font-size: clamp(36px, 6.4vw, 96px); letter-spacing: .05em; color: var(--ink);
+    text-shadow: 0 0 18px rgba(227,189,98,.55), 0 0 40px rgba(227,189,98,.25);
+  }
+  /* the role word dissolves into smoke, then the next one condenses out of it */
+  .role-word { display: inline-block; white-space: nowrap; transition: opacity .7s ease, filter .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .role-word.out { opacity: 0; filter: blur(10px); transform: translateY(-10px) scale(1.08); transition-duration: .4s, .4s, .6s; }
+  .role-word.pre { transition: none; opacity: 0; filter: blur(12px); transform: translateY(8px) scale(.97); }
+  .role-article { display: inline-block; transition: opacity .4s ease; }
+  .role-article.out { opacity: 0; }
+  .role-smoke {   /* gold smoke canvas around the role word */
+    position: absolute; z-index: 0; left: 50%; bottom: -40px; transform: translateX(-50%);
+    width: min(100%, 1000px); height: 70%; pointer-events: none;
+    -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent);
+            mask-image: radial-gradient(closest-side, #000 70%, transparent);
+  }
 
   /* 3. what I do: a services list; each row opens on hover (or click / tap) */
   .services { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid rgba(184,138,46,.35); }
@@ -115,58 +119,99 @@
     .svc::before, .svc__title, .svc__plus, .svc__plus::after, .svc__body, .svc__body p { transition: none; }
   }
 
+  /* 2. welcome: who I help, two buttons, highlights and a toolkit ribbon */
+  .welcome { display: grid; justify-items: center; text-align: center; gap: 26px;
+    margin-top: calc(clamp(34px, 4.5vh, 50px) - clamp(70px, 10vh, 110px)); }   /* main's section gap, pulled in so the divider sits close under the role */
+  .welcome__line { width: min(60%, 420px); height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); position: relative; }
+  .welcome__line::after { content: ''; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; transform: translate(-50%, -50%) rotate(45deg);
+    background: var(--gold-hi); box-shadow: 0 0 10px rgba(227,189,98,.8); }
+  .welcome__lead { margin: 0; max-width: 30ch; font-family: 'Cinzel', Georgia, serif; font-weight: 700; line-height: 1.3;
+    font-size: clamp(24px, 3vw, 38px); letter-spacing: .02em; color: var(--ink); }
+  .welcome__lead em { font-style: normal; color: var(--gold); }
+  .welcome__text { margin: 0; max-width: 68ch; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.75; color: var(--ink-soft); }
+  .welcome__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 4px; }
+  .gbtn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 999px;
+    font-size: 17px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+    transition: transform .3s ease, box-shadow .3s ease, background-color .3s ease, color .3s ease;
+  }
+  .gbtn svg { width: 18px; height: 18px; transition: transform .3s ease; }
+  .gbtn--solid { color: #fffaf0; background: linear-gradient(180deg, var(--gold-hi), var(--gold) 60%, var(--gold-lo));
+    box-shadow: 0 8px 20px rgba(125,90,23,.28), inset 0 1px 0 rgba(255,255,255,.45); }
+  .gbtn--line { color: var(--gold-lo); border: 1px solid var(--gold); background: rgba(255,252,244,.7); }
+  .gbtn:hover, .gbtn:focus-visible { transform: translateY(-2px); box-shadow: 0 0 26px rgba(227,189,98,.6), 0 10px 22px rgba(125,90,23,.2); outline: none; }
+  .gbtn:hover svg, .gbtn:focus-visible svg { transform: translateX(4px); }
+
+  .highlights { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; margin: 26px 0 0; padding: 0; list-style: none;
+    border-top: 1px solid var(--gold-soft); border-bottom: 1px solid var(--gold-soft); }
+  .highlights li { padding: 26px 16px; display: grid; gap: 6px; align-content: start; }
+  .highlights li + li { border-left: 1px solid var(--gold-soft); }
+  .highlights b { font-family: 'Cinzel', Georgia, serif; font-size: clamp(24px, 2.6vw, 34px); color: var(--gold); letter-spacing: .03em; }
+  .highlights span { font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+
+  .toolkit { width: 100%; overflow: hidden; padding: 6px 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .toolkit__track { display: flex; width: max-content; animation: drift 40s linear infinite; }
+  .toolkit:hover .toolkit__track { animation-play-state: paused; }
+  .toolkit ul { display: flex; margin: 0; padding: 0; list-style: none; }
+  .toolkit li { display: inline-flex; align-items: center; gap: 22px; padding-right: 22px; white-space: nowrap;
+    font-size: 16px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+  .toolkit li::after { content: ''; width: 7px; height: 7px; transform: rotate(45deg); background: var(--gold); opacity: .8; }
+  @keyframes drift { to { transform: translateX(-50%); } }
+  @media (max-width: 760px) {
+    .highlights { grid-template-columns: 1fr 1fr; }
+    .highlights li:nth-child(3) { border-left: 0; }
+    .highlights li:nth-child(n+3) { border-top: 1px solid var(--gold-soft); }
+    .highlights li { padding: 20px 10px; }
+    .highlights b { font-size: 19px; letter-spacing: 0; }
+  }
+
   /* sections rise in as you scroll (script at the end) */
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
   .reveal.in { opacity: 1; transform: none; }
 
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; }
-    .badge { width: 200px; order: -1; }
-    .story { grid-template-columns: 1fr; }
-    .story header { position: static; }
-  }
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
-    .badge::before { animation: none; }
-    .card { transition: none; }
+    .intro, .toolkit__track { animation: none; }
+    .gbtn, .gbtn svg { transition: none; }
+    .toolkit { overflow-x: auto; }
   }
 </style>
 </head>
 <body>
 
 <main>
-  <!-- 1. who I am -->
-  <section class="hero" aria-labelledby="name">
-    <div>
-      <p class="kicker">Hello, I'm</p>
-      <h1 id="name">Karl Albert <span>del Rosario</span></h1>
-      <ul class="roles" aria-label="Roles">
-        <li>WordPress &amp; Web Developer</li>
-        <li>UI/UX Designer</li>
-        <li>Vibe Coder</li>
-      </ul>
-      <ul class="contact" aria-label="Contact">
-        <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>Calgary, AB</li>
-        <li><a href="mailto:karl_albert25@yahoo.com"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H4v.6l8 5.5 8-5.5V7h-.4z"/></svg>karl_albert25@yahoo.com</a></li>
-        <li><a href="https://www.linkedin.com/in/karl-albert-del-rosario-a00887201/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"/></svg>LinkedIn</a></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>English · Tagalog</li>
-      </ul>
-    </div>
-    <div class="badge" aria-hidden="true"><b>KA</b><small>Calgary · AB</small></div>
+  <!-- 1. intro -->
+  <section class="intro" aria-labelledby="name">
+    <h1 class="sr-only" id="name">Hello, my name is Albert, and I am a UX/UI Designer, Web Designer, Product Designer, WordPress Developer, Vibe Coder and AI Annotator.</h1>
+    <p class="intro__hello" aria-hidden="true">Hello my name is</p>
+    <p class="intro__name" aria-hidden="true">ALBERT</p>
+    <p class="intro__iam" aria-hidden="true">and I am <span class="role-article" id="roleArticle">a</span> ...</p>
+    <p class="intro__role" aria-hidden="true"><span class="role-word" id="roleWord">UX/UI DESIGNER</span></p>
+    <canvas class="role-smoke" id="roleSmoke" aria-hidden="true"></canvas>
   </section>
 
-  <!-- 2. my story (cover letter) -->
-  <section class="story reveal" aria-labelledby="story-title">
-    <header>
-      <p class="kicker">My Story</p>
-      <h2 class="section-title" id="story-title">Websites that work for people and for business</h2>
-      <p class="note">Developer, designer and AI enthusiast, building on the web since 2023.</p>
-    </header>
-    <div>
-      <p class="lead">I build user-friendly websites from the first wireframe to the live site, combining development, design and a growing focus on AI.</p>
-      <p class="text">My work centres on <strong>WordPress</strong>: creating and maintaining sites, customizing layouts, building online stores with WooCommerce and Shopify, and connecting third-party services. Design is part of how I develop. I use <strong>Figma</strong> to plan layouts, build wireframes and map out user-friendly interfaces before I write any code, so the finished site is responsive, functional and visually consistent. Freelancing and my time at GachaCart Hobbies showed me how much a website matters to a business and to its customers.</p>
-      <p class="text">I also work closely with AI. I've applied <strong>Claude AI</strong> to live websites to add features and improve the experience, and I'm a <strong>vibe coder</strong>: I build with <strong>Claude Code</strong>, which is how this portfolio was made. On Meta-related AI projects, I evaluate AI chatbot responses in Tagalog for accuracy, relevance, tone and conversational quality. That work sharpened my analytical thinking and my eye for errors, and it carries straight into website testing, troubleshooting and quality assurance.</p>
-      <p class="text">Through the <strong>Canada Digital Adoption Program</strong>, I helped small businesses explore e-commerce, strengthen their online presence and adopt digital tools. Because of that, I approach every project from both the technical side and the business side.</p>
+  <!-- 2. welcome -->
+  <section class="welcome reveal" aria-labelledby="welcome-title">
+    <span class="welcome__line" aria-hidden="true"></span>
+    <h2 class="welcome__lead" id="welcome-title">I design digital experiences that <em>people love to use</em></h2>
+    <p class="welcome__text">I'm a Calgary-based UX/UI designer who also builds what I design. Every project starts with the people who will use it: I map their journeys, then shape wireframes, interfaces and prototypes in Figma. From there I bring the design to life in WordPress, WooCommerce or Shopify, using AI tools like Claude Code to move fast without cutting corners. Whether you're hiring for your team or need a website built, you get someone who takes a project from the first wireframe to the live site and cares about every detail along the way.</p>
+    <div class="welcome__btns">
+      <a class="gbtn gbtn--solid" href="my-projects.html" data-via-menu>View my projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="gbtn gbtn--line" href="contact-me.html" data-via-menu>Let's work together</a>
+    </div>
+    <ul class="highlights" aria-label="Highlights">
+      <li><b>2023</b><span>Designing and building for the web since</span></li>
+      <li><b>Figma → Live</b><span>From wireframes and prototypes to a live, working site</span></li>
+      <li><b>AI-Powered</b><span>Vibe coding with Claude Code, AI features with Claude AI</span></li>
+      <li><b>EN · TL</b><span>Bilingual in English and Tagalog</span></li>
+    </ul>
+    <div class="toolkit" aria-label="Tools I use">
+      <div class="toolkit__track">
+        <ul><li>WordPress</li><li>WooCommerce</li><li>Shopify</li><li>Elementor</li><li>Divi</li><li>HTML</li><li>CSS / Sass</li><li>JavaScript</li><li>Figma</li><li>Claude Code</li><li>Claude AI</li><li>SEO</li></ul>
+        <ul aria-hidden="true"><li>WordPress</li><li>WooCommerce</li><li>Shopify</li><li>Elementor</li><li>Divi</li><li>HTML</li><li>CSS / Sass</li><li>JavaScript</li><li>Figma</li><li>Claude Code</li><li>Claude AI</li><li>SEO</li></ul>
+      </div>
     </div>
   </section>
 
@@ -176,20 +221,20 @@
     <!-- services: hover (or click / tap) a row to read more -->
     <ol class="services">
       <li class="svc">
-        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-1"><span class="svc__num">01</span><span class="svc__title">Web Development</span><span class="svc__plus" aria-hidden="true"></span></button>
+        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-4"><span class="svc__num">01</span><span class="svc__title">UI / UX Design</span><span class="svc__plus" aria-hidden="true"></span></button>
+        <div class="svc__body" id="svc-4"><div><p>The heart of my work. I start with the people who will use the product: mapping their journeys, sketching wireframes and designing clear, consistent interfaces and prototypes in Figma, so every screen feels intuitive before a single line of code is written.</p></div></div>
+      </li>
+      <li class="svc">
+        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-1"><span class="svc__num">02</span><span class="svc__title">Web Development</span><span class="svc__plus" aria-hidden="true"></span></button>
         <div class="svc__body" id="svc-1"><div><p>I build responsive, fast and accessible websites with HTML, CSS, Sass and JavaScript, so your site looks sharp and works smoothly on every screen, from phones to wide monitors.</p></div></div>
       </li>
       <li class="svc">
-        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-2"><span class="svc__num">02</span><span class="svc__title">WordPress Development</span><span class="svc__plus" aria-hidden="true"></span></button>
-        <div class="svc__body" id="svc-2"><div><p>Custom WordPress sites built with Elementor or Divi, with tailored themes and layouts, and a content system you can update yourself without touching code.</p></div></div>
+        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-2"><span class="svc__num">03</span><span class="svc__title">WordPress Development</span><span class="svc__plus" aria-hidden="true"></span></button>
+        <div class="svc__body" id="svc-2"><div><p>Custom WordPress sites built with Elementor or Divi, or coded with <strong>Claude Code</strong> for custom themes, plugins and features, with tailored layouts and a content system you can update yourself without touching code.</p></div></div>
       </li>
       <li class="svc">
-        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-3"><span class="svc__num">03</span><span class="svc__title">E-commerce Solutions</span><span class="svc__plus" aria-hidden="true"></span></button>
+        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-3"><span class="svc__num">04</span><span class="svc__title">E-commerce Solutions</span><span class="svc__plus" aria-hidden="true"></span></button>
         <div class="svc__body" id="svc-3"><div><p>Online stores on WooCommerce and Shopify, from product setup and payments to launch, plus guidance for small businesses taking their first steps into selling online.</p></div></div>
-      </li>
-      <li class="svc">
-        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-4"><span class="svc__num">04</span><span class="svc__title">UI / UX Design</span><span class="svc__plus" aria-hidden="true"></span></button>
-        <div class="svc__body" id="svc-4"><div><p>Great websites start with the user. I plan layouts, wireframes and interfaces in Figma before development, so every page is clear, consistent and easy to use.</p></div></div>
       </li>
       <li class="svc">
         <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-5"><span class="svc__num">05</span><span class="svc__title">AI Integration &amp; Vibe Coding</span><span class="svc__plus" aria-hidden="true"></span></button>
@@ -235,6 +280,126 @@
 <script src="js/site.js"></script>
 <script src="js/gold-dust.js"></script>   <!-- gold dust in the sky -->
 <script>
+// ---- rotating role: changes every 5s, through a puff of gold smoke (same as the landing page) ----
+(() => {
+  const ROLES = ['UX/UI DESIGNER', 'WEB DESIGNER', 'PRODUCT DESIGNER', 'WORDPRESS DEVELOPER',
+                 'VIBE CODER', 'AI ANNOTATOR'];
+  const EVERY_MS = 5000;     // time each role stays on screen
+  const SWAP_MS = 420;       // when, during the smoke, the new word starts to appear
+
+  const word = document.getElementById('roleWord');
+  const article = document.getElementById('roleArticle');
+  // "an" before a vowel sound: "an AI Annotator", but "a UX Designer" / "a UI Designer" (U said "you")
+  const articleFor = (role) => /^[AEIO]/.test(role) ? 'an' : 'a';
+  const cvs = document.getElementById('roleSmoke');
+  const ctx = cvs.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // long roles (WORDPRESS DEVELOPER...) shrink just enough to stay on one line; short ones keep the full size
+  function fitWord() {
+    word.style.fontSize = "";
+    const room = word.parentElement.clientWidth, need = word.scrollWidth;
+    if (need > room) word.style.fontSize = (parseFloat(getComputedStyle(word).fontSize) * room / need * .98) + "px";
+  }
+  fitWord(); addEventListener("resize", fitWord); document.fonts?.ready.then(fitWord);   // re-measure once Cinzel loads
+
+  // smoke sprites: a few soft blobs clumped together, so puffs look billowy rather than round
+  const sprites = [[227, 189, 98], [196, 150, 62], [240, 222, 176]].map(([r, g, b]) => {
+    const s = document.createElement('canvas'); s.width = s.height = 128;
+    const c = s.getContext('2d');
+    for (let i = 0; i < 6; i++) {
+      const x = 64 + (Math.random() - .5) * 46, y = 64 + (Math.random() - .5) * 46, rad = 22 + Math.random() * 20;
+      const g2 = c.createRadialGradient(x, y, 0, x, y, rad);
+      g2.addColorStop(0, `rgba(${r},${g},${b},.55)`);
+      g2.addColorStop(.5, `rgba(${r},${g},${b},.22)`);
+      g2.addColorStop(1, `rgba(${r},${g},${b},0)`);
+      c.fillStyle = g2; c.fillRect(0, 0, 128, 128);
+    }
+    return s;
+  });
+
+  let puffs = [], looping = false, last = 0;
+  function fit() {
+    const k = Math.min(devicePixelRatio || 1, 1.5);
+    cvs.width = Math.max(1, Math.round(cvs.clientWidth * k));
+    cvs.height = Math.max(1, Math.round(cvs.clientHeight * k));
+  }
+  addEventListener('resize', fit); fit();
+
+  // a burst of smoke along the current word
+  function burst() {
+    const c = cvs.getBoundingClientRect(), r = word.getBoundingClientRect();
+    if (!c.width) return;
+    const k = cvs.width / c.width;
+    const x0 = (r.left - c.left) * k, x1 = (r.right - c.left) * k, ym = (r.top + r.height / 2 - c.top) * k;
+    const hgt = r.height * k;
+    for (let i = 0; i < 40; i++) {
+      const life = 1300 + Math.random() * 900;
+      puffs.push({
+        x: x0 + Math.random() * (x1 - x0), y: ym + (Math.random() - .5) * hgt * .5,
+        vx: (Math.random() - .5) * hgt * .9, vy: -(0.25 + Math.random() * .7) * hgt,   // per second: spread, drift up
+        s0: hgt * (.3 + Math.random() * .3), grow: hgt * (.7 + Math.random() * .7),
+        rot: Math.random() * 6.28, spin: (Math.random() - .5) * .8,
+        a: .12 + Math.random() * .12, age: -Math.random() * 120, life,
+        sp: sprites[(Math.random() * sprites.length) | 0],
+      });
+    }
+    if (!looping) { looping = true; last = performance.now(); requestAnimationFrame(draw); }
+  }
+
+  function draw(now) {
+    const dt = Math.min(50, now - last); last = now;
+    ctx.clearRect(0, 0, cvs.width, cvs.height);
+    puffs = puffs.filter(p => (p.age += dt) < p.life);
+    for (const p of puffs) {
+      if (p.age < 0) continue;
+      const t = p.age / p.life, sec = dt / 1000;
+      p.x += p.vx * sec; p.y += p.vy * sec; p.vx *= .985; p.rot += p.spin * sec;
+      const size = p.s0 + p.grow * (1 - Math.pow(1 - t, 2));              // billows out, then slows
+      const a = p.a * Math.min(1, p.age / 140) * Math.pow(1 - t, 1.6);     // quick puff in, long fade
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.globalAlpha = a; ctx.drawImage(p.sp, -size, -size, size * 2, size * 2);
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+    if (puffs.length) requestAnimationFrame(draw);
+    else { looping = false; ctx.clearRect(0, 0, cvs.width, cvs.height); }
+  }
+
+  let i = 0, timer = null;
+  function next() {
+    if (!word.isConnected) return;                        // page swapped out by a warp
+    i = (i + 1) % ROLES.length;
+    const art = articleFor(ROLES[i]);
+    if (reduce) { word.textContent = ROLES[i]; fitWord(); article.textContent = art; schedule(); return; }
+    if (article.textContent !== art) article.classList.add('out');   // a <-> an fades with the word
+    burst();                               // smoke billows out of the old word...
+    word.classList.add('out');             // ...as it dissolves
+    setTimeout(() => {
+      word.textContent = ROLES[i]; fitWord();
+      article.textContent = art; article.classList.remove('out');
+      word.classList.remove('out'); word.classList.add('pre');
+      void word.offsetWidth;               // apply the hidden state before animating in
+      word.classList.remove('pre');        // the new word condenses out of the smoke
+    }, SWAP_MS);
+    schedule();
+  }
+  function schedule() { clearTimeout(timer); timer = window.animOff ? null : setTimeout(next, EVERY_MS); }
+  schedule();
+
+  // "Toggle Animation": off keeps the current role on screen; on resumes the rotation
+  addEventListener('animation-toggle', schedule);
+})();
+</script>
+<script>
+  // welcome buttons travel through the same fog as the bottom menu
+  for (const a of document.querySelectorAll('a[data-via-menu]')) {
+    a.addEventListener('click', (e) => {
+      const m = document.querySelector(`.menu a[href="${a.getAttribute('href')}"]`);
+      if (!m || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); m.click();
+    });
+  }
+
   // services list: click / tap a row to open or close it
   for (const btn of document.querySelectorAll('.svc__head')) {
     btn.addEventListener('click', () => {

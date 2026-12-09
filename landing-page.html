@@ -12,6 +12,7 @@
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
   .banner { position: relative; width: 100%; height: 100vh; background: #000; }
   .banner canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #storm { mix-blend-mode: screen; }   /* lightning only adds light on top of the fog */
 
   /* ---- layout stage: the original 1419 x 1009 frame, scaled to fit (same as before) ---- */
   .stage {
@@ -21,6 +22,11 @@
     transform: translate(-50%, -50%);
     container-type: size;
     pointer-events: none;
+  }
+  /* tall screens (phones, portrait tablets): the frame is wider than the screen, so the ring fills it.
+     Only the ring and the toggle under it need to fit (about 640 of the 1419 frame pixels across). */
+  @media (max-aspect-ratio: 4/5) {
+    .stage { width: min(calc(100vw * 1419 / 640), calc(100vh * 1419 / 1009)); }
   }
   /* --f = 1 frame pixel; --u = 1 pixel of the panel mockup (panel keeps its size relative to the ring) */
   .stage > * { --f: calc(100cqw / 1419); --u: calc(var(--f) * 0.7533); }
@@ -62,32 +68,33 @@
   @keyframes panelInLeft { from { opacity: 0; transform: translateX(calc(-14 * var(--u))); } }
   @keyframes panelInUp   { from { opacity: 0; transform: translateY(calc(14 * var(--u))); } }
 
-  /* ---- top-left: the visitor's local date & time ---- */
-  .panel--time {
-    left: calc(45 * var(--f)); top: calc(48 * var(--f));
-    width: calc(258 * var(--u));
-    padding-bottom: calc(22 * var(--u));
-    animation-name: panelInLeft;
+  /* ---- inside the ring: welcome, invitation and the Enter prompt
+          (no box: the ring itself frames it; centred on the ring, x 709.5) ---- */
+  .ring-content {
+    --gold: #b8862c; --gold-hi: #e2b35a; --cyan: #6fe0ff;
+    position: absolute; left: calc(709.5 * var(--f)); top: calc(372 * var(--f));
+    width: calc(410 * var(--f)); transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif; color: #d9ecf5;
+    pointer-events: auto;
+    animation: ringIn 1.2s .2s cubic-bezier(.2,.7,.2,1) both;
   }
-
-  /* ---- under the ring: welcome, bio and the Enter prompt (centred on the ring, x 709.5) ---- */
-  .panel--about {
-    left: calc(416.5 * var(--f)); top: calc(786 * var(--f));
-    width: calc(586 * var(--f));
-    padding: calc(22 * var(--u)) calc(40 * var(--u)) calc(20 * var(--u));
-    align-items: center; text-align: center;
-    animation-name: panelInUp;
+  @keyframes ringIn { from { opacity: 0; filter: blur(calc(6 * var(--f))); transform: translate(-50%, calc(10 * var(--f))); } }
+  .ring-content h1 {
+    margin: 0; font-family: 'Cinzel', 'Trajan Pro', Georgia, serif; font-weight: 700;
+    font-size: calc(30 * var(--f)); letter-spacing: .12em; padding-left: .12em; line-height: 1.25; color: #f3e3bd;
+    text-shadow: 0 0 calc(14 * var(--f)) rgba(226,179,90,.45);
   }
-  .about {
-    margin: 0; max-width: calc(560 * var(--u));
-    font-size: calc(13 * var(--u)); line-height: 1.42; font-weight: 500;
-    color: #bfe9f7; letter-spacing: .01em;
-  }
-  .panel--about .prompt { margin-top: calc(14 * var(--u)); text-align: center; }
-  /* centred divider: fades out both ways from a diamond in the middle */
-  .divider.divider--center { align-self: stretch; margin: calc(12 * var(--u)) calc(90 * var(--u)) calc(14 * var(--u));
+  .ring-content .divider { --u: var(--f); align-self: stretch; margin: calc(14 * var(--f)) calc(70 * var(--f)) calc(16 * var(--f));
     background: linear-gradient(90deg, transparent, var(--gold-hi), transparent); }
-  .divider.divider--center::after { left: 50%; transform: translate(-50%, -50%) rotate(45deg); }
+  .ring-content .divider::after { left: 50%; transform: translate(-50%, -50%) rotate(45deg); }
+  .ring-content .about {
+    margin: 0; font-size: calc(15.5 * var(--f)); line-height: 1.5; font-weight: 500; color: #bfe9f7; letter-spacing: .01em;
+  }
+  .ring-content .prompt {
+    --u: var(--f); margin: calc(22 * var(--f)) 0 0; text-align: center; font-size: calc(14.5 * var(--f)); line-height: 1.45;
+    max-width: calc(230 * var(--f));
+  }
 
   /* gold corner brackets */
   .panel::before, .panel::after {
@@ -117,19 +124,12 @@
     box-shadow: 0 0 calc(6 * var(--u)) var(--gold-hi);
   }
 
-  .row { display: grid; grid-template-columns: calc(48 * var(--u)) 1fr; align-items: baseline;
-         margin-bottom: calc(10 * var(--u)); }
-  .label { font-size: calc(12 * var(--u)); letter-spacing: .14em; text-transform: uppercase; color: #8fb3c4; font-weight: 600; }
-  .value { font-size: calc(15 * var(--u)); font-weight: 600; color: #e8f7ff; letter-spacing: .03em;
-           text-shadow: 0 0 calc(8 * var(--u)) rgba(111,224,255,.45); font-variant-numeric: tabular-nums; }
-  .zone  { font-size: calc(10.5 * var(--u)); color: #6f93a3; letter-spacing: .08em; margin-top: calc(2 * var(--u)); }
-
   .prompt {
-    margin-top: auto; padding: 0; border: 0; background: none; text-align: left; cursor: var(--cursor-hover, pointer);
+    margin-top: auto; padding: 0; border: 0; background: none; text-align: left;
     font: inherit; font-size: calc(13.5 * var(--u)); line-height: 1.35; font-weight: 500;
     color: #bfe9f7;
   }
-  .prompt kbd {
+  .prompt .key {   /* points to the ENTER button below */
     display: inline-block; font: inherit; font-weight: 700; font-size: .9em; letter-spacing: .08em;
     padding: 0 calc(6 * var(--u)); margin: 0 calc(2 * var(--u));
     border: 1px solid var(--cyan); border-radius: calc(4 * var(--u));
@@ -138,20 +138,20 @@
     animation: keyPulse 2.2s ease-in-out infinite;
   }
   @keyframes keyPulse { 50% { box-shadow: 0 0 calc(3 * var(--u)) rgba(111,224,255,.2); background: rgba(111,224,255,.04); } }
-  .prompt:hover, .prompt:focus-visible { color: #fff; outline: none; }
 
   @media (prefers-reduced-motion: reduce) {
-    .panel, .prompt kbd { animation: none; }
+    .panel, .prompt .key, .ring-content, .anim-toggle { animation: none; }
   }
 
-  /* ---- Toggle Animation (below the panel) ---- */
-  .anim-toggle {      /* top-right corner */
-    position: absolute;
-    right: calc(45 * var(--f)); top: calc(48 * var(--f));
-    width: calc(258 * var(--u));
+  /* ---- Toggle Animation: centred under the ring ---- */
+  .anim-toggle {
+    position: absolute; left: calc(709.5 * var(--f)); top: calc(812 * var(--f)); transform: translateX(-50%);
+    --u: var(--f); width: calc(320 * var(--f));
+    display: flex; flex-direction: column; align-items: center; text-align: center;
     pointer-events: auto;
-    animation: panelIn .9s .15s cubic-bezier(.2,.7,.2,1) both;
+    animation: toggleIn .9s .4s cubic-bezier(.2,.7,.2,1) both;
   }
+  @keyframes toggleIn { from { opacity: 0; transform: translate(-50%, calc(10 * var(--f))); } }
   .anim-toggle__label {
     display: block;
     font-family: 'Cinzel', 'Trajan Pro', Georgia, serif; font-weight: 700;
@@ -256,54 +256,6 @@
     .enter-btn, .enter-btn .shape::after { animation: none; }
   }
 
-  /* ---- intro text inside the circle (ring centre: x 709.5, y 504) ---- */
-  .intro { position: absolute; inset: 0; pointer-events: none; animation: introIn 1.2s .2s cubic-bezier(.2,.7,.2,1) both; }
-  @keyframes introIn { from { opacity: 0; filter: blur(calc(6 * var(--f))); } }
-  .intro > * { position: absolute; margin: 0; white-space: nowrap; }
-  .intro__hello {
-    left: calc(709.5 * var(--f)); top: calc(320 * var(--f)); transform: translate(-50%, -50%);
-    font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif; font-weight: 600;
-    font-size: calc(23 * var(--f)); letter-spacing: .12em; color: #bfe9f7;
-    text-shadow: 0 0 calc(10 * var(--f)) rgba(111,224,255,.35);
-  }
-  .intro__name {
-    left: calc(709.5 * var(--f)); top: calc(365 * var(--f)); transform: translate(-50%, -50%);
-    font-family: 'Cinzel', 'Trajan Pro', Georgia, serif; font-weight: 700;
-    font-size: calc(36 * var(--f)); letter-spacing: .22em; padding-left: .22em; color: #f3e3bd;
-    text-shadow: 0 0 calc(14 * var(--f)) rgba(226,179,90,.45);
-  }
-  .intro__iam {
-    left: calc(497.5 * var(--f)); top: calc(440 * var(--f)); transform: translate(0, -50%);
-    font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif; font-weight: 600;
-    font-size: calc(20 * var(--f)); letter-spacing: .12em; color: #8fb3c4;
-  }
-  .intro__role {
-    /* first line stays put; a second line grows downward, toward ENTER */
-    left: calc(709.5 * var(--f)); top: calc(493 * var(--f)); transform: translate(-50%, 0);
-    font-family: 'Cinzel', 'Trajan Pro', Georgia, serif; font-weight: 700;
-    font-size: calc(48 * var(--f)); letter-spacing: .05em; color: #e8f7ff;
-    line-height: 1.05; text-align: center;
-    white-space: normal; width: calc(500 * var(--f));   /* a long role wraps onto two lines */
-    text-shadow: 0 0 calc(12 * var(--f)) rgba(111,224,255,.55), 0 0 calc(30 * var(--f)) rgba(42,170,255,.3);
-  }
-  /* the role word dissolves into smoke, then the next one condenses out of it */
-  .role-word { display: inline-block;
-    transition: opacity .7s ease, filter .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
-  /* only opacity, blur and transform animate: none of them change the layout, so the word never re-wraps mid-change */
-  .role-word.out { opacity: 0; filter: blur(calc(10 * var(--f)));
-    transform: translateY(calc(-10 * var(--f))) scale(1.08);
-    transition-duration: .4s, .4s, .6s; }
-  .role-word.pre { transition: none; opacity: 0; filter: blur(calc(12 * var(--f)));
-    transform: translateY(calc(8 * var(--f))) scale(.97); }
-  .role-article { display: inline-block; transition: opacity .4s ease; }
-  .role-article.out { opacity: 0; }
-  .role-smoke {   /* smoke canvas around the role word */
-    left: calc(339.5 * var(--f)); top: calc(338 * var(--f));
-    width: calc(740 * var(--f)); height: calc(340 * var(--f));
-    /* soft edges, so a puff never shows a hard cut-off */
-    -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent);
-            mask-image: radial-gradient(closest-side, #000 70%, transparent);
-  }
   .sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   /* ---- warp transition (driven by page-transition.js) ---- */
@@ -317,47 +269,27 @@
 <body>
 <div class="banner">
   <canvas id="fog" aria-hidden="true"></canvas>
+  <canvas id="storm" aria-hidden="true"></canvas>   <!-- thunderstorm: js/storm.js -->
   <canvas id="ring" aria-hidden="true"></canvas>
   <div class="stage">
     <div id="ringSlot" aria-hidden="true"></div>
-    <div class="intro">
-      <p class="sr-only">Hello, my name is Albert, and I am a Web Designer, UX Designer, Vibe Coder, WordPress Developer, UI Designer, Figma Designer, AI Annotator and Social Media Ad Creative.</p>
-      <p class="intro__hello" aria-hidden="true">Hello my name is</p>
-      <p class="intro__name" aria-hidden="true">ALBERT</p>
-      <p class="intro__iam" aria-hidden="true">and I am <span class="role-article" id="roleArticle">a</span> ...</p>
-      <canvas class="role-smoke" id="roleSmoke" aria-hidden="true"></canvas>
-      <p class="intro__role" aria-hidden="true"><span class="role-word" id="roleWord">WEB DESIGNER</span></p>
-    </div>
-    <section class="panel panel--about" aria-label="About me">
-      <h1>Welcome to my Portfolio</h1>
-      <div class="divider divider--center"></div>
-      <p class="about">I'm a multidisciplinary creative specializing in web design, UX/UI, and digital experiences,
-        with expertise in WordPress development, Figma, and vibe coding. I also work with AI annotation and
-        social media advertising, combining creativity and technology to build engaging, functional,
-        and user-focused solutions.</p>
-      <button class="prompt" id="enter" type="button">
-        Press <kbd>Enter</kbd> to know more about me and my projects
-      </button>
+    <section class="ring-content" aria-label="Welcome">
+      <h1>Welcome</h1>
+      <div class="divider" aria-hidden="true"></div>
+      <p class="about">Thanks for stopping by. Step through the ring to discover who I am, the stories behind my work and the projects I've poured my heart into. There's plenty waiting on the other side, so come in and look around.</p>
+      <p class="prompt">Click <span class="key">ENTER</span> to know more about me and my projects</p>
     </section>
     <button class="enter-btn" id="enterBtn" type="button" aria-label="Enter the homepage">
       <span class="shape"><span class="label">ENTER</span></span>
     </button>
-  </div>
-  <section class="panel panel--time corner" aria-label="Your local time">
-    <h2 class="panel__title">Your Local Time</h2>
-    <div class="divider"></div>
-    <div class="row"><span class="label">Date</span><span class="value" id="date">—</span></div>
-    <div class="row"><span class="label">Time</span>
-      <span><span class="value" id="time">—</span><div class="zone" id="zone"></div></span>
+    <div class="anim-toggle">
+      <span class="anim-toggle__label" id="animLabel">Toggle Animation</span>
+      <button class="switch" id="animSwitch" type="button" role="switch" aria-checked="true"
+              aria-labelledby="animLabel" aria-describedby="animHelp">
+        <span class="switch__knob"></span>
+      </button>
+      <p class="anim-toggle__help" id="animHelp">Turn this off to pause the circle, fog, lightning and Enter button animations</p>
     </div>
-  </section>
-  <div class="anim-toggle corner">
-    <span class="anim-toggle__label" id="animLabel">Toggle Animation</span>
-    <button class="switch" id="animSwitch" type="button" role="switch" aria-checked="true"
-            aria-labelledby="animLabel" aria-describedby="animHelp">
-      <span class="switch__knob"></span>
-    </button>
-    <p class="anim-toggle__help" id="animHelp">Turn this off to pause the circle, fog and Enter button animations</p>
   </div>
 </div>
 
@@ -382,7 +314,6 @@
   window.__warpLeave = warpTo;    // Back / Forward to the homepage use the same ring warp
 
   document.getElementById('enterBtn').addEventListener('click', () => warpTo(HOME_URL));
-  window.warpTo = () => warpTo(HOME_URL);   // used by the panel's Enter prompt / Enter key
 })();
 </script>
 
@@ -498,29 +429,8 @@
 </script>
 
 <script>
-// ---- visitor-local date & time (uses the browser's own time zone and language) ----
+// ---- Toggle Animation ----
 (() => {
-  const dateEl = document.getElementById('date');
-  const timeEl = document.getElementById('time');
-  const zoneEl = document.getElementById('zone');
-  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const dateFmt = new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-  const timeFmt = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-  const zoneFmt = new Intl.DateTimeFormat(undefined, { timeZoneName: 'short' });
-
-  function tick() {
-    if (!dateEl.isConnected) return;                      // page swapped out by a warp
-    const now = new Date();
-    dateEl.textContent = dateFmt.format(now);
-    timeEl.textContent = timeFmt.format(now);
-    const abbr = (zoneFmt.formatToParts(now).find(p => p.type === 'timeZoneName') || {}).value || '';
-    zoneEl.textContent = (tz ? tz.replace(/_/g, ' ') : '') + (abbr ? ' · ' + abbr : '');
-    setTimeout(tick, 1000 - (now.getMilliseconds()));   // stay aligned to the second
-  }
-  tick();
-
-  const go = () => window.warpTo();   // same warp as the ENTER button
-
   // "Toggle Animation": off = circle, background fog and Enter button effects pause.
   // The warp transition is not affected: Enter always plays it.
   // Only for this visit (temporary): a reload turns animations back on.
@@ -532,119 +442,8 @@
     document.body.classList.toggle('anim-off', window.animOff);
     dispatchEvent(new Event('animation-toggle'));
   });
-  document.getElementById('enter').addEventListener('click', go);
-  addEventListener('keydown', e => {
-    if (!sw.isConnected) return;                          // page swapped out by a warp
-    if (e.key === 'Enter' && !e.repeat && !/^(INPUT|TEXTAREA|BUTTON)$/.test(document.activeElement.tagName)) go();
-  });
 })();
 </script>
-
-<script>
-// ---- rotating role inside the circle: changes every 5s, through a puff of smoke ----
-(() => {
-  const ROLES = ['WEB DESIGNER', 'UX DESIGNER', 'VIBE CODER', 'WORDPRESS DEVELOPER', 'UI DESIGNER',
-                 'FIGMA DESIGNER', 'AI ANNOTATOR', 'SOCMEDIA AD CREATIVE'];
-  const EVERY_MS = 5000;     // time each role stays on screen
-  const SWAP_MS = 420;       // when, during the smoke, the new word starts to appear
-
-  const word = document.getElementById('roleWord');
-  const article = document.getElementById('roleArticle');
-  // "an" before a vowel sound: "an AI Annotator", but "a UX Designer" / "a UI Designer" (U said "you")
-  const articleFor = (role) => /^[AEIO]/.test(role) ? 'an' : 'a';
-  const cvs = document.getElementById('roleSmoke');
-  const ctx = cvs.getContext('2d');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // smoke sprites: a few soft blobs clumped together, so puffs look billowy rather than round
-  const sprites = [[178, 204, 218], [132, 160, 178], [208, 220, 228]].map(([r, g, b]) => {
-    const s = document.createElement('canvas'); s.width = s.height = 128;
-    const c = s.getContext('2d');
-    for (let i = 0; i < 6; i++) {
-      const x = 64 + (Math.random() - .5) * 46, y = 64 + (Math.random() - .5) * 46, rad = 22 + Math.random() * 20;
-      const g2 = c.createRadialGradient(x, y, 0, x, y, rad);
-      g2.addColorStop(0, `rgba(${r},${g},${b},.55)`);
-      g2.addColorStop(.5, `rgba(${r},${g},${b},.22)`);
-      g2.addColorStop(1, `rgba(${r},${g},${b},0)`);
-      c.fillStyle = g2; c.fillRect(0, 0, 128, 128);
-    }
-    return s;
-  });
-
-  let puffs = [], looping = false, last = 0;
-  function fit() {
-    const k = Math.min(devicePixelRatio || 1, 1.5);
-    cvs.width = Math.max(1, Math.round(cvs.clientWidth * k));
-    cvs.height = Math.max(1, Math.round(cvs.clientHeight * k));
-  }
-  addEventListener('resize', fit); fit();
-
-  // a burst of smoke along the current word
-  function burst() {
-    const c = cvs.getBoundingClientRect(), r = word.getBoundingClientRect();
-    if (!c.width) return;
-    const k = cvs.width / c.width;
-    const x0 = (r.left - c.left) * k, x1 = (r.right - c.left) * k, ym = (r.top + r.height / 2 - c.top) * k;
-    const hgt = r.height * k;
-    for (let i = 0; i < 40; i++) {
-      const life = 1300 + Math.random() * 900;
-      puffs.push({
-        x: x0 + Math.random() * (x1 - x0), y: ym + (Math.random() - .5) * hgt * .5,
-        vx: (Math.random() - .5) * hgt * .9, vy: -(0.25 + Math.random() * .7) * hgt,   // per second: spread, drift up
-        s0: hgt * (.3 + Math.random() * .3), grow: hgt * (.7 + Math.random() * .7),
-        rot: Math.random() * 6.28, spin: (Math.random() - .5) * .8,
-        a: .12 + Math.random() * .12, age: -Math.random() * 120, life,
-        sp: sprites[(Math.random() * sprites.length) | 0],
-      });
-    }
-    if (!looping) { looping = true; last = performance.now(); requestAnimationFrame(draw); }
-  }
-
-  function draw(now) {
-    const dt = Math.min(50, now - last); last = now;
-    ctx.clearRect(0, 0, cvs.width, cvs.height);
-    puffs = puffs.filter(p => (p.age += dt) < p.life);
-    for (const p of puffs) {
-      if (p.age < 0) continue;
-      const t = p.age / p.life, sec = dt / 1000;
-      p.x += p.vx * sec; p.y += p.vy * sec; p.vx *= .985; p.rot += p.spin * sec;
-      const size = p.s0 + p.grow * (1 - Math.pow(1 - t, 2));              // billows out, then slows
-      const a = p.a * Math.min(1, p.age / 140) * Math.pow(1 - t, 1.6);     // quick puff in, long fade
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-      ctx.globalAlpha = a; ctx.drawImage(p.sp, -size, -size, size * 2, size * 2);
-      ctx.restore();
-    }
-    ctx.globalAlpha = 1;
-    if (puffs.length) requestAnimationFrame(draw);
-    else { looping = false; ctx.clearRect(0, 0, cvs.width, cvs.height); }
-  }
-
-  let i = 0, timer = null;
-  function next() {
-    if (!word.isConnected) return;                        // page swapped out by a warp
-    i = (i + 1) % ROLES.length;
-    const art = articleFor(ROLES[i]);
-    if (reduce) { word.textContent = ROLES[i]; article.textContent = art; schedule(); return; }
-    if (article.textContent !== art) article.classList.add('out');   // a <-> an fades with the word
-    burst();                               // smoke billows out of the old word...
-    word.classList.add('out');             // ...as it dissolves
-    setTimeout(() => {
-      word.textContent = ROLES[i];
-      article.textContent = art; article.classList.remove('out');
-      word.classList.remove('out'); word.classList.add('pre');
-      void word.offsetWidth;               // apply the hidden state before animating in
-      word.classList.remove('pre');        // the new word condenses out of the smoke
-    }, SWAP_MS);
-    schedule();
-  }
-  function schedule() { clearTimeout(timer); timer = window.animOff ? null : setTimeout(next, EVERY_MS); }
-  schedule();
-
-  // "Toggle Animation": off keeps the current role on screen; on resumes the rotation
-  addEventListener('animation-toggle', schedule);
-})();
-</script>
-
 <script>
 (() => {
   // ---- design space (matches the original 1419 x 1009 frame) ----
@@ -674,10 +473,11 @@
   let scale = 1, ox = 0, oy = 0, dpr = 1;
 
   function resize() {
+    if (!cvs.isConnected) return;   // page swapped out by the warp: nothing left to size
     dpr = Math.min(2, window.devicePixelRatio || 1);
     const w = cvs.clientWidth, h = cvs.clientHeight;
     cvs.width = w * dpr; cvs.height = h * dpr;
-    // map the ring's design space onto #ringSlot so it sits left of the panel
+    // map the ring's design space onto #ringSlot
     const slot = document.getElementById('ringSlot').getBoundingClientRect();
     const box = cvs.getBoundingClientRect();
     scale = slot.width / W;
@@ -825,5 +625,6 @@
   });
 })();
 </script>
+<script src="js/storm.js"></script>   <!-- thunderstorm in the sky (landing page only) -->
 </body>
 </html>
