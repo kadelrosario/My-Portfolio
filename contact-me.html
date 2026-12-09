@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="page-transition.js?v=2"></script>   <!-- warp back to the landing page -->
-<title>Contact Me</title>
+<title>Contact Me · Karl Albert del Rosario</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
@@ -13,57 +13,247 @@
 <script src="js/cursor.js"></script>   <!-- custom cursors -->
 <script src="js/fog.js"></script>   <!-- fog between pages (menu clicks) -->
 <style>
-  /* Contact Me only: the same graphite as the bottom menu */
-  /* page background: css/nebula-sky.css */
-  .box { background: #f1f0f3; }   /* the container takes the homepage's porcelain */
-  /* icy-blue trim instead of gold on this page's containers */
-  .box {
-    border: 3px solid #5cc8ff;
-    box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 6px rgba(92,200,255,.7),
-                0 0 18px rgba(92,200,255,.6), 0 8px 24px rgba(0,0,0,.25);
+  /* ===== Contact Me: night sky, porcelain form card, icy-blue light (matches About Me) ===== */
+  :root {
+    --ice: #5cc8ff; --ice-hi: #c8eeff; --ice-deep: #1f8fd6; --ice-soft: rgba(92,200,255,.35);
+    --on-dark: #ecebf1; --on-dark-soft: #b5b0c2; --porcelain: #f1f0f3;
   }
-  .box::before, .box::after { border-color: #3fb8ff; border-width: 2.5px; width: 20px; height: 20px; top: 9px; left: 9px; }
-  .box::after { top: auto; left: auto; bottom: 9px; right: 9px; }
-  .box:hover, .box:focus-within {
-    border-color: #a8e4ff;
-    box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 6px rgba(92,200,255,.9),
-                0 0 34px rgba(110,210,255,.85), 0 8px 24px rgba(0,0,0,.28);
+  body { color: var(--on-dark); }   /* background: css/nebula-sky.css */
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+    background: radial-gradient(60% 45% at 78% 8%, rgba(92,200,255,.10), transparent 70%),
+                radial-gradient(50% 40% at 8% 60%, rgba(92,200,255,.05), transparent 70%);
   }
-  .box__glint {
-    inset: -3px; padding: 3px; border-radius: 7px;   /* covers the thicker outline */
-    background: conic-gradient(from var(--glint),
-      transparent 0 2%,  rgba(60,180,255,.85) 8%,  #bfeaff 13%, #ffffff 16%, #8fdcff 19%, rgba(60,180,255,.85) 24%, transparent 31%,
-      transparent 52%, rgba(60,180,255,.85) 58%, #bfeaff 63%, #ffffff 66%, #8fdcff 69%, rgba(60,180,255,.85) 74%, transparent 81%);
-    filter: drop-shadow(0 0 3px rgba(200,240,255,1)) drop-shadow(0 0 10px rgba(80,190,255,.95));
+  main { gap: clamp(60px, 9vh, 100px); }
+
+  /* menu: icy trim on this page */
+  [data-menu="light"] .menu {
+    border-color: var(--ice);
+    box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(92,200,255,.55), 0 0 14px rgba(92,200,255,.45), 0 12px 30px rgba(0,0,0,.45);
+  }
+  [data-menu="light"] .menu a:hover, [data-menu="light"] .menu a:focus-visible { color: var(--ice-deep); background: rgba(92,200,255,.14); }
+  [data-menu="light"] .menu a[aria-current="page"] { color: var(--ice-deep); background: rgba(92,200,255,.2); box-shadow: inset 0 0 0 1px rgba(63,184,255,.7); }
+
+  .kicker { margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--ice); }
+  .section-title {
+    margin: 0 0 28px; font-family: 'Cinzel', Georgia, serif; font-weight: 700;
+    font-size: clamp(24px, 2.8vw, 34px); letter-spacing: .06em; color: var(--on-dark);
+    display: flex; align-items: center; gap: 18px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--ice-soft), transparent); }
+
+  /* ---- 1. heading ---- */
+  .head { text-align: center; padding-top: 10px; display: grid; justify-items: center; }
+  .head h1 {
+    margin: 0; font-family: 'Cinzel', Georgia, serif; font-weight: 700; line-height: 1.1;
+    font-size: clamp(34px, 5.6vw, 68px); letter-spacing: .05em; color: var(--on-dark);
+    text-shadow: 0 0 30px rgba(92,200,255,.3);
+  }
+  .head h1 span { color: var(--ice-hi); }
+  .head__line { display: block; width: min(320px, 60%); height: 1px; margin: 20px auto 0;
+    background: linear-gradient(90deg, transparent, var(--ice), transparent); box-shadow: 0 0 10px rgba(92,200,255,.6); }
+  .head__lead { margin: 22px 0 0; max-width: 62ch; font-size: clamp(16px, 1.45vw, 19px); line-height: 1.75; color: var(--on-dark-soft); }
+  .status { display: inline-flex; align-items: center; gap: 10px; margin: 22px 0 0; padding: 8px 18px; border-radius: 999px;
+    font-size: 15px; font-weight: 700; letter-spacing: .06em; color: var(--ice-hi); border: 1px solid var(--ice-soft); background: rgba(92,200,255,.08); }
+  .status i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #6dffb0; box-shadow: 0 0 10px #6dffb0; animation: pulse 2.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .4; transform: scale(.8); } }
+
+  /* ---- 2. form + ways to reach me ---- */
+  .connect { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+
+  .form-card {
+    position: relative; padding: clamp(22px, 3.5vw, 40px); border-radius: 12px; background: var(--porcelain); color: var(--ink);
+    border: 1px solid rgba(92,200,255,.5); border-top: 4px solid var(--ice);
+    box-shadow: 0 0 30px rgba(92,200,255,.18), 0 18px 40px rgba(0,0,0,.35);
+  }
+  .form-card h2 { margin: 0 0 6px; font-family: 'Cinzel', Georgia, serif; font-size: clamp(22px, 2.4vw, 30px); letter-spacing: .04em; color: var(--ink); }
+  .form-card > p { margin: 0 0 24px; font-size: 16px; line-height: 1.6; color: var(--ink-soft); }
+  .form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+  .field { display: grid; gap: 7px; }
+  .field--full { grid-column: 1 / -1; }
+  .field > label, .field legend { font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+  .field input:not([type=radio]), .field textarea {
+    width: 100%; padding: 13px 15px; border-radius: 8px; font: inherit; font-size: 17px; font-weight: 500; color: var(--ink);
+    background: #fff; border: 1px solid #cfcbd8; transition: border-color .25s, box-shadow .25s;
+  }
+  .field textarea { min-height: 160px; resize: vertical; line-height: 1.55; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--ice-deep); box-shadow: 0 0 0 3px rgba(92,200,255,.35); }
+  .field input:user-invalid, .field textarea:user-invalid { border-color: #d0566b; }
+  fieldset.field { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .field legend { padding: 0; margin-bottom: 7px; }
+  .topics { display: flex; flex-wrap: wrap; gap: 8px; }
+  .topics input { position: absolute; opacity: 0; pointer-events: none; }
+  .topics label {
+    padding: 8px 16px; border-radius: 999px; font-size: 15px; font-weight: 700; letter-spacing: .03em;
+    color: var(--ink); background: #fff; border: 1px solid #cfcbd8; cursor: var(--cursor-hover, pointer); transition: all .25s ease;
+  }
+  .topics label:hover { border-color: var(--ice-deep); }
+  .topics input:checked + label { color: #0d2a40; background: linear-gradient(180deg, #e2f6ff, #9fdcfb); border-color: var(--ice-deep); box-shadow: 0 0 12px rgba(92,200,255,.45); }
+  .topics input:focus-visible + label { outline: 2px solid var(--ice-deep); outline-offset: 2px; }
+  .form__foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 4px; }
+  .form__note { margin: 0; flex: 1 1 220px; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+  .form__done { grid-column: 1 / -1; margin: 0; padding: 14px 16px; border-radius: 8px; font-size: 15px; line-height: 1.55;
+    color: #0d3a57; background: #e3f5ff; border: 1px solid #9fdcfb; }
+  .form__done { font-size: 17px; font-weight: 600; }
+  .form__note a { color: var(--ice-deep); font-weight: 700; }
+  .form[hidden] { display: none; }
+  .honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .btn:disabled { opacity: .7; cursor: progress; transform: none; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 28px; border-radius: 999px; cursor: var(--cursor-hover, pointer);
+    font: inherit; font-size: 17px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+    color: #0d2a40; background: linear-gradient(180deg, #e2f6ff, #8fd6fb); border: 1px solid var(--ice-deep);
+    box-shadow: 0 0 18px rgba(92,200,255,.45); transition: box-shadow .3s ease, transform .3s ease;
+  }
+  .btn svg { width: 18px; height: 18px; transition: transform .3s ease; }
+  .btn:hover, .btn:focus-visible { box-shadow: 0 0 34px rgba(130,220,255,.8); transform: translateY(-2px); outline: none; }
+  .btn:hover svg, .btn:focus-visible svg { transform: translate(3px, -3px); }
+
+  /* ways to reach me: glassy rows on the night sky */
+  .ways { display: grid; gap: 14px; }
+  .way {
+    position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 16px;
+    padding: 18px 20px; border-radius: 12px; color: var(--on-dark); text-decoration: none;
+    background: rgba(18,24,48,.55); border: 1px solid var(--ice-soft);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    transition: border-color .3s, box-shadow .3s, transform .3s;
+  }
+  a.way:hover, a.way:focus-visible { border-color: var(--ice); box-shadow: 0 0 24px rgba(92,200,255,.35); transform: translateY(-2px); outline: none; }
+  .way__icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%;
+    border: 1px solid var(--ice); background: rgba(92,200,255,.1); box-shadow: 0 0 14px rgba(92,200,255,.3); color: var(--ice-hi); }
+  .way__icon svg { width: 21px; height: 21px; }
+  .way__text { min-width: 0; color: inherit; text-decoration: none; }
+  .way__text span { display: block; font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--ice); }
+  .way__text b { display: block; margin-top: 2px; font-size: 17px; font-weight: 700; letter-spacing: .02em; overflow-wrap: anywhere; }
+  a.way__text:hover b, a.way__text:focus-visible b { color: var(--ice-hi); text-decoration: underline; text-underline-offset: 4px; }
+  a.way__text:focus-visible { outline: none; }
+  .way__go { width: 18px; height: 18px; color: var(--ice); opacity: .7; transition: transform .3s, opacity .3s; }
+  a.way:hover .way__go, a.way:focus-visible .way__go { transform: translate(3px, -3px); opacity: 1; }
+  .copy { padding: 7px 13px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--ice-hi); background: rgba(92,200,255,.1); border: 1px solid var(--ice-soft); cursor: var(--cursor-hover, pointer); transition: all .25s; }
+  .copy:hover, .copy:focus-visible { border-color: var(--ice); background: rgba(92,200,255,.2); outline: none; }
+  .copy.done { color: #0d2a40; background: #9fdcfb; border-color: var(--ice-hi); }
+
+  /* ---- 3. what happens next ---- */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  .steps li { position: relative; padding: 26px 24px 24px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.035); counter-increment: step; }
+  .steps li::before { content: '0' counter(step); display: block; margin-bottom: 10px; font-family: 'Cinzel', Georgia, serif; font-size: 30px; font-weight: 700;
+    color: var(--ice-hi); text-shadow: 0 0 16px rgba(92,200,255,.6); }
+  .steps h3 { margin: 0 0 8px; font-size: 20px; font-weight: 700; letter-spacing: .03em; color: var(--on-dark); }
+  .steps p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--on-dark-soft); }
+
+  /* sections rise in as you scroll */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 960px) { .connect { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) {
+    .form { grid-template-columns: minmax(0, 1fr); }
+    .way { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; padding: 16px; }
+    .way__icon { width: 40px; height: 40px; }
+    .btn { width: 100%; justify-content: center; }
+    .status { font-size: 14px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .box:hover .box__glint, .box:focus-within .box__glint { background: linear-gradient(#a8e4ff, #a8e4ff); }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .status i { animation: none; }
+    .btn, .btn svg, .way, .way__go { transition: none; }
   }
-  /* hover: the outline glows bright and dims, slowly, instead of the running shimmer */
-  .box:hover .box__glint, .box:focus-within .box__glint { animation: none; opacity: 0; }
-  .box:hover, .box:focus-within { border-color: #5cc8ff; animation: heartbeat 3s ease-in-out infinite; }
-  @keyframes heartbeat {               /* 1.5s brightening, 1.5s dimming; the box stays still */
-    0%, 100% { border-color: #5cc8ff;
-      box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 6px rgba(92,200,255,.7), 0 0 18px rgba(92,200,255,.55), 0 8px 24px rgba(0,0,0,.28); }
-    50% { border-color: #c8eeff;
-      box-shadow: inset 0 0 0 3px #fff, inset 0 0 8px 6px rgba(120,215,255,.75), 0 0 38px 3px rgba(130,220,255,.75), 0 8px 24px rgba(0,0,0,.28); }
-  }
-  @media (prefers-reduced-motion: reduce) { .box:hover, .box:focus-within { animation: none; } }
-  /* ...and the menu's trim too */
-  [data-menu="light"] .menu {
-    border-color: #5cc8ff;
-    box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(92,200,255,.55),
-                0 0 14px rgba(92,200,255,.45), 0 12px 30px rgba(0,0,0,.45);
-  }
-  [data-menu="light"] .menu a:hover, [data-menu="light"] .menu a:focus-visible { color: #1f8fd6; background: rgba(92,200,255,.14); }
-  [data-menu="light"] .menu a[aria-current="page"] { color: #1f8fd6; background: rgba(92,200,255,.2); box-shadow: inset 0 0 0 1px rgba(63,184,255,.7); }
 </style>
 <link rel="stylesheet" href="css/nebula-sky.css">   <!-- nebula sky background -->
 </head>
 <body>
 
 <main>
-  <section class="box box--page" aria-label="Contact Me"><span class="box__label">Contact Me</span><i class="box__glint" aria-hidden="true"></i></section>
+  <!-- 1. heading -->
+  <section class="head" aria-labelledby="contact-title">
+    <p class="kicker">Contact Me</p>
+    <h1 id="contact-title">Let's build something <span>great</span></h1>
+    <span class="head__line" aria-hidden="true"></span>
+    <p class="head__lead">Hiring for your team, planning a new website, or need a hand with the one you have? Tell me a little about it and I'll get back to you.</p>
+    <p class="status"><i aria-hidden="true"></i>Open to UX/UI roles and freelance projects</p>
+  </section>
+
+  <!-- 2. form + ways to reach me -->
+  <section class="connect reveal" aria-label="Get in touch">
+    <div class="form-card">
+      <h2>Send me a message</h2>
+      <p>Fill this in and press send. Your message comes straight to my inbox, and I'll reply to the email you give.</p>
+      <p class="form__done" id="formSent" role="status" hidden>Thank you, your message is on its way! I'll get back to you soon.</p>
+      <!-- sent by FormSubmit (formsubmit.co): GitHub Pages can't send email itself.
+           The first message triggers a one-time confirmation email to this address. -->
+      <form class="form" id="contactForm" action="https://formsubmit.co/karl_albert25@yahoo.com" method="POST" novalidate>
+        <input type="hidden" name="_subject" id="cf-subject" value="New message from your portfolio">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" id="cf-next" value="https://kadelrosario.github.io/My-Portfolio/contact-me.html?sent=1">
+        <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">   <!-- spam trap: people never see it, bots fill it in -->
+        <div class="field">
+          <label for="cf-name">Your name</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="cf-email">Your email</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <fieldset class="field field--full">
+          <legend>What's it about?</legend>
+          <div class="topics">
+            <input type="radio" name="topic" id="t1" value="A job opportunity" checked><label for="t1">A job opportunity</label>
+            <input type="radio" name="topic" id="t2" value="A new website"><label for="t2">A new website</label>
+            <input type="radio" name="topic" id="t3" value="Help with my website"><label for="t3">Help with my website</label>
+            <input type="radio" name="topic" id="t4" value="Just saying hi"><label for="t4">Just saying hi</label>
+          </div>
+        </fieldset>
+        <div class="field field--full">
+          <label for="cf-msg">Message</label>
+          <textarea id="cf-msg" name="message" required placeholder="A few lines about the role or the project..."></textarea>
+        </div>
+        <div class="form__foot">
+          <button class="btn" type="submit">Send message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+          <p class="form__note">Messages are delivered by <a href="https://formsubmit.co/" target="_blank" rel="noopener">FormSubmit</a>, a free form service. Nothing is stored on this site.</p>
+        </div>
+      </form>
+    </div>
+
+    <div class="ways">
+      <div class="way">
+        <span class="way__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H4v.6l8 5.5 8-5.5V7h-.4z"/></svg></span>
+        <a class="way__text" href="mailto:karl_albert25@yahoo.com"><span>Email</span><b>karl_albert25@yahoo.com</b></a>
+        <button class="copy" type="button" id="copyEmail" data-email="karl_albert25@yahoo.com" aria-label="Copy email address">Copy</button>
+      </div>
+      <a class="way" href="https://www.linkedin.com/in/karl-albert-del-rosario-a00887201/" target="_blank" rel="noopener">
+        <span class="way__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-4.9c0-1.170-.02-2.68-1.63-2.68-1.640 0-1.89 1.28-1.89 2.6V21h-4z"/></svg></span>
+        <div class="way__text"><span>LinkedIn</span><b>Karl Albert del Rosario</b></div>
+        <svg class="way__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+      <a class="way" href="https://github.com/kadelrosario" target="_blank" rel="noopener">
+        <span class="way__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.160-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></span>
+        <div class="way__text"><span>GitHub</span><b>kadelrosario</b></div>
+        <svg class="way__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+      <div class="way">
+        <span class="way__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg></span>
+        <div class="way__text"><span>Based in</span><b>Calgary, AB · Canada</b></div>
+      </div>
+      <div class="way">
+        <span class="way__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></span>
+        <div class="way__text"><span>Languages</span><b>English · Tagalog</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. what happens next -->
+  <section class="reveal" aria-labelledby="next-title">
+    <h2 class="section-title" id="next-title">What Happens Next</h2>
+    <ol class="steps">
+      <li><h3>You reach out</h3><p>Send a message about the role or the project: your goals, your timeline, anything that helps me understand what you need.</p></li>
+      <li><h3>We talk it through</h3><p>I reply to set up a quick chat, so we can go over the details, who the site is for and what success looks like.</p></li>
+      <li><h3>I design and build</h3><p>From the first wireframes in Figma to the live site, with you seeing the work at every step along the way.</p></li>
+    </ol>
+  </section>
 </main>
 
 <a class="back" href="landing-page.html" data-warp>Back to the landing page</a>   <!-- pinned top-left (css/site.css) -->
@@ -88,6 +278,48 @@
   </a>
 </nav>
 <script src="js/site.js"></script>
+<script>
+  // the form posts to FormSubmit, which emails the message to me, then sends the visitor back here with ?sent=1
+  (() => {
+    const form = document.getElementById('contactForm'), sent = document.getElementById('formSent');
+    const btn0 = form.querySelector('button[type=submit]');
+    // back here after sending: show the thank-you note instead of the form
+    if (new URLSearchParams(location.search).has('sent')) {
+      sent.hidden = false; form.hidden = true;
+      history.replaceState(null, '', location.pathname);   // a refresh shows the form again
+    }
+    // come back to this same page (live site, or the local preview)
+    document.getElementById('cf-next').value = location.origin + location.pathname + '?sent=1';
+    form.addEventListener('submit', (e) => {
+      if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); return; }
+      const d = new FormData(form);
+      document.getElementById('cf-subject').value = `Portfolio: ${d.get('topic')}, from ${d.get('name')}`;
+      btn0.disabled = true; btn0.firstChild.textContent = 'Sending... ';
+    });
+    // coming back with the Back button: the button works again
+    addEventListener('pageshow', () => { btn0.disabled = false; btn0.firstChild.textContent = 'Send message '; });
+
+    // copy the email address
+    const btn = document.getElementById('copyEmail');
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(btn.dataset.email); btn.textContent = 'Copied'; btn.classList.add('done'); }
+      catch (err) { location.href = 'mailto:' + btn.dataset.email; return; }
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1800);
+    });
+  })();
+
+  // sections rise in as they scroll into view
+  (() => {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach((el) => el.classList.add('in')); return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+    els.forEach((el) => io.observe(el));
+  })();
+</script>
 <script src="js/gold-dust.js" data-tint="ice"></script>   <!-- icy dust in the sky -->
 </body>
 </html>
