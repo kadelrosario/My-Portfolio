@@ -111,13 +111,13 @@
   .btn:hover svg, .btn:focus-visible svg { transform: translate(3px, -3px); }
 
   /* email card */
-  .mail-card__addr { display: inline-block; margin: 0 0 22px; font-size: clamp(20px, 2.6vw, 30px); font-weight: 700; letter-spacing: .02em;
+  .mail-card .mail-card__addr { display: block; width: fit-content; max-width: 100%; margin: 0 0 22px; user-select: all; cursor: text; font-size: clamp(20px, 2.6vw, 30px); font-weight: 700; letter-spacing: .02em;
     color: var(--ice-deep); text-decoration: none; overflow-wrap: anywhere; border-bottom: 2px solid rgba(31,143,214,.35); transition: border-color .25s, color .25s; }
   .mail-card__addr:hover, .mail-card__addr:focus-visible { color: #136aa3; border-color: var(--ice-deep); outline: none; }
   .mail-card__btns { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn--line { color: var(--ice-deep); background: #fff; box-shadow: none; }
   .btn--line:hover, .btn--line:focus-visible { box-shadow: 0 0 22px rgba(92,200,255,.5); }
-  .mail-card__copied { min-height: 1.4em; margin: 10px 0 0; font-size: 14px; font-weight: 700; color: var(--ice-deep); }
+  .mail-card .mail-card__copied { min-height: 1.4em; margin: 10px 0 0; font-size: 14px; font-weight: 700; color: var(--ice-deep); }
   .mail-card__tips { margin-top: 18px; padding-top: 20px; border-top: 1px solid #d9d5e0; }
   .mail-card__tips h3 { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
   .mail-card__tips ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
@@ -195,10 +195,9 @@
     <div class="form-card mail-card">
       <h2>Email me</h2>
       <p>The quickest way to reach me. Send a note about the role or the project and I'll get back to you.</p>
-      <a class="mail-card__addr" href="mailto:karl_albert25@yahoo.com?subject=Hello%20from%20your%20portfolio">karl_albert25@yahoo.com</a>
+      <p class="mail-card__addr">karl_albert25@yahoo.com</p>
       <div class="mail-card__btns">
-        <a class="btn" href="mailto:karl_albert25@yahoo.com?subject=Hello%20from%20your%20portfolio">Write an email <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></a>
-        <button class="btn btn--line" type="button" id="copyEmail" data-email="karl_albert25@yahoo.com">Copy address</button>
+        <button class="btn" type="button" id="copyEmail" data-email="karl_albert25@yahoo.com">Copy address <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button>
       </div>
       <p class="mail-card__copied" id="copied" role="status"></p>
       <div class="mail-card__tips">
@@ -270,12 +269,21 @@
   (() => {
 
     // copy the email address
-    const btn = document.getElementById('copyEmail'), msg = document.getElementById('copied');
+    const btn = document.getElementById('copyEmail'), msg = document.getElementById('copied'), label = btn.firstChild;
+    // older or locked-down browsers: copy through a hidden text box instead
+    const copyOld = (text) => {
+      const t = document.createElement('textarea');
+      t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(t); t.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      t.remove(); return ok;
+    };
     btn.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(btn.dataset.email); }
-      catch (err) { msg.textContent = "Couldn't copy automatically: select the address above and copy it."; return; }
-      btn.textContent = 'Copied!'; msg.textContent = 'Email address copied.';
-      setTimeout(() => { btn.textContent = 'Copy address'; msg.textContent = ''; }, 2000);
+      let ok = false;
+      try { await navigator.clipboard.writeText(btn.dataset.email); ok = true; } catch (err) { ok = copyOld(btn.dataset.email); }
+      if (!ok) { msg.textContent = "Couldn't copy automatically: select the address above and copy it."; return; }
+      label.textContent = 'Copied! '; msg.textContent = 'Email address copied. Paste it into your email to write to me.';
+      setTimeout(() => { label.textContent = 'Copy address '; msg.textContent = ''; }, 2500);
     });
   })();
 
