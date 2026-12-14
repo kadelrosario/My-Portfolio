@@ -97,7 +97,7 @@
   .topics input { position: absolute; opacity: 0; pointer-events: none; }
   .topics label {
     padding: 8px 16px; border-radius: 999px; font-size: 15px; font-weight: 700; letter-spacing: .03em;
-    color: var(--ink); background: #fff; border: 1px solid #cfcbd8; cursor: var(--cursor-hover, pointer); transition: all .25s ease;
+    color: var(--ink); background: #fff; border: 1px solid #cfcbd8; transition: all .25s ease;
   }
   .topics label:hover { border-color: var(--ice-deep); }
   .topics input:checked + label { color: #0d2a40; background: linear-gradient(180deg, #e2f6ff, #9fdcfb); border-color: var(--ice-deep); box-shadow: 0 0 12px rgba(92,200,255,.45); }
@@ -113,7 +113,7 @@
   .btn:disabled { opacity: .7; cursor: progress; transform: none; }
 
   .btn {
-    display: inline-flex; align-items: center; gap: 10px; padding: 13px 28px; border-radius: 999px; cursor: var(--cursor-hover, pointer);
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 28px; border-radius: 999px;
     font: inherit; font-size: 17px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
     color: #0d2a40; background: linear-gradient(180deg, #e2f6ff, #8fd6fb); border: 1px solid var(--ice-deep);
     box-shadow: 0 0 18px rgba(92,200,255,.45); transition: box-shadow .3s ease, transform .3s ease;
@@ -156,7 +156,7 @@
   .way__go { width: 18px; height: 18px; color: var(--ice); opacity: .7; transition: transform .3s, opacity .3s; }
   a.way:hover .way__go, a.way:focus-visible .way__go { transform: translate(3px, -3px); opacity: 1; }
   .copy { padding: 7px 13px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-    color: var(--ice-hi); background: rgba(92,200,255,.1); border: 1px solid var(--ice-soft); cursor: var(--cursor-hover, pointer); transition: all .25s; }
+    color: var(--ice-hi); background: rgba(92,200,255,.1); border: 1px solid var(--ice-soft); transition: all .25s; }
   .copy:hover, .copy:focus-visible { border-color: var(--ice); background: rgba(92,200,255,.2); outline: none; }
   .copy.done { color: #0d2a40; background: #9fdcfb; border-color: var(--ice-hi); }
 

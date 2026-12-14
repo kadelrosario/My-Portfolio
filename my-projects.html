@@ -58,11 +58,43 @@
   .card:hover .card__more svg, .card:focus-within .card__more svg { transform: translateX(5px); }
   .card h2 a:focus-visible { outline: none; }
   .card:has(h2 a:focus-visible) { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+  /* pinned project: a gold "Featured" banner on the top left */
+  .featured {
+    position: absolute; z-index: 2; top: 28px; left: 28px; pointer-events: none;
+    display: inline-flex; align-items: center; gap: 9px; padding: 9px 20px 8px 16px; border-radius: 10px;
+    font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: clamp(14px, 1.2vw, 17px); line-height: 1.2; letter-spacing: .12em;
+    color: #3a2a08; background: linear-gradient(180deg, #f8e6b4, var(--gold-hi) 55%, #cfa044);
+    border: 1px solid #fff3cf; box-shadow: 0 0 0 1px var(--gold-lo), 0 6px 18px rgba(0,0,0,.4);
+  }
+  .featured svg { width: 16px; height: 16px; }
+
+  /* carousel: 4 projects per page */
+  .card[hidden], .pager[hidden] { display: none; }
+  .projects { scroll-margin-top: 70px; touch-action: pan-y; }
+  .projects.from-right .card { animation: slideIn .5s cubic-bezier(.2,.7,.2,1) both; }
+  .projects.from-left .card { --from: -60px; animation: slideIn .5s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(var(--from, 60px)); } }
+  .pager { display: flex; justify-content: center; align-items: center; gap: 18px; }
+  .pager__arrow {
+    display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border-radius: 50%;
+    color: var(--gold-lo); background: rgba(255,252,244,.9); border: 1px solid var(--gold); transition: box-shadow .3s ease, opacity .3s ease;
+  }
+  .pager__arrow svg { width: 22px; height: 22px; }
+  .pager__arrow:hover:not(:disabled), .pager__arrow:focus-visible { box-shadow: 0 0 22px rgba(227,189,98,.65); outline: none; }
+  .pager__arrow:focus-visible, .pager__dot:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .pager__arrow:disabled { opacity: .35; }
+  .pager__dots { display: flex; gap: 2px; }
+  .pager__dot { display: grid; place-items: center; width: 30px; height: 44px; padding: 0; border: 0; background: none; }
+  .pager__dot::before { content: ''; width: 10px; height: 10px; transform: rotate(45deg); border: 1px solid var(--gold); background: transparent; transition: background-color .3s ease, box-shadow .3s ease; }
+  .pager__dot[aria-current]::before { background: var(--gold-hi); box-shadow: 0 0 10px rgba(227,189,98,.9); }
+
   @media (max-width: 800px) {
+    .featured { top: 24px; left: 24px; padding: 7px 15px 6px 12px; }
     .card { grid-template-columns: minmax(0, 1fr); }
     .card__body { padding: 4px 8px 12px; }
   }
-  @media (prefers-reduced-motion: reduce) { .card__pic img, .card__more svg { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .card__pic img, .card__more svg { transition: none; } .projects .card { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -74,8 +106,11 @@
     <p class="intro-text">A closer look at how I design and build: the goal behind each project, the decisions along the way, and how it all comes together on every screen size.</p>
   </header>
 
-  <div class="projects">
-    <article class="box card">
+  <!-- To add a project: paste a card here and set its data-date (year-month-day).
+       The script below sorts newest to oldest, keeps data-pinned cards first and makes a new page every 4 projects. -->
+  <div class="projects" id="projects">
+    <article class="box card card--pinned" data-date="2026-12-03" data-pinned>
+      <span class="featured"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg>Featured</span>
       <div class="card__pic">
         <img src="images/case-studies/museum/stained-glass.jpg" width="1500" height="875" alt="">
       </div>
@@ -92,7 +127,41 @@
       <i class="box__glint" aria-hidden="true"></i>
     </article>
 
-    <article class="box card">
+    <article class="box card" data-date="2026-12-13">
+      <div class="card__pic">
+        <img src="images/case-studies/vyntro/home.jpg" width="2880" height="2000" alt="" style="object-position: 50% 50%">
+      </div>
+      <div class="card__body">
+        <p class="kicker">UX/UI Design &amp; Front-end</p>
+        <h2><a href="vyntro-streetwear.html">VYNTRO</a></h2>
+        <p>A concept streetwear store with a loud brand look, a full shopping flow and a thumb-friendly bottom menu on phones.</p>
+        <ul class="tags" aria-label="Built with">
+          <li>Figma</li><li>HTML</li><li>CSS</li><li>JavaScript</li>
+        </ul>
+        <span class="card__more" aria-hidden="true">Read the case study
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <i class="box__glint" aria-hidden="true"></i>
+    </article>
+
+    <article class="box card" data-date="2026-11-26">
+      <div class="card__pic">
+        <img src="images/case-studies/the-bare/banner.jpg" width="2120" height="520" alt="" style="object-position: 50% 70%">
+      </div>
+      <div class="card__body">
+        <p class="kicker">UI/UX Design &amp; Front-end</p>
+        <h2><a href="the-bare.html">The Bare</a></h2>
+        <p>A one-frame skincare store with a full shopping journey, from a product carousel and filters to cart, checkout and confirmation.</p>
+        <ul class="tags" aria-label="Built with">
+          <li>Figma</li><li>HTML</li><li>CSS</li><li>JavaScript</li>
+        </ul>
+        <span class="card__more" aria-hidden="true">Read the case study
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <i class="box__glint" aria-hidden="true"></i>
+    </article>
+
+    <article class="box card" data-date="2026-11-24">
       <div class="card__pic">
         <img src="images/case-studies/aetheria/world-map.webp" width="1672" height="941" alt="" style="object-position: 50% 40%">
       </div>
@@ -109,7 +178,7 @@
       <i class="box__glint" aria-hidden="true"></i>
     </article>
 
-    <article class="box card">
+    <article class="box card" data-date="2026-11-23">
       <div class="card__pic">
         <img src="images/case-studies/otaku/banner.jpg" width="1600" height="760" alt="" style="object-position: 50% 30%">
       </div>
@@ -125,24 +194,15 @@
       </div>
       <i class="box__glint" aria-hidden="true"></i>
     </article>
-
-    <article class="box card">
-      <div class="card__pic">
-        <img src="images/case-studies/the-bare/banner.jpg" width="2120" height="520" alt="" style="object-position: 50% 70%">
-      </div>
-      <div class="card__body">
-        <p class="kicker">UI/UX Design &amp; Front-end</p>
-        <h2><a href="the-bare.html">The Bare</a></h2>
-        <p>A one-frame skincare store with a full shopping journey, from a product carousel and filters to cart, checkout and confirmation.</p>
-        <ul class="tags" aria-label="Built with">
-          <li>Figma</li><li>HTML</li><li>CSS</li><li>JavaScript</li>
-        </ul>
-        <span class="card__more" aria-hidden="true">Read the case study
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </div>
-      <i class="box__glint" aria-hidden="true"></i>
-    </article>
   </div>
+
+  <!-- page arrows: shown once there are more than 4 projects -->
+  <nav class="pager" id="pager" aria-label="Project pages" hidden>
+    <button class="pager__arrow" type="button" id="pagePrev" aria-label="Previous projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="pager__dots" id="pageDots"></div>
+    <button class="pager__arrow" type="button" id="pageNext" aria-label="Next projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <span class="sr-only" id="pageStatus" role="status"></span>
+  </nav>
 </main>
 
 <a class="back" href="landing-page.html" data-warp>Back to the landing page</a>   <!-- pinned top-left (css/site.css) -->
@@ -167,5 +227,62 @@
   </a>
 </nav>
 <script src="js/site.js"></script>
+<script>
+  // project carousel: pinned first, then newest to oldest, 4 to a page
+  (() => {
+    const PER_PAGE = 4;
+    const list = document.getElementById('projects'), pager = document.getElementById('pager');
+    const prev = document.getElementById('pagePrev'), next = document.getElementById('pageNext');
+    const dots = document.getElementById('pageDots'), status = document.getElementById('pageStatus');
+    const isPinned = (c) => c.hasAttribute('data-pinned') ? 1 : 0;
+    const cards = [...list.querySelectorAll('.card')]
+      .sort((a, b) => isPinned(b) - isPinned(a) || (b.dataset.date || '').localeCompare(a.dataset.date || ''));
+    cards.forEach((c) => list.append(c));
+
+    const pages = Math.ceil(cards.length / PER_PAGE);
+    if (pages < 2) return;                       // everything fits on one page: no arrows needed
+    let page = 0;
+    pager.hidden = false;
+    for (let i = 0; i < pages; i++) {
+      const d = document.createElement('button');
+      d.type = 'button'; d.className = 'pager__dot'; d.setAttribute('aria-label', `Page ${i + 1} of ${pages}`);
+      d.addEventListener('click', () => go(i));
+      dots.append(d);
+    }
+    function show() {
+      cards.forEach((c, i) => { c.hidden = Math.floor(i / PER_PAGE) !== page; });
+      [...dots.children].forEach((d, i) => i === page ? d.setAttribute('aria-current', 'page') : d.removeAttribute('aria-current'));
+      prev.disabled = page === 0; next.disabled = page === pages - 1;
+    }
+    function go(to) {
+      if (to === page || to < 0 || to >= pages) return;
+      list.classList.remove('from-left', 'from-right');
+      void list.offsetWidth;                     // restart the slide
+      list.classList.add(to > page ? 'from-right' : 'from-left');
+      page = to; show();
+      status.textContent = `Page ${page + 1} of ${pages}`;
+      history.replaceState(history.state, '', page ? '#page-' + (page + 1) : location.pathname + location.search);   // Back returns to this page
+      list.scrollIntoView({ block: 'start' });
+    }
+    prev.addEventListener('click', () => go(page - 1));
+    next.addEventListener('click', () => go(page + 1));
+    pager.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') go(page - 1);
+      if (e.key === 'ArrowRight') go(page + 1);
+    });
+    // swipe on touch screens
+    let x0 = null, y0 = 0;
+    list.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+    list.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(page + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    const asked = Number((location.hash.match(/^#page-(\d+)$/) || [])[1]);
+    if (asked >= 1 && asked <= pages) page = asked - 1;
+    show();
+  })();
+</script>
 </body>
 </html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-section="my-projects.html">   <!-- part of My Projects: its menu icon stays lit (js/site.js) -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="page-transition.js?v=2"></script>   <!-- warp back to the landing page -->
+<title>VYNTRO · Case Study · Karl Albert del Rosario</title>
+<meta name="description" content="Case study: a concept streetwear store, designed in Figma and built in HTML, CSS and JavaScript, with a loud brand look and a thumb-friendly bottom menu on phones.">
+<!-- link previews (messages, LinkedIn, social posts) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Karl Albert del Rosario">
+<meta property="og:title" content="VYNTRO · Case Study · Karl Albert del Rosario">
+<meta property="og:description" content="Case study: a concept streetwear store, designed in Figma and built in HTML, CSS and JavaScript, with a loud brand look and a thumb-friendly bottom menu on phones.">
+<meta property="og:url" content="https://kadelrosario.github.io/My-Portfolio/vyntro-streetwear.html">
+<meta property="og:image" content="https://kadelrosario.github.io/My-Portfolio/images/social-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Karl Albert del Rosario, UX/UI Designer, Web Designer and WordPress Developer in Calgary, beside the glowing ring from the portfolio's landing page">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Rajdhani:wght@500;600;700&family=Cutive+Mono&family=Danfo&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/marble-sky.css">   <!-- marble sky background, same as My Projects -->
+<link rel="stylesheet" href="css/cursor.css">
+<script src="js/cursor.js"></script>   <!-- custom cursors -->
+<script src="js/fog.js"></script>   <!-- fog between pages (menu clicks) -->
+<link rel="stylesheet" href="css/case-study.css">   <!-- shared case study layout -->
+<style>
+  .goal { place-items: stretch; align-content: start; gap: 12px; padding: 26px; min-height: 0; }
+  .danfo { font-family: 'Danfo', 'Cinzel', serif; line-height: 1; }
+  .mono { font-family: 'Cutive Mono', 'Courier New', monospace; }
+  .ds .danfo { font-size: clamp(34px, 3.4vw, 46px); line-height: 1.1; color: #a92b35; }
+  .ds .mono { font-size: clamp(19px, 1.8vw, 24px); line-height: 1.5; color: #191919; }
+
+  /* phones side by side */
+  .phones { display: grid; grid-template-columns: repeat(2, minmax(0, 250px)); gap: 22px; justify-content: center; }
+  .phones--3 { grid-template-columns: repeat(3, minmax(0, 220px)); gap: 16px; }
+  .phones .frame { border-radius: 14px; }
+  .phones figcaption { text-align: center; }
+  @media (max-width: 560px) { .phones, .phones--3 { gap: 12px; } .phones figcaption { font-size: 14px; } }
+
+  /* the menu bar, drawn at its real size (54px tall, 24px icons) */
+  .bar-demo { display: grid; place-items: center; padding: 44px 16px; background: #fff; }
+  .bar-demo--red { background: #a92b35; }
+  .bar { display: flex; justify-content: space-around; align-items: center; width: min(290px, 100%); height: 54px; padding: 0 12px; border-radius: 32px;
+    color: #fff; background: #a92b35; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  .bar-demo--red .bar { color: #a92b35; background: #fff; }
+  .bar svg { width: 24px; height: 24px; fill: currentColor; }
+
+  .goes, .demo { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-soft); }
+  .goes div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--gold-soft); }
+  .goes dt { font-weight: 700; color: var(--ink); }
+  .goes dd, .demo dd { margin: 0; }
+  .demo { display: flex; flex-wrap: wrap; gap: 14px 40px; }
+  .demo dt { font-size: 14px; }
+  .demo dd { font-family: 'Cutive Mono', 'Courier New', monospace; font-size: 19px; color: var(--ink); }
+  .demo .wide { flex: 1 1 100%; }
+  .demo-card { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 26px 16px; max-width: 460px; padding: 26px; border-radius: 18px;
+    color: #fff; background: #191919; box-shadow: 0 14px 34px rgba(59,54,70,.25); }
+  .demo-card .danfo { font-size: 28px; }
+  .demo-card span { font-size: 15px; }
+  .demo-card .demo { grid-column: 1 / -1; color: #cfcad6; }
+  .demo-card dd { color: #fff; }
+  .demo-card .wide dd { font-size: clamp(19px, 2vw, 25px); }
+
+  .sizes { display: grid; grid-template-columns: 2880fr 1350fr 831fr; gap: 20px; align-items: start; }   /* all three about the same height */
+  @media (max-width: 760px) { .sizes { grid-template-columns: 1536fr 946fr; } .sizes figure:first-child { grid-column: 1 / -1; } }
+
+  .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: baseline; padding: 15px 0; border-top: 1px solid var(--gold-soft);
+    font-size: 17px; line-height: 1.6; color: var(--ink-soft); }
+  .steps li::before { content: counter(s); font-family: 'Cinzel', Georgia, serif; font-size: 24px; font-weight: 700; line-height: 1; color: var(--gold); }
+  .steps li:first-child { border-top: 0; padding-top: 0; }
+</style>
+</head>
+<body>
+
+<main>
+  <!-- 1. banner -->
+  <section class="banner" aria-label="Project banner">
+    <figure class="frame" id="banner">
+      <img src="images/case-studies/vyntro/banner.jpg" width="2120" height="520" style="object-position: 50% 50%"
+           alt="The VYNTRO name in heavy white letters on crimson, with a handwritten Vyntro signature under it">
+    </figure>
+  </section>
+
+  <!-- 2. title -->
+  <header class="head">
+    <p class="kicker" style="margin:0">UX/UI Design &amp; Front-end · Case Study</p>
+    <h1>VYNTRO</h1>
+    <p class="lead">A concept streetwear store, designed in Figma and built as a working website, with a loud brand look and a menu that stays close to the thumb.</p>
+    <span class="head__line" aria-hidden="true"></span>
+    <ul class="facts">
+      <li><span>Type</span><b>Concept project</b></li>
+      <li><span>Tools</span><b>Figma · HTML · CSS · JavaScript</b></li>
+      <li><span>Pages</span><b>Homepage to checkout</b></li>
+      <li><span>Live site</span><b><a href="https://kadelrosario.github.io/Vyntro-Streetwear/" target="_blank" rel="noopener">kadelrosario.github.io/<wbr>Vyntro-Streetwear</a></b></li>
+    </ul>
+    <div class="btns">
+      <a class="gbtn gbtn--solid" href="https://kadelrosario.github.io/Vyntro-Streetwear/" target="_blank" rel="noopener">Visit the live site
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="gbtn gbtn--line" href="https://github.com/kadelrosario/Vyntro-Streetwear" target="_blank" rel="noopener">Source code</a>
+    </div>
+    <p class="note"><b>Note</b> · VYNTRO is a concept project. Product photos and names are placeholders, so the focus stays on the layout and the shopping flow. No payment is taken, no order is placed and no emails are sent.</p>
+  </header>
+
+  <!-- 3. the project -->
+  <section class="reveal" aria-labelledby="t-project">
+    <h2 class="section-title" id="t-project"><span class="num">01</span> The Project</h2>
+    <div class="split">
+      <div class="stack">
+        <div class="prose">
+          <p>VYNTRO is a concept streetwear store. It was <b>designed in Figma and built as a working website</b>.</p>
+          <p>Visitors can browse eight categories, save favorites, review past purchases and go through checkout to a thank you page.</p>
+        </div>
+        <div class="box goal">
+          <h3 class="label" style="margin:0">The goal</h3>
+          <p class="prose">Keep the <b>loud brand look on every page</b>, while making the store <b>simple to use on a phone</b>.</p>
+          <i class="box__glint" aria-hidden="true"></i>
+        </div>
+      </div>
+      <figure style="margin:0">
+        <div class="frame"><img class="zoom" src="images/case-studies/vyntro/home.jpg" width="2880" height="2000" loading="lazy" alt="VYNTRO desktop homepage: the name across the top, the category list on the left, the account links on the right and a large white signature on crimson"></div>
+        <figcaption><b>Desktop homepage</b> · The name, the menu and a signature that writes itself when the page opens</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. the look -->
+  <section class="reveal" aria-labelledby="t-look">
+    <h2 class="section-title" id="t-look"><span class="num">02</span> The Look</h2>
+    <div class="split">
+      <div class="stack">
+        <ul class="swatches" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+          <li><i style="background:#A92B35"></i><b>Crimson</b><code>#A92B35</code>The brand</li>
+          <li><i style="background:#191919"></i><b>Ink</b><code>#191919</code>Menus</li>
+          <li><i style="background:#FFF"></i><b>White</b><code>#FFFFFF</code>Product pages</li>
+        </ul>
+        <p class="prose"><b>One strong red carries the brand.</b> Black holds the menus, and white leaves room for the products.</p>
+      </div>
+      <div class="ds" style="margin-top:0">
+        <div class="box">
+          <h3>Danfo</h3>
+          <p class="danfo">VYNTRO</p>
+          <p>For the name and big titles. Heavy and loud, so it is used sparingly.</p>
+          <i class="box__glint" aria-hidden="true"></i>
+        </div>
+        <div class="box">
+          <h3>Cutive Mono</h3>
+          <p class="mono">Tops, Bags, Shoes</p>
+          <p>For everything else. A quiet typewriter face that balances the title.</p>
+          <i class="box__glint" aria-hidden="true"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. main feature -->
+  <section class="reveal" aria-labelledby="t-menu">
+    <h2 class="section-title" id="t-menu"><span class="num">03</span> Main Feature: the Bottom Menu</h2>
+    <div class="split">
+      <div class="stack">
+        <div>
+          <h3 class="label">The problem</h3>
+          <p class="prose">On phones, <b>five small text links</b> were squeezed into the black bar at the top, and the homepage repeated the account links. They scrolled away with the page.</p>
+        </div>
+        <div>
+          <h3 class="label">The change</h3>
+          <p class="prose"><b>Three icons</b> now sit at the bottom of the screen, close to the thumb. They stay there while scrolling, so home, cart and account are always one tap away.</p>
+        </div>
+      </div>
+      <div class="phones">
+        <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/menu-before.jpg" width="825" height="1600" loading="lazy" alt="Before: the phone shop page with five small text links in the black bar at the top"></div><figcaption><b>Before</b> · Links at the top</figcaption></figure>
+        <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/menu-after.jpg" width="825" height="1600" loading="lazy" alt="After: the same page with a red bar of three icons floating at the bottom"></div><figcaption><b>After</b> · Icons at the bottom</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. how the menu works -->
+  <section class="reveal" aria-labelledby="t-works">
+    <h2 class="section-title" id="t-works"><span class="num">04</span> How the Menu Works</h2>
+    <div class="pair">
+      <figure style="margin:0">
+        <div class="frame bar-demo" role="img" aria-label="A red menu bar with white icons: house, cart and person"><span class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20.9 2.8a1.5 1.5 0 0 0-1.9 0L1.9 17.4a1.3 1.3 0 0 0 1.6 2L5 18.2V35a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3V18.2l1.5 1.2a1.3 1.3 0 0 0 1.6-2z"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M2 3h4.6l7.2 25.2H31" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 8.5h29a1.5 1.5 0 0 1 1.4 2l-4.6 16.5a3 3 0 0 1-2.8 2.2H14z"/><circle cx="16.5" cy="35.5" r="3"/><circle cx="30" cy="35.5" r="3"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20 2c-5.6 0-9.4 4-9 10 .3 4.100 2 7.800 4.600 10 .5 2.300.2 4.200-1.300 5-4.200 2-12.300 2.600-12.300 11h36c0-8.400-8.100-9-12.300-11-1.500-.8-1.800-2.700-1.300-5 2.600-2.200 4.300-5.900 4.600-10 .4-6-3.400-10-9-10z"/></svg></span></div>
+        <figcaption><b>Red on the white pages</b> · Shop, product, cart, checkout and account</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <div class="frame bar-demo bar-demo--red" role="img" aria-label="A white menu bar with red icons: house, cart and person"><span class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20.9 2.8a1.5 1.5 0 0 0-1.9 0L1.9 17.4a1.3 1.3 0 0 0 1.6 2L5 18.2V35a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3V18.2l1.5 1.2a1.3 1.3 0 0 0 1.6-2z"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M2 3h4.6l7.2 25.2H31" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 8.5h29a1.5 1.5 0 0 1 1.4 2l-4.6 16.5a3 3 0 0 1-2.8 2.2H14z"/><circle cx="16.5" cy="35.5" r="3"/><circle cx="30" cy="35.5" r="3"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20 2c-5.6 0-9.4 4-9 10 .3 4.100 2 7.800 4.600 10 .5 2.300.2 4.200-1.300 5-4.200 2-12.300 2.600-12.300 11h36c0-8.400-8.100-9-12.300-11-1.500-.8-1.800-2.700-1.300-5 2.600-2.200 4.300-5.900 4.600-10 .4-6-3.400-10-9-10z"/></svg></span></div>
+        <figcaption><b>White on the red pages</b> · Homepage and login. It stands out on both</figcaption>
+      </figure>
+    </div>
+    <div class="split" style="margin-top:30px">
+      <div class="box goal">
+        <h3 class="label" style="margin:0">Where each icon goes</h3>
+        <dl class="goes">
+          <div><dt>House</dt><dd>Homepage</dd></div>
+          <div><dt>Cart</dt><dd>My Cart</dd></div>
+          <div><dt>Person</dt><dd>Logged in: My Account<br>Logged out: Login and Register</dd></div>
+        </dl>
+        <i class="box__glint" aria-hidden="true"></i>
+      </div>
+      <div>
+        <h3 class="label">Small details</h3>
+        <ul class="points">
+          <li>The bar is <b>54px tall with 24px icons</b>, made smaller after trying it on a real phone.</li>
+          <li>Every page has <b>extra room at the end</b>, so the menu never hides the last line.</li>
+          <li>On tablet and desktop the bar is not needed, so the text links stay in the black bar.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. always in reach -->
+  <section class="reveal" aria-labelledby="t-reach">
+    <h2 class="section-title" id="t-reach"><span class="num">05</span> Always in Reach</h2>
+    <p class="prose" style="margin-bottom:18px">The same three icons stay in the same place from the homepage to the account page.</p>
+    <div class="devices">
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/phone-home.jpg" width="750" height="1624" loading="lazy" alt="Phone: homepage with the white menu bar"></div><figcaption>Homepage</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/phone-shop.jpg" width="750" height="1624" loading="lazy" alt="Phone: shop page, Tops category"></div><figcaption>Shop</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/phone-product.jpg" width="750" height="1624" loading="lazy" alt="Phone: product page"></div><figcaption>Product</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/phone-cart.jpg" width="750" height="1624" loading="lazy" alt="Phone: cart with three sample products"></div><figcaption>My Cart</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/phone-account.jpg" width="750" height="1624" loading="lazy" alt="Phone: purchase history in My Account"></div><figcaption>My Account</figcaption></figure>
+      <figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/phone-login.jpg" width="750" height="1624" loading="lazy" alt="Phone: login and register"></div><figcaption>Login</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 8. checkout -->
+  <section class="reveal" aria-labelledby="t-checkout">
+    <h2 class="section-title" id="t-checkout"><span class="num">06</span> Checkout, Start to Finish</h2>
+    <div class="split">
+      <div class="stack">
+        <ul class="points">
+          <li><b>A demo card is shown right in the payment form.</b> One button fills it in, and no other card is accepted, so nobody needs to use a real one.</li>
+          <li>After checkout, a <b>thank you page</b> confirms the order.</li>
+          <li>A wrong address leads to a <b>404 page</b> in the same style, with a link back to the shop.</li>
+        </ul>
+        <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/cart.jpg" width="2880" height="1800" loading="lazy" alt="Desktop cart: three sample products beside the order summary"></div><figcaption><b>Desktop cart</b> · Quantities and removals update the order summary live</figcaption></figure>
+      </div>
+      <div class="phones phones--3">
+        <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/phone-demo-card.jpg" width="750" height="1624" loading="lazy" alt="Phone: the demo card and the filled-in payment form"></div><figcaption>Demo card</figcaption></figure>
+        <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/phone-thank-you.jpg" width="750" height="1624" loading="lazy" alt="Phone: the thank you page"></div><figcaption>Thank you</figcaption></figure>
+        <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/phone-404.jpg" width="750" height="1624" loading="lazy" alt="Phone: the Error 404 page"></div><figcaption>Error 404</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. every screen size -->
+  <section class="reveal" aria-labelledby="t-sizes">
+    <h2 class="section-title" id="t-sizes"><span class="num">07</span> Every Screen Size</h2>
+    <p class="prose" style="margin-bottom:18px">Checked from <b>small phones (320px) to ultrawide monitors (3440px)</b>.</p>
+    <div class="sizes">
+      <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/shop.jpg" width="2880" height="1800" loading="lazy" alt="Desktop shop page with a side menu and three products per row"></div><figcaption><b>Desktop</b> · Side menu and three products per row</figcaption></figure>
+      <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/tablet-shop.jpg" width="1536" height="2048" loading="lazy" alt="Tablet shop page with a narrower side menu and two products per row"></div><figcaption><b>Tablet</b> · Narrower side menu, two per row</figcaption></figure>
+      <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/phone-shop.jpg" width="750" height="1624" loading="lazy" alt="Phone shop page with a dropdown and the bottom menu"></div><figcaption><b>Phone</b> · Dropdown and bottom menu</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 10. try it -->
+  <section class="reveal" aria-labelledby="t-try">
+    <h2 class="section-title" id="t-try"><span class="num">08</span> Try It Yourself</h2>
+    <div class="split">
+      <ol class="steps">
+        <li>Open the site on your phone to see the bottom menu.</li>
+        <li>Tap the person icon and log in with the demo account.</li>
+        <li>Pick a category, open a product and tap the heart to save it.</li>
+        <li>Tap the cart icon. Sample products are already inside.</li>
+        <li>Go to checkout and tap "Use demo card", or type the card details.</li>
+        <li>Tap Checkout to finish the demo order.</li>
+      </ol>
+      <div class="stack">
+        <div class="box goal">
+          <h3 class="label" style="margin:0">Demo account</h3>
+          <dl class="demo"><div><dt>Username</dt><dd>vyntro_demo</dd></div><div><dt>Password</dt><dd>Streetwear2026</dd></div></dl>
+          <i class="box__glint" aria-hidden="true"></i>
+        </div>
+        <div class="demo-card">
+          <p class="danfo">VYNTRO</p><span>Demo card</span>
+          <dl class="demo"><div class="wide"><dt>Card number</dt><dd>4242 4242 4242 4242</dd></div><div><dt>Expiration</dt><dd>12/34</dd></div><div><dt>CVC</dt><dd>123</dd></div></dl>
+        </div>
+        <p class="prose" style="font-size:15px">The demo account and card are for testing only, so please don't enter real passwords or card details.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. see it live -->
+  <section class="end reveal" aria-label="See it live">
+    <span class="head__line" aria-hidden="true"></span>
+    <p class="kicker" style="margin:0">See it live</p>
+    <div class="btns">
+      <a class="gbtn gbtn--solid" href="https://kadelrosario.github.io/Vyntro-Streetwear/" target="_blank" rel="noopener">Visit the live site
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="gbtn gbtn--line" href="https://github.com/kadelrosario/Vyntro-Streetwear" target="_blank" rel="noopener">Source code</a>
+      <a class="gbtn gbtn--line" href="my-projects.html">All projects</a>
+    </div>
+  </section>
+</main>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot">
+  <button type="button" aria-label="Close">×</button>
+  <img alt="">
+</dialog>
+
+<a class="back" href="my-projects.html">Back to My Projects</a>   <!-- pinned top-left (css/site.css) -->
+
+<!-- bottom menu: the same on every page (icons drawn here, no icon library needed) -->
+<nav class="menu" aria-label="Main">
+  <a href="index.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11.2 12 3.8l9 7.4V20a1 1 0 0 1-1 1h-5.2v-5.6H9.2V21H4a1 1 0 0 1-1-1z"/></svg>
+    <span class="sr-only">Home</span>
+  </a>
+  <a href="about-me.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.6" r="4.3"/><path d="M3.6 21c0-4.6 3.8-7.4 8.4-7.4s8.4 2.8 8.4 7.4z"/></svg>
+    <span class="sr-only">About Me</span>
+  </a>
+  <a href="my-projects.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.3 3.2a1.6 1.6 0 0 1 2.3 0l2.2 2.2a1.6 1.6 0 0 1 0 2.3L10.4 18.1 6 19.2l1.1-4.4z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M2.6 20.6c1.4-2.2 2.9-2.3 3.6-.9.6 1.2 1.9 1.3 3.3.3"/></svg>
+    <span class="sr-only">My Projects</span>
+  </a>
+  <a href="contact-me.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.7 10.6a15.6 15.6 0 0 0 6.7 6.7l2.2-2.2a1 1 0 0 1 1-.25 11.5 11.5 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.58 3.6a1 1 0 0 1-.25 1z"/></svg>
+    <span class="sr-only">Contact Me</span>
+  </a>
+</nav>
+<script src="js/site.js"></script>
+<script src="js/case-study.js"></script>   <!-- banner light, lightbox, reveal -->
+</body>
+</html>

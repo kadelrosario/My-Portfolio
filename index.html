@@ -96,7 +96,7 @@
   }
   .svc__head {
     display: flex; align-items: center; gap: clamp(14px, 2vw, 26px); width: 100%; padding: 22px 4px;
-    background: none; border: 0; text-align: left; font: inherit; color: var(--ink); cursor: var(--cursor-hover, pointer);
+    background: none; border: 0; text-align: left; font: inherit; color: var(--ink);
   }
   .svc__num { flex: none; width: 34px; font-size: 14px; font-weight: 700; letter-spacing: .14em; color: var(--gold); }
   .svc__title {
@@ -184,7 +184,7 @@
     place-items: stretch; align-items: center; padding: clamp(16px, 2vw, 24px); min-height: 0; text-align: left; }
   .feature__media { position: relative; margin: 0; display: grid; gap: 10px; }
   .feature__pic { position: relative; display: block; overflow: hidden; border-radius: 6px; aspect-ratio: 16 / 10;
-    border: 1px solid var(--gold-soft); box-shadow: 0 18px 40px rgba(59,54,70,.16); background: #1a1714; cursor: var(--cursor-hover, pointer); }
+    border: 1px solid var(--gold-soft); box-shadow: 0 18px 40px rgba(59,54,70,.16); background: #1a1714; }
   .feature__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
     transition: opacity .9s ease, transform 1.4s cubic-bezier(.2,.7,.2,1); }
   .feature__pic .lit { opacity: 0; }
@@ -207,12 +207,26 @@
   .feature__facts b { font-size: 15px; line-height: 1.4; color: var(--ink); }
   .feature__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
   .feature__btns .gbtn { padding: 11px 22px; font-size: 15px; }
-  @media (max-width: 900px) { .feature { grid-template-columns: minmax(0, 1fr); } }
+  .feature + .feature { margin-top: 30px; }
+  .feature--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }   /* VYNTRO: picture on the right */
+  .feature--flip .feature__media { order: 2; }
+  .feature--flip .feature__body { padding-left: clamp(0px, 1vw, 12px); }
+  .feature__pic--sign { aspect-ratio: 1440 / 1000; background: #a92b35; }
+  .feature__pic.feature__pic--sign img { object-position: 50% 50%; transform: none; }
+  .sign { position: absolute; left: 43.75%; top: 58.2%; width: 52.78%; height: auto; overflow: visible; }   /* same spot as on the real page */
+  .sign__pen { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .sign.writing .sign__pen { animation: signWrite 2.4s cubic-bezier(.45,.05,.35,1) both; }
+  @keyframes signWrite { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @media (max-width: 900px) {
+    .feature, .feature--flip { grid-template-columns: minmax(0, 1fr); }
+    .feature--flip .feature__media { order: 0; }
+    .feature--flip .feature__body { padding-left: 0; }
+  }
   @media (max-width: 480px) {
     .feature__facts { grid-template-columns: minmax(0, 1fr); }
     .feature__facts li + li { border-left: 0; border-top: 1px solid var(--gold-soft); }
   }
-  @media (prefers-reduced-motion: reduce) { .feature__pic img { transition: none; } .feature__hint i { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .feature__pic img { transition: none; } .feature__hint i, .sign.writing .sign__pen { animation: none; } }
 
   /* sections rise in as you scroll (script at the end) */
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
@@ -302,9 +316,9 @@
     </ol>
   </section>
 
-  <!-- 4. featured project -->
+  <!-- 4. featured projects -->
   <section class="reveal" aria-labelledby="feature-title">
-    <h2 class="section-title" id="feature-title">Featured Project</h2>
+    <h2 class="section-title" id="feature-title">Featured Projects</h2>
     <article class="box feature">
       <figure class="feature__media">
         <a class="feature__pic" href="museum-of-arts-and-heritage.html" id="featurePic" aria-label="Read the Museum of Arts &amp; Heritage case study">
@@ -325,6 +339,38 @@
         <div class="feature__btns">
           <a class="gbtn gbtn--solid" href="museum-of-arts-and-heritage.html">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="gbtn gbtn--line" href="https://kadelrosario.github.io/Museum-of-Arts-and-Heritage/" target="_blank" rel="noopener">Visit the live site</a>
+        </div>
+      </div>
+      <i class="box__glint" aria-hidden="true"></i>
+    </article>
+
+    <article class="box feature feature--flip">
+      <figure class="feature__media">
+        <a class="feature__pic feature__pic--sign" href="vyntro-streetwear.html" id="signPic" aria-label="Read the VYNTRO case study">
+          <img src="images/case-studies/vyntro/home-blank.jpg" width="1440" height="1000" alt="" loading="lazy">
+          <!-- the signature: a thick "pen" line uncovers it in writing order, as on the real homepage -->
+          <svg class="sign" viewBox="0 0 1833 771" aria-hidden="true">
+            <mask id="signPen" maskUnits="userSpaceOnUse" x="0" y="0" width="1833" height="771">
+              <path class="sign__pen" pathLength="1" fill="none" stroke="#fff" stroke-width="120" stroke-linecap="round" stroke-linejoin="round"
+                d="M150,330 Q260,200 470,150 Q500,170 460,260 L300,520 L960,50 M600,410 L720,300 L640,410 Q700,420 800,330 L380,690 Q420,650 560,560 L870,330 L880,410 Q930,300 960,330 L960,400 Q1000,330 1060,300 L1010,440 L1280,180 L1200,410 Q1260,330 1320,300 L1310,410 Q1440,280 1450,330 Q1400,420 1330,400 Q1310,360 1430,300 L1600,305 M950,270 L1830,190"/>
+            </mask>
+            <image href="images/case-studies/vyntro/signature.png" width="1833" height="771" mask="url(#signPen)"/>
+          </svg>
+        </a>
+        <figcaption class="feature__hint"><i aria-hidden="true"></i><span id="signHint">Hover to watch the signature write itself</span></figcaption>
+      </figure>
+      <div class="feature__body">
+        <p class="kicker">UX/UI Design &amp; Front-end</p>
+        <h3 class="feature__title">VYNTRO</h3>
+        <p class="feature__text">A concept streetwear store, designed in Figma and built as a working website. One strong crimson and a signature that writes itself carry the brand, while a bottom menu keeps shopping simple on a phone.</p>
+        <ul class="feature__facts">
+          <li><span>Project</span><b>Online store</b></li>
+          <li><span>Built with</span><b>Figma · HTML · CSS · JS</b></li>
+          <li><span>Year</span><b>2026</b></li>
+        </ul>
+        <div class="feature__btns">
+          <a class="gbtn gbtn--solid" href="vyntro-streetwear.html">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="gbtn gbtn--line" href="https://kadelrosario.github.io/Vyntro-Streetwear/" target="_blank" rel="noopener">Visit the live site</a>
         </div>
       </div>
       <i class="box__glint" aria-hidden="true"></i>
@@ -491,6 +537,23 @@
     pic.addEventListener('click', (e) => {
       if (!pic.classList.contains('on')) { e.preventDefault(); pic.classList.add('on'); }
     });
+  })();
+
+  // VYNTRO: the signature writes itself when it scrolls into view, and again on every hover
+  (() => {
+    const pic = document.getElementById('signPic');
+    if (!pic) return;
+    const hint = document.getElementById('signHint');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { hint.textContent = 'The signature writes itself on the live site'; return; }
+    const sign = pic.querySelector('.sign');
+    const write = () => { sign.classList.remove('writing'); void sign.getBoundingClientRect(); sign.classList.add('writing'); };
+    if (!matchMedia('(hover: hover)').matches) hint.textContent = 'A signature that writes itself. Tap to read more';
+    pic.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') write(); });
+    pic.addEventListener('focus', () => { if (pic.matches(':focus-visible')) write(); });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { io.disconnect(); write(); } }, { threshold: .6 });
+      io.observe(pic);
+    }
   })();
 
   // sections rise in as they scroll into view
