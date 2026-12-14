@@ -70,11 +70,13 @@
   .featured svg { width: 16px; height: 16px; }
 
   /* carousel: 4 projects per page */
+  .carousel { display: flex; flex-direction: column; gap: 34px; }   /* same height on every page: set by the script */
   .card[hidden], .pager[hidden] { display: none; }
   .projects { scroll-margin-top: 70px; touch-action: pan-y; }
   .projects.from-right .card { animation: slideIn .5s cubic-bezier(.2,.7,.2,1) both; }
   .projects.from-left .card { --from: -60px; animation: slideIn .5s cubic-bezier(.2,.7,.2,1) both; }
   @keyframes slideIn { from { opacity: 0; transform: translateX(var(--from, 60px)); } }
+  .pager--bottom { margin-top: auto; }   /* second set of arrows, at the very bottom of a page that isn't full */
   .pager { display: flex; justify-content: center; align-items: center; gap: 18px; }
   .pager__arrow {
     display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border-radius: 50%;
@@ -108,6 +110,7 @@
 
   <!-- To add a project: paste a card here and set its data-date (year-month-day).
        The script below sorts newest to oldest, keeps data-pinned cards first and makes a new page every 4 projects. -->
+  <div class="carousel" id="carousel">
   <div class="projects" id="projects">
     <article class="box card card--pinned" data-date="2026-12-03" data-pinned>
       <span class="featured"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg>Featured</span>
@@ -203,6 +206,7 @@
     <button class="pager__arrow" type="button" id="pageNext" aria-label="Next projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <span class="sr-only" id="pageStatus" role="status"></span>
   </nav>
+  </div>
 </main>
 
 <a class="back" href="landing-page.html" data-warp>Back to the landing page</a>   <!-- pinned top-left (css/site.css) -->
@@ -232,8 +236,7 @@
   (() => {
     const PER_PAGE = 4;
     const list = document.getElementById('projects'), pager = document.getElementById('pager');
-    const prev = document.getElementById('pagePrev'), next = document.getElementById('pageNext');
-    const dots = document.getElementById('pageDots'), status = document.getElementById('pageStatus');
+    const status = document.getElementById('pageStatus');
     const isPinned = (c) => c.hasAttribute('data-pinned') ? 1 : 0;
     const cards = [...list.querySelectorAll('.card')]
       .sort((a, b) => isPinned(b) - isPinned(a) || (b.dataset.date || '').localeCompare(a.dataset.date || ''));
@@ -242,34 +245,54 @@
     const pages = Math.ceil(cards.length / PER_PAGE);
     if (pages < 2) return;                       // everything fits on one page: no arrows needed
     let page = 0;
-    pager.hidden = false;
+    const dotsBox = document.getElementById('pageDots');
     for (let i = 0; i < pages; i++) {
       const d = document.createElement('button');
       d.type = 'button'; d.className = 'pager__dot'; d.setAttribute('aria-label', `Page ${i + 1} of ${pages}`);
-      d.addEventListener('click', () => go(i));
-      dots.append(d);
+      dotsBox.append(d);
     }
+    pager.hidden = false;
+    // a copy of the arrows for the bottom of the carousel (shown when a page has empty space)
+    const bottom = pager.cloneNode(true);
+    bottom.classList.add('pager--bottom'); bottom.hidden = true;
+    bottom.setAttribute('aria-label', 'Project pages, bottom');
+    bottom.querySelector('[role="status"]').remove();
+    [bottom, ...bottom.querySelectorAll('[id]')].forEach((el) => el.removeAttribute('id'));
+    pager.after(bottom);
+    const bars = [pager, bottom].map((el) => {
+      const [prev, next] = el.querySelectorAll('.pager__arrow');
+      return { el, prev, next, dots: [...el.querySelectorAll('.pager__dot')] };
+    });
+    let tallest = 0, heights = [];                // filled in by lockHeight()
     function show() {
       cards.forEach((c, i) => { c.hidden = Math.floor(i / PER_PAGE) !== page; });
-      [...dots.children].forEach((d, i) => i === page ? d.setAttribute('aria-current', 'page') : d.removeAttribute('aria-current'));
-      prev.disabled = page === 0; next.disabled = page === pages - 1;
+      for (const b of bars) {
+        b.dots.forEach((d, i) => i === page ? d.setAttribute('aria-current', 'page') : d.removeAttribute('aria-current'));
+        b.prev.disabled = page === 0; b.next.disabled = page === pages - 1;
+      }
+      bottom.hidden = !(tallest - (heights[page] || tallest) > 150);   // only when there is empty space to fill
     }
     function go(to) {
       if (to === page || to < 0 || to >= pages) return;
       list.classList.remove('from-left', 'from-right');
       void list.offsetWidth;                     // restart the slide
       list.classList.add(to > page ? 'from-right' : 'from-left');
+      const hadFocus = bottom.contains(document.activeElement);
       page = to; show();
+      if (hadFocus) bars[0].dots[page].focus({ preventScroll: true });   // keep the keyboard near the new projects
       status.textContent = `Page ${page + 1} of ${pages}`;
       history.replaceState(history.state, '', page ? '#page-' + (page + 1) : location.pathname + location.search);   // Back returns to this page
       list.scrollIntoView({ block: 'start' });
     }
-    prev.addEventListener('click', () => go(page - 1));
-    next.addEventListener('click', () => go(page + 1));
-    pager.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') go(page - 1);
-      if (e.key === 'ArrowRight') go(page + 1);
-    });
+    for (const b of bars) {
+      b.prev.addEventListener('click', () => go(page - 1));
+      b.next.addEventListener('click', () => go(page + 1));
+      b.dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+      b.el.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') go(page - 1);
+        if (e.key === 'ArrowRight') go(page + 1);
+      });
+    }
     // swipe on touch screens
     let x0 = null, y0 = 0;
     list.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
@@ -282,6 +305,22 @@
     const asked = Number((location.hash.match(/^#page-(\d+)$/) || [])[1]);
     if (asked >= 1 && asked <= pages) page = asked - 1;
     show();
+
+    // fixed height: every page is as tall as the fullest one, so the footer never jumps up
+    const box = document.getElementById('carousel');
+    let lastWidth = 0;
+    function lockHeight() {
+      lastWidth = box.clientWidth;
+      const current = page;
+      box.style.minHeight = ''; tallest = 0; heights = [];
+      for (page = 0; page < pages; page++) { show(); bottom.hidden = true; heights[page] = list.offsetHeight + pager.offsetHeight + 34; }
+      tallest = Math.max(...heights);
+      page = current; show();
+      box.style.minHeight = tallest + 'px';
+    }
+    lockHeight();
+    addEventListener('resize', () => { if (box.clientWidth !== lastWidth) lockHeight(); });
+    document.fonts?.ready.then(lockHeight);   // the text can wrap differently once the fonts load
   })();
 </script>
 </body>
