@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Social preview card (source for images/social-preview.jpg)</title>
+<meta name="robots" content="noindex">
+<!-- Not linked from the site. Rendered at 1200x630 to make images/social-preview.jpg:
+     chrome --headless --force-prefers-reduced-motion --window-size=1200,630 --screenshot=out.png http://localhost:8794/preview-card.html -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bagel+Fat+One&family=Gaegu:wght@400;700&family=Patrick+Hand&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/scrapbook.css?v=13">
+<script src="js/scrapbook.js?v=13"></script>
+<style>
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  .card { position: relative; width: 1200px; height: 630px; }
+  .card > * { position: absolute; }
+
+  /* left: who I am */
+  .torn { left: 30px; top: 130px; width: 700px; rotate: -2deg; opacity: .9; }
+  .kick { left: 78px; top: 70px; }
+  .kick .boxed__letters { font-size: 24px; }
+  .kick .boxed__bar { display: none; }
+  .name { left: 70px; margin: 0; font-size: 72px; line-height: 1; white-space: nowrap; justify-content: flex-start; }
+  .n1 { top: 150px; } .n2 { top: 255px; }
+  .roles { left: 80px; top: 385px; display: flex; flex-wrap: wrap; gap: 14px; width: 640px; margin: 0; padding: 0; list-style: none; }
+  .roles li { padding: 8px 18px 5px; font-family: var(--hand); font-weight: 700; font-size: 27px; border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+  .roles li:nth-child(1) { background: var(--mustard); rotate: -2deg; }
+  .roles li:nth-child(2) { background: #a7c7e0; rotate: 1.5deg; }
+  .where { left: 96px; top: 470px; margin: 0; font-family: var(--hand); font-weight: 700; font-size: 32px; rotate: -2deg; }
+  .where .hl { padding: 0 .3em; }
+
+  /* right: the drawing of me in a frame */
+  .frame { left: 790px; top: 120px; width: 330px; padding: 22px 18px 0; display: grid; align-items: end; rotate: 3deg; }
+  .frame img { width: 100%; display: block; }
+  .tape { z-index: 3; }
+  .note { left: 800px; top: 470px; padding: 6px 16px 4px; font-family: var(--type); font-size: 22px; letter-spacing: .06em; background: #f7e7a6; rotate: -4deg; box-shadow: 3px 3px 0 rgba(31,28,26,.2); z-index: 4; }
+  .flowers { left: 1040px; top: 10px; width: 150px; z-index: 4; }
+  .poppy { left: 690px; top: 420px; width: 130px; z-index: 5; rotate: -18deg; }
+  .statice { left: -40px; top: 430px; width: 160px; rotate: 18deg; opacity: .95; }
+  .camera { left: 1090px; top: 470px; width: 110px; rotate: 14deg; z-index: 5; }
+  .spark { width: 46px; height: 46px; color: var(--marker); }
+  .s1 { left: 742px; top: 70px; } .s2 { left: 1130px; top: 330px; width: 34px; height: 34px; }
+  .heart { left: 1100px; top: 210px; width: 40px; height: 40px; color: var(--pink); }
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="torn" src="images/scrapbook/torn-script.webp" alt="">
+  <img class="statice" src="images/scrapbook/statice.webp" alt="">
+  <h2 class="kick" data-boxed>Portfolio</h2>
+  <h1 class="name n1" data-ransom>Karl Albert</h1>
+  <p class="name n2" data-ransom>del Rosario</p>
+  <ul class="roles"><li>UX/UI Designer</li><li>Web &amp; WordPress Developer</li></ul>
+  <p class="where"><span class="hl">Calgary, Alberta</span></p>
+
+  <div class="frame sketch sketch--double"><img src="images/scrapbook/pose-peace.webp" alt=""></div>
+  <span class="tape" style="left:955px; top:104px; rotate:-4deg"></span>
+  <span class="note">hi, that's me!</span>
+  <img class="flowers" src="images/scrapbook/flowers-blue.webp" alt="">
+  <img class="poppy" src="images/scrapbook/poppy.webp" alt="">
+  <img class="camera" src="images/scrapbook/camera.webp" alt="">
+  <i class="doodle spark s1" data-d="sparkle"></i>
+  <i class="doodle spark s2" data-d="sparkle"></i>
+  <i class="doodle heart" data-d="heart"></i>
+</div>
+</body>
+</html>

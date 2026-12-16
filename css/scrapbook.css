@@ -248,6 +248,10 @@ body.has-footer main { padding-bottom: clamp(70px, 10vh, 110px); }
           mask: url(../images/scrapbook/torn-edge.svg) top / 240px 16px repeat-x, linear-gradient(#000 0 0) center / 100% calc(100% - 30px) no-repeat, url(../images/scrapbook/torn-edge.svg) bottom / 240px 16px repeat-x;
   rotate: -.6deg;
 }
+/* kraft paper version: warm brown, so it doesn't repeat the navy footer below it */
+.kraft-band::before { background: #c8ab7e url(../images/scrapbook/paper.jpg) center / cover no-repeat; background-blend-mode: multiply; rotate: .5deg; }
+.kraft-band .kicker, .kraft-band > p { color: var(--ink); }
+.kraft-band .boxed__bar { filter: brightness(.45); }
 .navy-band--2::before { --band: url(../images/scrapbook/collage-2.jpg); rotate: .6deg; }
 .navy-band .kicker, .navy-band > p { color: #f3e7cf; }
 
