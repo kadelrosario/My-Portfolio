@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-menu="light">   <!-- light menu on this page (css/site.css) -->
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="page-transition.js?v=2"></script>   <!-- warp back to the landing page -->
 <title>About Me · Karl Albert del Rosario</title>
 <meta name="description" content="Karl Albert del Rosario: UI/UX designer, WordPress and web developer, and vibe coder in Calgary, AB.">
 <!-- link previews (messages, LinkedIn, social posts) -->
@@ -15,189 +14,132 @@
 <meta property="og:image" content="https://kadelrosario.github.io/My-Portfolio/images/social-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Karl Albert del Rosario, UX/UI Designer, Web Designer and WordPress Developer in Calgary, beside the glowing ring from the portfolio's landing page">
+<meta property="og:image:alt" content="Karl Albert del Rosario, UX/UI Designer, Web Designer and WordPress Developer in Calgary">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/cursor.css">
-<script src="js/cursor.js"></script>   <!-- custom cursors -->
-<script src="js/fog.js"></script>   <!-- fog between pages (menu clicks) -->
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bagel+Fat+One&family=Gaegu:wght@400;700&family=Patrick+Hand&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/scrapbook.css?v=12">
+<script src="js/scrapbook.js?v=12"></script>
 <style>
-  /* ===== About Me: graphite page, porcelain cards, icy-blue light ===== */
-  :root {
-    --ice: #5cc8ff; --ice-hi: #c8eeff; --ice-deep: #1f8fd6; --ice-soft: rgba(92,200,255,.35);
-    --on-dark: #ecebf1; --on-dark-soft: #b5b0c2; --porcelain: #f1f0f3;
-  }
-  body { color: var(--on-dark); }   /* background: css/nebula-sky.css */
-  /* a faint icy glow behind the top of the page */
-  body::before {
-    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: -1;
-    background: radial-gradient(60% 45% at 78% 8%, rgba(92,200,255,.10), transparent 70%),
-                radial-gradient(50% 40% at 8% 60%, rgba(92,200,255,.05), transparent 70%);
-  }
-  main { gap: clamp(70px, 10vh, 110px); }
+  /* ===== About Me: a journal spread about me ===== */
+  /* 1. hero: my name in cut-out letters, role stickers, contacts and my portrait */
+  .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr); gap: clamp(30px, 5vw, 70px); align-items: center; }
+  .hero h1 { font-size: clamp(34px, 6vw, 70px); justify-content: flex-start; }
+  .hero .kicker { margin-bottom: 14px; }
+  .roles { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 24px; padding: 0; list-style: none; }
+  .roles li { padding: 6px 14px 4px; font-family: var(--hand); font-weight: 700; font-size: 21px; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+  .roles li:nth-child(1) { background: var(--mustard); rotate: -2deg; }
+  .roles li:nth-child(2) { background: #a7c7e0; rotate: 1.5deg; }
+  .roles li:nth-child(3) { background: var(--pink); color: #fff8ee; rotate: -1deg; }
+  .contact { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 0; padding: 0; list-style: none; font-size: 19px; }
+  .contact li, .contact a { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; }
+  .contact svg { width: 19px; height: 19px; flex: none; color: var(--marker); }
+  .contact a { text-decoration: underline wavy rgba(139,90,43,.6) 1.5px; text-underline-offset: 6px; }
+  .contact a:hover, .contact a:focus-visible { text-decoration-color: var(--ink); outline: none; }
+  .me { position: relative; justify-self: center; width: min(100%, 290px); }
+  .me .frame { margin: 9px; padding: 16px 16px 0; aspect-ratio: 4 / 4.4; display: grid; align-items: end; }
+  .me .frame .pose { overflow: hidden; }
+  .me__tag { position: absolute; left: -18px; bottom: 18px; z-index: 2; padding: 4px 12px 2px; font-family: var(--type); font-size: 14px; letter-spacing: .1em; background: #f7e7a6; rotate: -5deg; box-shadow: 2px 2px 0 rgba(31,28,26,.2); }
+  .me .heart { position: absolute; right: -16px; top: -12px; width: 34px; height: 34px; color: var(--pink); }
+  .hero__flowers { position: absolute; right: calc(8px - var(--gutter)); top: -50px; width: clamp(100px, 12vw, 170px); }
 
-  /* menu: icy trim on this page */
-  [data-menu="light"] .menu {
-    border-color: var(--ice);
-    box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(92,200,255,.55), 0 0 14px rgba(92,200,255,.45), 0 12px 30px rgba(0,0,0,.45);
-  }
-  [data-menu="light"] .menu a:hover, [data-menu="light"] .menu a:focus-visible { color: var(--ice-deep); background: rgba(92,200,255,.14); }
-  [data-menu="light"] .menu a[aria-current="page"] { color: var(--ice-deep); background: rgba(92,200,255,.2); box-shadow: inset 0 0 0 1px rgba(63,184,255,.7); }
-
-  /* ---- shared bits ---- */
-  .kicker { margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--ice); }
-  .section-title {
-    margin: 0 0 28px; font-family: 'Cinzel', Georgia, serif; font-weight: 700;
-    font-size: clamp(24px, 2.8vw, 34px); letter-spacing: .06em; color: var(--on-dark);
-    display: flex; align-items: center; gap: 18px;
-  }
-  .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--ice-soft), transparent); }
-  strong { color: var(--ice-hi); font-weight: 700; }
-
-  /* ---- page title ---- */
-  .page-head { text-align: center; padding-top: 10px; margin-bottom: calc(-1 * clamp(20px, 4vh, 50px)); }
-  .page-head h1 {
-    margin: 0; font-family: 'Cinzel', Georgia, serif; font-weight: 700; line-height: 1.1;
-    font-size: clamp(40px, 6vw, 72px); letter-spacing: .08em; color: var(--on-dark);
-    text-shadow: 0 0 30px rgba(92,200,255,.3);
-  }
-  .page-head__line {
-    display: block; width: min(320px, 60%); height: 1px; margin: 18px auto 0;
-    background: linear-gradient(90deg, transparent, var(--ice), transparent); box-shadow: 0 0 10px rgba(92,200,255,.6);
-  }
-  .page-head__contact { justify-content: center; margin-top: 22px; }
-
-  /* ---- 1. hero: name, roles, contacts ---- */
-  .hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr); gap: clamp(30px, 5vw, 70px); align-items: center; padding-top: 10px; }
-  .hero h1 {
-    margin: 0; font-family: 'Cinzel', Georgia, serif; font-weight: 700; line-height: 1.05;
-    font-size: clamp(38px, 6vw, 76px); letter-spacing: .03em; color: var(--on-dark);
-    text-shadow: 0 0 30px rgba(92,200,255,.25);
-  }
-  .hero h1 span { display: block; color: var(--ice-hi); }
-  .roles { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 26px; padding: 0; list-style: none; }
-  .roles li {
-    padding: 6px 14px; border-radius: 999px; font-size: 16px; font-weight: 700; letter-spacing: .04em;
-    color: var(--ice-hi); border: 1px solid var(--ice-soft); background: rgba(92,200,255,.07);
-  }
-  .contact { display: flex; flex-wrap: wrap; gap: 12px 26px; margin: 0; padding: 0; list-style: none; font-size: 17px; font-weight: 600; }
-  .contact li, .contact a { display: inline-flex; align-items: center; gap: 9px; color: var(--on-dark); text-decoration: none; }
-  .contact svg { width: 19px; height: 19px; color: var(--ice); flex: none; }
-  .contact a { border-bottom: 1px solid var(--ice-soft); padding-bottom: 1px; transition: color .25s, border-color .25s; }
-  .contact a:hover, .contact a:focus-visible { color: var(--ice-hi); border-color: var(--ice); outline: none; }
-
-  /* the hero's glowing badge: an icy ring with the initials */
-  .badge { position: relative; justify-self: center; width: min(100%, 300px); aspect-ratio: 1; display: grid; place-items: center; }
-  .badge::before, .badge::after { content: ''; position: absolute; border-radius: 50%; }
-  .badge::before { inset: 0; border: 2px solid var(--ice); box-shadow: 0 0 24px rgba(92,200,255,.55), inset 0 0 24px rgba(92,200,255,.35); animation: breathe 3s ease-in-out infinite; }
-  .badge::after { inset: 14px; border: 1px solid rgba(184,138,46,.7); }
-  .badge b { font-family: 'Cinzel', Georgia, serif; font-size: clamp(56px, 7vw, 88px); letter-spacing: .06em; color: var(--ice-hi); text-shadow: 0 0 22px rgba(92,200,255,.6); }
-  .badge small { position: absolute; bottom: 22%; font-size: 13px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--on-dark-soft); }
-  @keyframes breathe { 50% { box-shadow: 0 0 46px rgba(130,220,255,.8), inset 0 0 34px rgba(130,220,255,.5); border-color: var(--ice-hi); } }
-
-  /* ---- 2. story: sticky heading on the left, text on the right ---- */
-  .story { display: grid; grid-template-columns: minmax(180px, .8fr) minmax(0, 2fr); gap: clamp(24px, 5vw, 70px); }
+  /* 2. my story: a page of lined notebook paper */
+  .story { display: grid; grid-template-columns: minmax(180px, .8fr) minmax(0, 2fr); gap: clamp(24px, 5vw, 60px); }
   .story header { align-self: start; position: sticky; top: 80px; }
-  .story header .section-title { margin: 0; display: block; font-size: clamp(20px, 2vw, 26px); line-height: 1.3; }
-  .story header .section-title::after { display: none; }
-  .story header p.note { margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: var(--on-dark-soft); }
-  .lead { margin: 0 0 22px; font-size: clamp(20px, 2vw, 26px); font-weight: 600; line-height: 1.45; color: var(--on-dark); }
-  .text { margin: 0; font-size: clamp(16px, 1.35vw, 18px); line-height: 1.75; color: var(--on-dark-soft); }
-  .text + .text { margin-top: 16px; }
-
-  /* ---- 3. what I do: porcelain cards with an icy top edge ---- */
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 22px; }
-  .card {
-    position: relative; padding: 28px 26px 26px; border-radius: 10px; background: var(--porcelain); color: var(--ink);
-    border: 1px solid rgba(92,200,255,.5); border-top: 4px solid var(--ice);
-    box-shadow: 0 0 0 rgba(92,200,255,0), 0 14px 30px rgba(0,0,0,.3);
-    transition: transform .35s ease, box-shadow .35s ease;
+  .story header h2 { margin: 6px 0 0; font-family: var(--bubble); font-weight: 400; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.25; }
+  .story header p.note { margin: 14px 0 0; font-family: var(--hand); font-size: 20px; line-height: 1.35; rotate: -2deg; }
+  .story header .pressed { display: block; width: 110px; margin: 18px 0 0 30px; rotate: -10deg; }
+  .story header .arrow { width: 64px; height: 44px; margin-top: 6px; rotate: 10deg; }
+  .notebook {
+    position: relative; padding: clamp(26px, 4vw, 44px) clamp(20px, 4vw, 44px) clamp(26px, 4vw, 40px) clamp(48px, 7vw, 82px);
+    background: #fdfbf5 repeating-linear-gradient(transparent 0 33px, rgba(107,128,176,.35) 33px 34px) 0 18px / 100% calc(100% - 18px) no-repeat;
+    box-shadow: 0 1px 2px rgba(0,0,0,.08), 6px 8px 0 rgba(31,28,26,.1); rotate: .4deg;
   }
-  .card:hover { transform: translateY(-4px); box-shadow: 0 0 30px rgba(92,200,255,.45), 0 18px 34px rgba(0,0,0,.35); }
-  .card svg { width: 34px; height: 34px; color: var(--ice-deep); }
-  .card h3 { margin: 12px 0 8px; font-size: 21px; font-weight: 700; letter-spacing: .03em; color: var(--ink); }
-  .card p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink-soft); }
+  .notebook::before { content: ''; position: absolute; top: 0; bottom: 0; left: clamp(32px, 5vw, 60px); width: 2px; background: rgba(239,111,122,.6); }   /* red margin line */
+  .notebook::after {   /* punched holes */
+    content: ''; position: absolute; left: 10px; top: 40px; bottom: 40px; width: 14px;
+    background: radial-gradient(circle, var(--paper) 0 6px, transparent 6.5px) 0 0 / 14px 120px repeat-y;
+  }
+  .lead { margin: 0 0 18px; font-family: var(--hand); font-weight: 700; font-size: clamp(22px, 2.3vw, 27px); line-height: 1.36; }
+  .text { margin: 0; font-size: clamp(18px, 1.5vw, 20px); line-height: 34px; color: var(--ink-soft); }
+  .text + .text { margin-top: 34px; }
+  .text strong { color: var(--ink); background: linear-gradient(transparent 55%, rgba(242,181,68,.55) 55% 90%, transparent 90%); }
 
-  /* ---- 4. skills: groups of icy chips ---- */
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 28px 34px; }
-  .skills h3 { margin: 0 0 12px; font-size: 14px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--on-dark-soft); }
+  /* 3. skills: little paper labels stuck on with tape */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 30px 34px; }
+  .skills > div { position: relative; padding: 26px 22px 22px; }
+  .skills h3 { margin: 0 0 14px; font-family: var(--type); font-weight: 400; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: var(--marker); }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .tags li {
-    padding: 5px 13px; border-radius: 999px; font-size: 16px; font-weight: 600; color: var(--on-dark);
-    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.16); transition: border-color .25s, background .25s, color .25s;
-  }
-  .tags li:hover { border-color: var(--ice); color: var(--ice-hi); background: rgba(92,200,255,.1); }
-  .tags li.key { color: #10324a; background: linear-gradient(180deg, #d9f3ff, #9fdcfb); border-color: var(--ice-hi); box-shadow: 0 0 12px rgba(92,200,255,.35); }
+  .tags li { padding: 4px 11px 2px; font-family: var(--hand); font-weight: 700; font-size: 19px; background: var(--paper-lite); border: 1.5px solid rgba(31,28,26,.55); border-radius: 3px; transition: rotate .25s ease, background-color .25s ease; }
+  .tags li:nth-child(odd) { rotate: -1.5deg; } .tags li:nth-child(even) { rotate: 1.2deg; }
+  .tags li:hover { rotate: 0deg; background: #fff; }
+  .tags li.key { background: var(--mustard); border-color: var(--ink); }
 
-  /* ---- 5. experience: a glowing timeline ---- */
+  /* 4. experience: a hand-drawn timeline with stars */
   .timeline { margin: 0; padding: 0; list-style: none; position: relative; }
-  .timeline::before { content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--ice), rgba(92,200,255,.08)); }
-  .timeline li { position: relative; display: grid; grid-template-columns: 150px 1fr; gap: 6px 26px; padding: 0 0 34px 40px; }
-  .timeline li:last-child { padding-bottom: 0; }
-  .timeline li::before {
-    content: ''; position: absolute; left: 1px; top: 4px; width: 12px; height: 12px; border-radius: 50%;
-    background: var(--graphite); border: 2px solid var(--ice); box-shadow: 0 0 10px rgba(92,200,255,.8);
-  }
-  .when { font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ice); padding-top: 2px; }
-  .timeline h3 { margin: 0 0 3px; font-size: 20px; font-weight: 700; color: var(--on-dark); }
-  .where { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--ice-hi); opacity: .85; }
-  .what { margin: 0; font-size: 16px; line-height: 1.65; color: var(--on-dark-soft); }
+  .timeline::before { content: ''; position: absolute; left: 13px; top: 30px; bottom: 30px; border-left: 2.5px dashed var(--ink); }
+  .timeline li { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 26px; margin: 0 0 22px 48px;
+    padding: 20px 24px 18px; background: #fdfbf5; box-shadow: 0 1px 2px rgba(0,0,0,.1), 4px 5px 0 rgba(31,28,26,.1); rotate: var(--r, -.4deg); }
+  .timeline li:nth-child(even) { --r: .4deg; }
+  .timeline li:last-child { margin-bottom: 0; }
+  .timeline li > .doodle { position: absolute; left: -48px; top: 18px; width: 28px; height: 28px; background: var(--paper); border-radius: 50%; }
+  .when { align-self: start; justify-self: start; padding: 4px 10px 2px; font-family: var(--type); font-size: 14px; letter-spacing: .04em; color: var(--ink);
+    background: #f7e7a6; border: 1.5px solid var(--ink); rotate: -3deg; border-radius: 3px; box-shadow: 2px 2px 0 rgba(31,28,26,.25); }
+  .timeline li:nth-child(even) .when { background: #cfe0ee; }
+  .timeline h3 { margin: 0 0 2px; font-family: var(--bubble); font-weight: 400; font-size: clamp(20px, 2vw, 24px); line-height: 1.2; }
+  .where { margin: 0 0 6px; font-family: var(--hand); font-weight: 700; font-size: 19px; color: #6e4520; }
+  .what { margin: 0; font-size: 19px; line-height: 1.5; color: var(--ink); }
 
-  /* ---- 6. education + what I bring ---- */
+  /* 5. education + what I bring: two notes */
   .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: clamp(30px, 5vw, 60px); }
-  .pair .section-title { font-size: clamp(20px, 2.2vw, 26px); margin-bottom: 20px; }
-  .list { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
-  .list b { display: block; font-size: 18px; color: var(--on-dark); }
-  .list span { font-size: 15px; font-weight: 600; color: var(--on-dark-soft); }
-  .bring li { display: flex; gap: 12px; align-items: baseline; font-size: 17px; line-height: 1.5; color: var(--on-dark); }
-  .bring li::before { content: '◆'; font-size: 11px; color: var(--ice); transform: translateY(-2px); text-shadow: 0 0 8px var(--ice); }
+  .pair > div { position: relative; }
+  .pair h2 { margin: 0 0 18px; font-family: var(--bubble); font-weight: 400; font-size: clamp(24px, 2.4vw, 30px); }
+  .pair h2 .hl { padding: 0 .25em; }
+  .list { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+  .list b { display: block; font-family: var(--hand); font-weight: 700; font-size: 22px; line-height: 1.25; }
+  .list span { font-size: 18px; color: var(--ink-soft); }
+  .bring li { display: flex; gap: 12px; align-items: baseline; font-family: var(--hand); font-size: 22px; line-height: 1.3; }
+  .bring li::before { content: '\2665'; color: var(--pink); font-size: 18px; }
+  .grid-paper { position: relative; padding: 34px 26px 26px; background: linear-gradient(rgba(120,120,120,.18) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(90deg, rgba(120,120,120,.18) 1px, transparent 1px) 0 0 / 22px 22px, #fbfaf6; box-shadow: 4px 6px 0 rgba(31,28,26,.1); }
+  .grid-paper:nth-child(1) { rotate: -1deg; } .grid-paper:nth-child(2) { rotate: 1deg; }
 
-  /* ---- 7. call to action ---- */
-  .cta {
-    text-align: center; padding: clamp(34px, 5vw, 54px) 24px; border-radius: 14px;
-    background: radial-gradient(120% 140% at 50% 0%, rgba(92,200,255,.16), rgba(92,200,255,.03) 70%);
-    border: 1px solid var(--ice-soft);
-  }
-  .cta h2 { margin: 0 0 10px; font-family: 'Cinzel', Georgia, serif; font-size: clamp(24px, 3vw, 36px); letter-spacing: .05em; color: var(--on-dark); }
-  .cta p { margin: 0 auto 24px; max-width: 56ch; font-size: 17px; line-height: 1.6; color: var(--on-dark-soft); }
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px; padding: 13px 28px; border-radius: 999px;
-    font-size: 17px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
-    color: #0d2a40; background: linear-gradient(180deg, #e2f6ff, #8fd6fb); border: 1px solid var(--ice-hi);
-    box-shadow: 0 0 18px rgba(92,200,255,.45); transition: box-shadow .3s ease, transform .3s ease;
-  }
-  .btn:hover, .btn:focus-visible { box-shadow: 0 0 34px rgba(130,220,255,.8); transform: translateY(-2px); outline: none; }
-
-  /* ---- sections rise in as you scroll (js below) ---- */
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-  .reveal.in { opacity: 1; transform: none; }
+  /* 6. call to action: a card with me pointing at the button */
+  .cta { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: end; padding: clamp(28px, 4vw, 46px); }
+  .cta h2 { margin: 0 0 10px; font-family: var(--bubble); font-weight: 400; font-size: clamp(26px, 3.4vw, 42px); line-height: 1.15; }
+  .cta p { margin: 0 0 24px; max-width: 52ch; font-family: var(--hand); font-size: 22px; line-height: 1.4; }
+  .cta .pose { width: clamp(130px, 18vw, 210px); margin-bottom: calc(-1 * clamp(28px, 4vw, 46px)); }
+  .cta .flower { position: absolute; left: -30px; top: -60px; width: 90px; }
 
   @media (max-width: 860px) {
     .hero { grid-template-columns: minmax(0, 1fr); }
-    .badge { width: 200px; order: -1; }
+    .me { width: 230px; order: -1; }
     .story { grid-template-columns: minmax(0, 1fr); }
     .story header { position: static; }
-    .timeline li { grid-template-columns: minmax(0, 1fr); }
+    .story header .arrow, .story header .pressed { display: none; }
+    .timeline li { grid-template-columns: minmax(0, 1fr); padding: 18px 16px 16px; margin-left: 40px; rotate: 0deg; }
+    .timeline li > .doodle { left: -40px; }
+    .timeline::before { left: 13px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1; transform: none; transition: none; }
-    .badge::before { animation: none; }
-    .card, .btn { transition: none; }
+  @media (max-width: 560px) {
+    .cta { grid-template-columns: minmax(0, 1fr); }
+    .cta .pose { justify-self: center; }
+    .notebook { rotate: 0deg; }
+    .hero h1 { justify-content: center; }
+    .hero > div:first-child { text-align: center; }
+    .roles, .contact { justify-content: center; }
   }
 </style>
-<link rel="stylesheet" href="css/nebula-sky.css">   <!-- nebula sky background -->
 </head>
 <body>
 
 <main>
   <!-- 1. who I am -->
   <section class="hero" aria-labelledby="name">
+    <img class="piece hero__flowers sway sway--slow" src="images/scrapbook/flowers-blue.webp" alt="" aria-hidden="true">
     <div>
       <p class="kicker">About Me</p>
-      <h1 id="name">Karl Albert <span>del Rosario</span></h1>
+      <h1 id="name" data-ransom>Karl Albert del Rosario</h1>
       <ul class="roles" aria-label="Roles">
         <li>UI/UX Designer</li>
         <li>WordPress &amp; Web Developer</li>
@@ -210,17 +152,23 @@
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>English · Tagalog</li>
       </ul>
     </div>
-    <div class="badge" aria-hidden="true"><b>KA</b><small>Calgary · AB</small></div>
+    <figure class="me drop" aria-hidden="true" style="--drop-r:5deg">
+      <div class="frame sketch sketch--double"><span class="pose"><img src="images/scrapbook/pose-shy.webp" width="451" height="502" alt=""><img src="images/scrapbook/pose-heart.webp" width="500" height="506" alt=""></span></div>
+      <span class="me__tag">Calgary · AB</span>
+      <i class="doodle heart twinkle" data-d="heart"></i>
+    </figure>
   </section>
 
   <!-- 2. my story (cover letter) -->
   <section class="story reveal" aria-labelledby="story-title">
     <header>
       <p class="kicker">My Story</p>
-      <h2 class="section-title" id="story-title">Websites that work for people and for business</h2>
+      <h2 id="story-title">Websites that work for people and for business</h2>
       <p class="note">Designer, developer and AI enthusiast, building on the web since 2023.</p>
+      <i class="doodle arrow" data-d="arrow"></i>
+      <img class="piece pressed sway sway--slow" src="images/scrapbook/flower-pressed.webp" alt="" aria-hidden="true" loading="lazy">
     </header>
-    <div>
+    <div class="notebook">
       <p class="lead">I design user-friendly websites from the first wireframe to the live site, combining UX/UI design, development and a growing focus on AI.</p>
       <p class="text">My work centres on <strong>UX/UI design</strong>: understanding who will use a site, mapping out clear, user-friendly journeys and turning them into clean, consistent interfaces. I use <strong>Figma</strong> to plan layouts, build wireframes and design every screen before I write any code, so the finished site is responsive, functional and visually consistent. I then bring those designs to life, most often in WordPress, including online stores with WooCommerce and Shopify and connections to third-party services. Freelancing and my time at GachaCart Hobbies showed me how much a well-designed website matters to a business and to its customers.</p>
       <p class="text">I also work closely with AI. I've applied <strong>Claude AI</strong> to live websites to add features and improve the experience, and I'm a <strong>vibe coder</strong>: I build with <strong>Claude Code</strong>, which is how this portfolio was made. On Meta-related AI projects, I evaluate AI chatbot responses in Tagalog for accuracy, relevance, tone and conversational quality. That work sharpened my analytical thinking and my eye for errors, and it carries straight into website testing, troubleshooting and quality assurance.</p>
@@ -230,22 +178,23 @@
 
 
   <!-- 4. skills -->
-  <section class="reveal" aria-labelledby="skills-title">
-    <h2 class="section-title" id="skills-title">Skills</h2>
+  <section class="navy-band navy-band--2 reveal" aria-labelledby="skills-title">
+    <h2 id="skills-title" data-boxed>Skills</h2>
     <div class="skills">
-      <div><h3>Design</h3><ul class="tags"><li class="key">UI/UX Design</li><li class="key">Figma</li><li>Wireframing &amp; Prototyping</li><li>Responsive Design</li><li>Photoshop</li><li>Canva</li></ul></div>
-      <div><h3>Web Development</h3><ul class="tags"><li>HTML</li><li>CSS</li><li>Sass / SCSS</li><li>JavaScript</li></ul></div>
-      <div><h3>CMS &amp; E-commerce</h3><ul class="tags"><li class="key">WordPress</li><li>WooCommerce</li><li>Elementor</li><li>Divi</li><li>Shopify</li></ul></div>
-      <div><h3>AI &amp; Vibe Coding</h3><ul class="tags"><li class="key">Claude Code</li><li>Claude AI</li><li>AI-Powered Integrations</li><li>AI Chatbot Evaluation</li><li>Data Annotation</li></ul></div>
-      <div><h3>Web Operations</h3><ul class="tags"><li>SEO</li><li>Troubleshooting</li><li>Third-Party Integrations</li><li>Website Maintenance</li></ul></div>
+      <div class="sketch card drop"><span class="tape" aria-hidden="true"></span><h3>Design</h3><ul class="tags"><li class="key">UI/UX Design</li><li class="key">Figma</li><li>Wireframing &amp; Prototyping</li><li>Responsive Design</li><li>Photoshop</li><li>Canva</li></ul></div>
+      <div class="sketch card drop"><span class="tape" aria-hidden="true"></span><h3>Web Development</h3><ul class="tags"><li>HTML</li><li>CSS</li><li>Sass / SCSS</li><li>JavaScript</li></ul></div>
+      <div class="sketch card drop"><span class="tape" aria-hidden="true"></span><h3>CMS &amp; E-commerce</h3><ul class="tags"><li class="key">WordPress</li><li>WooCommerce</li><li>Elementor</li><li>Divi</li><li>Shopify</li></ul></div>
+      <div class="sketch card drop"><span class="tape" aria-hidden="true"></span><h3>AI &amp; Vibe Coding</h3><ul class="tags"><li class="key">Claude Code</li><li>Claude AI</li><li>AI-Powered Integrations</li><li>AI Chatbot Evaluation</li><li>Data Annotation</li></ul></div>
+      <div class="sketch card drop"><span class="tape" aria-hidden="true"></span><h3>Web Operations</h3><ul class="tags"><li>SEO</li><li>Troubleshooting</li><li>Third-Party Integrations</li><li>Website Maintenance</li></ul></div>
     </div>
   </section>
 
   <!-- 5. experience (resume) -->
   <section class="reveal" aria-labelledby="exp-title">
-    <h2 class="section-title" id="exp-title">Experience</h2>
+    <h2 id="exp-title" data-boxed>Experience</h2>
     <ol class="timeline">
-      <li>
+      <li class="drop">
+        <i class="doodle" data-d="star"></i>
         <span class="when">2025 – Present</span>
         <div>
           <h3>Data Labeling Analyst II</h3>
@@ -253,7 +202,8 @@
           <p class="what">Evaluate AI chatbot responses in Tagalog for accuracy, relevance, tone, intent and cultural context, and flag errors and quality gaps.</p>
         </div>
       </li>
-      <li>
+      <li class="drop">
+        <i class="doodle" data-d="star"></i>
         <span class="when">2023 – Present</span>
         <div>
           <h3>WordPress / Web Developer</h3>
@@ -261,7 +211,8 @@
           <p class="what">Design, build and maintain responsive websites and WooCommerce stores, customize themes and layouts, and fix layout and performance issues.</p>
         </div>
       </li>
-      <li>
+      <li class="drop">
+        <i class="doodle" data-d="star"></i>
         <span class="when">2024 – 2025</span>
         <div>
           <h3>Data Annotator</h3>
@@ -269,7 +220,8 @@
           <p class="what">Annotated text, image, audio and video datasets, and wrote custom scripts and automated checks to improve accuracy and efficiency.</p>
         </div>
       </li>
-      <li>
+      <li class="drop">
+        <i class="doodle" data-d="star"></i>
         <span class="when">2023 – 2024</span>
         <div>
           <h3>E-commerce Advisory Support</h3>
@@ -277,7 +229,8 @@
           <p class="what">Guided small businesses through the Grow Your Business Online program and helped launch and improve their e-commerce sites.</p>
         </div>
       </li>
-      <li>
+      <li class="drop">
+        <i class="doodle" data-d="star"></i>
         <span class="when">2023</span>
         <div>
           <h3>Full Stack E-commerce Developer</h3>
@@ -290,16 +243,18 @@
 
   <!-- 6. education and strengths -->
   <section class="pair reveal" aria-label="Education and strengths">
-    <div>
-      <h2 class="section-title">Education</h2>
+    <div class="grid-paper">
+      <span class="tape" aria-hidden="true"></span>
+      <h2><span class="hl">Education</span></h2>
       <ul class="list">
         <li><b>Diploma, Web Design &amp; Development</b><span>ABM College, Calgary · 2023</span></li>
         <li><b>BSc in Information Technology</b><span>Bicol University, Philippines · 2017</span></li>
         <li><b>Languages</b><span>Tagalog (native) · English (professional)</span></li>
       </ul>
     </div>
-    <div>
-      <h2 class="section-title">What I Bring</h2>
+    <div class="grid-paper">
+      <span class="tape" aria-hidden="true"></span>
+      <h2><span class="hl">What I Bring</span></h2>
       <ul class="list bring">
         <li>Analytical thinking and a sharp eye for detail</li>
         <li>Testing, troubleshooting and quality assurance</li>
@@ -311,14 +266,18 @@
   </section>
 
   <!-- 7. call to action -->
-  <section class="cta reveal" aria-labelledby="cta-title">
-    <h2 id="cta-title">Let's build something together</h2>
-    <p>Whether you need a new website, an online store or a fresh idea brought to life with AI, I'd love to hear about it.</p>
-    <a class="btn" href="contact-me.html">Contact Me →</a>
+  <section class="cta sketch card reveal" aria-labelledby="cta-title">
+    <img class="piece flower sway" src="images/scrapbook/poppy.webp" alt="" aria-hidden="true" loading="lazy">
+    <div>
+      <h2 id="cta-title">Let's build something together</h2>
+      <p>Whether you need a new website, an online store or a fresh idea brought to life with AI, I'd love to hear about it.</p>
+      <a class="btn btn--ink" href="contact-me.html">Contact Me →</a>
+    </div>
+    <span class="pose" aria-hidden="true"><img src="images/scrapbook/pose-point.webp" width="410" height="501" alt=""><img src="images/scrapbook/pose-peace.webp" width="500" height="493" alt=""></span>
   </section>
 </main>
 
-<a class="back" href="landing-page.html" data-warp>Back to the landing page</a>   <!-- pinned top-left (css/site.css) -->
+<a class="back" href="landing-page.html">Back to the landing page</a>   <!-- pinned top-left (css/scrapbook.css) -->
 
 <!-- bottom menu: the same on every page (icons drawn here, no icon library needed) -->
 <nav class="menu" aria-label="Main">

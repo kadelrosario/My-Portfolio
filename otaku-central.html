@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="page-transition.js?v=2"></script>   <!-- warp back to the landing page -->
 <title>Otaku Central · Case Study · Karl Albert del Rosario</title>
 <meta name="description" content="Case study: a bold, responsive website for an anime and cosplay convention, with a video hero, a tabbed calendar of events and an interactive ticket picker.">
 <!-- link previews (messages, LinkedIn, social posts) -->
@@ -15,17 +14,14 @@
 <meta property="og:image" content="https://kadelrosario.github.io/My-Portfolio/images/social-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Karl Albert del Rosario, UX/UI Designer, Web Designer and WordPress Developer in Calgary, beside the glowing ring from the portfolio's landing page">
+<meta property="og:image:alt" content="Karl Albert del Rosario, UX/UI Designer, Web Designer and WordPress Developer in Calgary">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Rajdhani:wght@500;600;700&family=Unbounded:wght@700;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/marble-sky.css">   <!-- marble sky background, same as My Projects -->
-<link rel="stylesheet" href="css/cursor.css">
-<script src="js/cursor.js"></script>   <!-- custom cursors -->
-<script src="js/fog.js"></script>   <!-- fog between pages (menu clicks) -->
-<link rel="stylesheet" href="css/case-study.css">   <!-- shared case study layout -->
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bagel+Fat+One&family=Gaegu:wght@400;700&family=Patrick+Hand&family=Special+Elite&family=Unbounded:wght@700;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/scrapbook.css?v=12">
+<script src="js/scrapbook.js?v=12"></script>
+<link rel="stylesheet" href="css/case-study.css?v=12">   <!-- shared case study layout -->
 </head>
 <body>
 
@@ -40,8 +36,9 @@
 
   <!-- 2. title -->
   <header class="head">
+    <img class="piece cs-piece cs-piece--head sway sway--slow" src="images/scrapbook/camera.webp" alt="" aria-hidden="true">
     <p class="kicker" style="margin:0">UX/UI Design &amp; Front-end · Case Study</p>
-    <h1>Otaku Central</h1>
+    <h1 data-ransom>Otaku Central</h1>
     <p class="lead">A bold, responsive website for an anime and cosplay convention: a full-screen video welcome, a tabbed three-day calendar and a ticket picker that explains every pass before you buy.</p>
     <span class="head__line" aria-hidden="true"></span>
     <ul class="facts">
@@ -81,7 +78,6 @@
           <li>Help visitors <b>compare passes</b> and see exactly what each includes.</li>
           <li>Feel just as good <b>on a phone</b>, where most fans will check the times.</li>
         </ul>
-        <i class="box__glint" aria-hidden="true"></i>
       </div>
     </div>
     <h3 class="label" style="margin-top:34px">User flow</h3>
@@ -223,9 +219,9 @@
       <figure><div class="frame"><img class="zoom" src="images/case-studies/otaku/phone-footer.jpg" width="390" height="844" loading="lazy" alt="Phone: footer"></div><figcaption>Footer</figcaption></figure>
     </div>
     <div class="cards" style="margin-top:8px">
-      <div class="box"><h3>News carousel</h3><p>On phones the four news cards become a <b>swipeable carousel</b> that snaps to each card, with arrows and dots that track where you are.</p><i class="box__glint" aria-hidden="true"></i></div>
-      <div class="box"><h3>Readable schedule</h3><p>The calendar table turns into <b>stacked event cards</b>, so long event names never get squeezed into narrow columns.</p><i class="box__glint" aria-hidden="true"></i></div>
-      <div class="box"><h3>Thumb-friendly</h3><p>Quick links fall into <b>two columns</b>, ticket cards stack, and every button stays large enough to tap.</p><i class="box__glint" aria-hidden="true"></i></div>
+      <div class="box"><h3>News carousel</h3><p>On phones the four news cards become a <b>swipeable carousel</b> that snaps to each card, with arrows and dots that track where you are.</p></div>
+      <div class="box"><h3>Readable schedule</h3><p>The calendar table turns into <b>stacked event cards</b>, so long event names never get squeezed into narrow columns.</p></div>
+      <div class="box"><h3>Thumb-friendly</h3><p>Quick links fall into <b>two columns</b>, ticket cards stack, and every button stays large enough to tap.</p></div>
     </div>
   </section>
 
@@ -249,7 +245,6 @@
         <p>Titles, buttons, tabs and prices: wide, heavy and loud, like convention signage.</p>
         <p class="sample" style="font-family:'Outfit', system-ui, sans-serif; font-weight:600">Outfit</p>
         <p>Body text, descriptions and small labels: clean and easy to read.</p>
-        <i class="box__glint" aria-hidden="true"></i>
       </div>
       <div class="box">
         <h3>Components &amp; breakpoints</h3>
@@ -264,7 +259,6 @@
             <tr><td>560px and below</td><td>Phone: news carousel, 2-column quick links</td></tr>
           </tbody>
         </table>
-        <i class="box__glint" aria-hidden="true"></i>
       </div>
     </div>
   </section>
@@ -282,16 +276,18 @@
 └── .github/workflows/
     └── static.yml  <em>auto-deploy to GitHub Pages</em></pre>
       <div class="cards">
-        <div class="box"><h3>Data-driven</h3><p>The calendar and passes are stored as data in <b>main.js</b>. Change a time or a price once and the page updates everywhere it appears.</p><i class="box__glint" aria-hidden="true"></i></div>
-        <div class="box"><h3>No frameworks</h3><p>Plain HTML, CSS and JavaScript in three small files, so the page loads quickly and is easy to maintain.</p><i class="box__glint" aria-hidden="true"></i></div>
-        <div class="box"><h3>Accessible</h3><p>Real tab controls with arrow keys, pressed states on the passes, announcements for changing content, and support for reduced motion.</p><i class="box__glint" aria-hidden="true"></i></div>
-        <div class="box"><h3>Auto-deploy</h3><p>A GitHub Actions workflow publishes the site to GitHub Pages every time a change is pushed.</p><i class="box__glint" aria-hidden="true"></i></div>
+        <div class="box"><h3>Data-driven</h3><p>The calendar and passes are stored as data in <b>main.js</b>. Change a time or a price once and the page updates everywhere it appears.</p></div>
+        <div class="box"><h3>No frameworks</h3><p>Plain HTML, CSS and JavaScript in three small files, so the page loads quickly and is easy to maintain.</p></div>
+        <div class="box"><h3>Accessible</h3><p>Real tab controls with arrow keys, pressed states on the passes, announcements for changing content, and support for reduced motion.</p></div>
+        <div class="box"><h3>Auto-deploy</h3><p>A GitHub Actions workflow publishes the site to GitHub Pages every time a change is pushed.</p></div>
       </div>
     </div>
   </section>
 
   <!-- 12. see it live -->
   <section class="end reveal" aria-label="See it live">
+    <img class="piece cs-piece cs-piece--end sway" src="images/scrapbook/poppy.webp" alt="" aria-hidden="true" loading="lazy">
+    <span class="pose cs-pose" aria-hidden="true"><img src="images/scrapbook/pose-peace.webp" width="500" height="493" alt=""><img src="images/scrapbook/pose-heart.webp" width="500" height="506" alt=""></span>
     <span class="head__line" aria-hidden="true"></span>
     <p class="kicker" style="margin:0">See it live</p>
     <div class="btns">
@@ -307,7 +303,7 @@
   <img alt="">
 </dialog>
 
-<a class="back" href="my-projects.html">Back to My Projects</a>   <!-- pinned top-left (css/site.css) -->
+<a class="back" href="my-projects.html">Back to My Projects</a>   <!-- pinned top-left (css/scrapbook.css) -->
 
 <!-- bottom menu: the same on every page (icons drawn here, no icon library needed) -->
 <nav class="menu" aria-label="Main">

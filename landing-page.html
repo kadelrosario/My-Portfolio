@@ -4,639 +4,154 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Karl Albert del Rosario · UX/UI Designer</title>
-<meta name="description" content="Portfolio of Karl Albert del Rosario, a Calgary-based UX/UI designer and web developer. Step through the ring to see my work, case studies and how to reach me.">
+<meta name="description" content="Portfolio of Karl Albert del Rosario, a Calgary-based UX/UI designer and web developer. Open the scrapbook to see my work, case studies and how to reach me.">
 <!-- link previews (messages, LinkedIn, social posts) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Karl Albert del Rosario">
 <meta property="og:title" content="Karl Albert del Rosario · UX/UI Designer">
-<meta property="og:description" content="Portfolio of Karl Albert del Rosario, a Calgary-based UX/UI designer and web developer. Step through the ring to see my work, case studies and how to reach me.">
+<meta property="og:description" content="Portfolio of Karl Albert del Rosario, a Calgary-based UX/UI designer and web developer. Open the scrapbook to see my work, case studies and how to reach me.">
 <meta property="og:url" content="https://kadelrosario.github.io/My-Portfolio/landing-page.html">
 <meta property="og:image" content="https://kadelrosario.github.io/My-Portfolio/images/social-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Karl Albert del Rosario, UX/UI Designer, Web Designer and WordPress Developer in Calgary, beside the glowing ring from the portfolio's landing page">
+<meta property="og:image:alt" content="Karl Albert del Rosario, UX/UI Designer, Web Designer and WordPress Developer in Calgary">
 <meta name="twitter:card" content="summary_large_image">
-<!-- warp transitions (shared with the homepage) -->
-<script src="page-transition.js?v=2"></script>
-<link rel="stylesheet" href="css/cursor.css">
-<script src="js/cursor.js"></script>   <!-- custom cursors -->
-<style>
-  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
-  .banner { position: relative; width: 100%; height: 100vh; background: #000; }
-  .banner canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  #storm { mix-blend-mode: screen; }   /* lightning only adds light on top of the fog */
-
-  /* ---- layout stage: the original 1419 x 1009 frame, scaled to fit (same as before) ---- */
-  .stage {
-    position: absolute; left: 50%; top: 50%;
-    width: min(100vw, calc(100vh * 1419 / 1009));
-    aspect-ratio: 1419 / 1009;
-    transform: translate(-50%, -50%);
-    container-type: size;
-    pointer-events: none;
-  }
-  /* tall screens (phones, portrait tablets): the frame is wider than the screen, so the ring fills it.
-     Only the ring and the toggle under it need to fit (about 640 of the 1419 frame pixels across). */
-  @media (max-aspect-ratio: 4/5) {
-    .stage { width: min(calc(100vw * 1419 / 640), calc(100vh * 1419 / 1009)); }
-  }
-  /* --f = 1 frame pixel; --u = 1 pixel of the panel mockup (panel keeps its size relative to the ring) */
-  .stage > * { --f: calc(100cqw / 1419); --u: calc(var(--f) * 0.7533); }
-  /* invisible box the ring canvas maps onto: same size as the frame.
-     The ring sits in the middle (x 709.5), with a panel on each side */
-  #ringSlot {
-    position: absolute;
-    left: 0; top: 0;
-    width: 100%; height: 100%;
-  }
-
-  /* corner widgets sit at the window's corners, sized like the rest of the frame */
-  .corner { --f: calc(min(100vw, 100vh * 1419 / 1009) / 1419); --u: calc(var(--f) * 0.7533); }
-
-  /* ---- info panels (shared look) ---- */
-  .panel {
-    --gold: #b8862c; --gold-hi: #e2b35a; --cyan: #6fe0ff;
-    position: absolute;
-    box-sizing: border-box;
-    padding: calc(30 * var(--u)) calc(23 * var(--u)) calc(26 * var(--u));
-    display: flex; flex-direction: column;
-    border-radius: calc(20 * var(--u));
-    background:
-      radial-gradient(120% 70% at 0% 0%, rgba(111,224,255,.10), transparent 60%),
-      linear-gradient(180deg, rgba(10,28,44,.92), rgba(4,10,18,.95));
-    border: 1px solid rgba(184,134,44,.75);
-    box-shadow:
-      inset 0 0 0 calc(3 * var(--u)) rgba(0,0,0,.6),
-      inset 0 0 0 calc(4 * var(--u)) rgba(111,224,255,.18),
-      inset 0 0 calc(30 * var(--u)) rgba(42,170,255,.10),
-      0 0 calc(28 * var(--u)) rgba(42,170,255,.18);
-    color: #d9ecf5;
-    font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
-    pointer-events: auto;
-    animation: panelIn .9s cubic-bezier(.2,.7,.2,1) both;
-  }
-  @keyframes panelIn { from { opacity: 0; transform: translateX(calc(14 * var(--u))); } }
-
-  @keyframes panelInLeft { from { opacity: 0; transform: translateX(calc(-14 * var(--u))); } }
-  @keyframes panelInUp   { from { opacity: 0; transform: translateY(calc(14 * var(--u))); } }
-
-  /* ---- inside the ring: welcome, invitation and the Enter prompt
-          (no box: the ring itself frames it; centred on the ring, x 709.5) ---- */
-  .ring-content {
-    --gold: #b8862c; --gold-hi: #e2b35a; --cyan: #6fe0ff;
-    position: absolute; left: calc(709.5 * var(--f)); top: calc(372 * var(--f));
-    width: calc(410 * var(--f)); transform: translateX(-50%);
-    display: flex; flex-direction: column; align-items: center; text-align: center;
-    font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif; color: #d9ecf5;
-    pointer-events: auto;
-    animation: ringIn 1.2s .2s cubic-bezier(.2,.7,.2,1) both;
-  }
-  @keyframes ringIn { from { opacity: 0; filter: blur(calc(6 * var(--f))); transform: translate(-50%, calc(10 * var(--f))); } }
-  .ring-content h1 {
-    margin: 0; font-family: 'Cinzel', 'Trajan Pro', Georgia, serif; font-weight: 700;
-    font-size: calc(30 * var(--f)); letter-spacing: .12em; padding-left: .12em; line-height: 1.25; color: #f3e3bd;
-    text-shadow: 0 0 calc(14 * var(--f)) rgba(226,179,90,.45);
-  }
-  .ring-content .divider { --u: var(--f); align-self: stretch; margin: calc(14 * var(--f)) calc(70 * var(--f)) calc(16 * var(--f));
-    background: linear-gradient(90deg, transparent, var(--gold-hi), transparent); }
-  .ring-content .divider::after { left: 50%; transform: translate(-50%, -50%) rotate(45deg); }
-  .ring-content .about {
-    margin: 0; font-size: calc(15.5 * var(--f)); line-height: 1.5; font-weight: 500; color: #bfe9f7; letter-spacing: .01em;
-  }
-  .ring-content .prompt {
-    --u: var(--f); margin: calc(22 * var(--f)) 0 0; text-align: center; font-size: calc(14.5 * var(--f)); line-height: 1.45;
-    max-width: calc(230 * var(--f));
-  }
-
-  /* gold corner brackets */
-  .panel::before, .panel::after {
-    content: ''; position: absolute; width: calc(18 * var(--u)); height: calc(18 * var(--u));
-    border: calc(2 * var(--u)) solid var(--gold-hi); opacity: .9;
-  }
-  .panel::before { top: calc(8 * var(--u)); left: calc(8 * var(--u)); border-right: 0; border-bottom: 0; border-top-left-radius: calc(12 * var(--u)); }
-  .panel::after  { bottom: calc(8 * var(--u)); right: calc(8 * var(--u)); border-left: 0; border-top: 0; border-bottom-right-radius: calc(12 * var(--u)); }
-
-  .panel h1, .panel__title {
-    margin: 0;
-    font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
-    font-weight: 700; letter-spacing: .06em;
-    font-size: calc(15 * var(--u)); line-height: 1.35;
-    color: #f3e3bd;
-    text-shadow: 0 0 calc(10 * var(--u)) rgba(226,179,90,.35);
-  }
-  .divider {
-    height: 1px; margin: calc(14 * var(--u)) 0 calc(18 * var(--u));
-    background: linear-gradient(90deg, var(--gold-hi), rgba(184,134,44,.25) 70%, transparent);
-    position: relative;
-  }
-  .divider::after {
-    content: ''; position: absolute; left: 0; top: 50%;
-    width: calc(6 * var(--u)); height: calc(6 * var(--u));
-    background: var(--gold-hi); transform: translate(-30%, -50%) rotate(45deg);
-    box-shadow: 0 0 calc(6 * var(--u)) var(--gold-hi);
-  }
-
-  .prompt {
-    margin-top: auto; padding: 0; border: 0; background: none; text-align: left;
-    font: inherit; font-size: calc(13.5 * var(--u)); line-height: 1.35; font-weight: 500;
-    color: #bfe9f7;
-  }
-  .prompt .key {   /* points to the ENTER button below */
-    display: inline-block; font: inherit; font-weight: 700; font-size: .9em; letter-spacing: .08em;
-    padding: 0 calc(6 * var(--u)); margin: 0 calc(2 * var(--u));
-    border: 1px solid var(--cyan); border-radius: calc(4 * var(--u));
-    color: #fff; background: rgba(111,224,255,.12);
-    box-shadow: 0 0 calc(10 * var(--u)) rgba(111,224,255,.55);
-    animation: keyPulse 2.2s ease-in-out infinite;
-  }
-  @keyframes keyPulse { 50% { box-shadow: 0 0 calc(3 * var(--u)) rgba(111,224,255,.2); background: rgba(111,224,255,.04); } }
-
-  @media (prefers-reduced-motion: reduce) {
-    .panel, .prompt .key, .ring-content, .anim-toggle { animation: none; }
-  }
-
-  /* ---- Toggle Animation: centred under the ring ---- */
-  .anim-toggle {
-    position: absolute; left: calc(709.5 * var(--f)); top: calc(812 * var(--f)); transform: translateX(-50%);
-    --u: var(--f); width: calc(320 * var(--f));
-    display: flex; flex-direction: column; align-items: center; text-align: center;
-    pointer-events: auto;
-    animation: toggleIn .9s .4s cubic-bezier(.2,.7,.2,1) both;
-  }
-  @keyframes toggleIn { from { opacity: 0; transform: translate(-50%, calc(10 * var(--f))); } }
-  .anim-toggle__label {
-    display: block;
-    font-family: 'Cinzel', 'Trajan Pro', Georgia, serif; font-weight: 700;
-    font-size: calc(15 * var(--u)); letter-spacing: .06em; color: #f3e3bd;
-    text-shadow: 0 0 calc(10 * var(--u)) rgba(226,179,90,.35);
-  }
-  .switch {
-    --w: calc(64 * var(--u)); --h: calc(28 * var(--u)); --k: calc(20 * var(--u)); --pad: calc(4 * var(--u));
-    position: relative; display: block; margin: calc(10 * var(--u)) 0 calc(10 * var(--u));
-    width: var(--w); height: var(--h); padding: 0;
-    border-radius: 999px; border: 1px solid rgba(184,134,44,.75);
-    background: linear-gradient(180deg, #0b2236, #050d17);
-    box-shadow: inset 0 0 calc(10 * var(--u)) rgba(42,170,255,.45), 0 0 calc(12 * var(--u)) rgba(42,170,255,.35);
-    transition: background .3s ease, box-shadow .3s ease;
-  }
-  .switch__knob {
-    position: absolute; top: 50%; left: var(--pad);
-    width: var(--k); height: var(--k); border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ffffff, #bfe9f7 60%, #6fe0ff);
-    box-shadow: 0 0 calc(10 * var(--u)) rgba(111,224,255,.8);
-    transform: translate(0, -50%);                       /* knob on the LEFT = animation on */
-    transition: transform .3s cubic-bezier(.2,.7,.2,1), background .3s ease, box-shadow .3s ease;
-  }
-  .switch[aria-checked="false"] {
-    background: linear-gradient(180deg, #1a1b1e, #0c0c0e);
-    box-shadow: inset 0 0 calc(6 * var(--u)) rgba(0,0,0,.8);
-  }
-  .switch[aria-checked="false"] .switch__knob {
-    transform: translate(calc(var(--w) - var(--k) - 2 * var(--pad) - 2px), -50%);   /* RIGHT = paused */
-    background: radial-gradient(circle at 35% 30%, #f2f2f2, #c9c9c9 70%, #9a9a9a);
-    box-shadow: 0 1px calc(3 * var(--u)) rgba(0,0,0,.6);
-  }
-  .switch:focus-visible { outline: 1px solid #6fe0ff; outline-offset: 3px; }
-  .anim-toggle__help {
-    margin: 0; font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif; font-weight: 500;
-    font-size: calc(12.5 * var(--u)); line-height: 1.35; color: #8fb3c4;
-  }
-
-  /* animations off: the Enter button's light sweep and glow stay still */
-  body.anim-off .enter-btn .shape::after { animation: none; opacity: 0; }
-  body.anim-off .enter-btn { transition: none; }
-
-  /* ---- ENTER button (lower middle) ---- */
-  .enter-btn {
-    --gold: #b8862c; --gold-hi: #e2b35a;
-    /* inside the circle: centred on the ring (x 709.5), in its lower part */
-    position: absolute; left: calc(709.5 * var(--f)); top: calc(686 * var(--f));
-    transform: translate(-50%, -50%);
-    padding: 0; border: 0; background: none;
-    pointer-events: auto;
-    filter: drop-shadow(0 0 calc(12 * var(--f)) rgba(42,170,255,.35));
-    transition: filter .3s ease, transform .3s ease;
-    animation: btnIn 1s .3s cubic-bezier(.2,.7,.2,1) both;
-  }
-  @keyframes btnIn { from { opacity: 0; transform: translate(-50%, calc(-50% + 10 * var(--f))); } }
-  .enter-btn .shape {
-    --c: calc(10 * var(--f));
-    display: block; position: relative;
-    padding: calc(10 * var(--f)) calc(40 * var(--f));
-    background: linear-gradient(180deg, var(--gold-hi), var(--gold) 50%, #6e4b14);
-    clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% 50%, calc(100% - var(--c)) 100%, var(--c) 100%, 0 50%);
-  }
-  .enter-btn .shape::before {          /* dark glass inside the gold frame */
-    content: ''; position: absolute; inset: calc(2 * var(--f));
-    background:
-      radial-gradient(80% 120% at 50% 100%, rgba(42,170,255,.35), transparent 70%),
-      linear-gradient(180deg, #0b2236, #050d17);
-    clip-path: inherit;
-    transition: background .3s ease;
-  }
-  .enter-btn .shape::after {           /* light sweep across the button */
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(100deg, transparent 35%, rgba(160,230,255,.35) 50%, transparent 65%);
-    background-size: 250% 100%;
-    animation: sheen 3.4s ease-in-out infinite;
-  }
-  @keyframes sheen { 0% { background-position: 150% 0; } 60%, 100% { background-position: -100% 0; } }
-  .enter-btn .label {
-    position: relative; z-index: 1;
-    font-family: 'Cinzel', 'Trajan Pro', Georgia, serif; font-weight: 700;
-    font-size: calc(14 * var(--f)); letter-spacing: .32em; padding-left: .32em;
-    color: #f3e3bd;
-    text-shadow: 0 0 calc(10 * var(--f)) rgba(111,224,255,.6);
-  }
-  /* gold guide lines either side */
-  .enter-btn::before, .enter-btn::after {
-    content: ''; position: absolute; top: 50%; width: calc(45 * var(--f)); height: 1px;
-  }
-  .enter-btn::before { right: calc(100% + 10 * var(--f)); background: linear-gradient(270deg, var(--gold-hi), transparent); }
-  .enter-btn::after  { left:  calc(100% + 10 * var(--f)); background: linear-gradient(90deg,  var(--gold-hi), transparent); }
-  .enter-btn:hover, .enter-btn:focus-visible {
-    outline: none;
-    filter: drop-shadow(0 0 calc(20 * var(--f)) rgba(111,224,255,.75));
-  }
-  .enter-btn:hover .shape::before, .enter-btn:focus-visible .shape::before {
-    background:
-      radial-gradient(90% 140% at 50% 100%, rgba(111,224,255,.55), transparent 75%),
-      linear-gradient(180deg, #0f2d47, #07131f);
-  }
-  .enter-btn:active { transform: translate(-50%, -50%) scale(.97); }
-  @media (prefers-reduced-motion: reduce) {
-    .enter-btn, .enter-btn .shape::after { animation: none; }
-  }
-
-  .sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-  /* ---- warp transition (driven by page-transition.js) ---- */
-  .banner { z-index: 2; }
-  body.is-leaving button  { pointer-events: none; }
-</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bagel+Fat+One&family=Gaegu:wght@400;700&family=Patrick+Hand&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/scrapbook.css?v=12">
+<script src="js/scrapbook.js?v=12"></script>
+<style>
+  /* ===== Landing page: the scrapbook's cover, laid out like a journal "introduce me" page ===== */
+  main.cover {
+    width: min(980px, 100% - 2 * var(--gutter)); min-height: 100svh;
+    padding: clamp(40px, 7vh, 70px) 0 clamp(40px, 6vh, 60px); gap: clamp(26px, 4vh, 40px); align-content: center;
+  }
+  /* collage pieces around the edges (they drop in as the page opens) */
+  .pieces { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .pieces .piece { --drop-r: -12deg; }
+  .p-book   { width: clamp(170px, 24vw, 330px); left: -40px; top: -30px; rotate: -8deg; }
+  .p-grid   { width: clamp(160px, 22vw, 300px); right: -50px; top: 26%; rotate: 78deg; opacity: .95; }
+  .p-script { width: clamp(180px, 26vw, 360px); right: -60px; bottom: -40px; rotate: 172deg; }
+  .p-book3  { width: clamp(150px, 20vw, 270px); left: -60px; bottom: 18%; rotate: 96deg; }
+  .p-flowers { width: clamp(120px, 15vw, 210px); right: 2vw; top: 1vh; }
+  .p-stem    { width: clamp(80px, 9vw, 130px); left: 1.5vw; bottom: -10px; }
+  .pieces .sway { transform-origin: 50% 100%; }
+
+  /* title: burst marks, WELCOME! in cut-out letters, sparkles */
+  .cover__title { position: relative; display: flex; justify-content: center; align-items: center; gap: 6px; }
+  .cover__title h1 { font-size: clamp(28px, 8.5vw, 92px); }
+  .cover__title .burst { width: clamp(40px, 6vw, 66px); height: clamp(40px, 6vw, 66px); align-self: start; margin-top: -10px; }
+  .cover__title .sp1 { width: clamp(28px, 4vw, 44px); height: clamp(28px, 4vw, 44px); align-self: start; }
+  .cover__title .sp2 { width: clamp(18px, 2.6vw, 28px); height: clamp(18px, 2.6vw, 28px); align-self: end; margin-left: -6px; }
+
+  /* "let me introduce myself!!": framed portrait + bullet facts */
+  .intro { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(28px, 5vw, 60px); align-items: center; }
+  .frame { margin: 9px; padding: 16px 16px 0; background: var(--card); aspect-ratio: 4 / 4.4; display: grid; align-items: end; overflow: hidden; }
+  .frame .pose { width: 100%; }
+  .facts__title { margin: 0 0 10px; font-family: var(--type); font-size: clamp(19px, 2.4vw, 26px); letter-spacing: .02em; color: var(--marker); text-transform: uppercase; }
+  .facts__title .hl { color: var(--ink); }
+  .facts ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; font-family: var(--hand); font-weight: 700; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.25; }
+  .facts li { padding-left: 1em; text-indent: -1em; }
+  .facts li::before { content: '\2022'; display: inline-block; width: 1em; text-indent: 0; }
+  .facts__quote { margin: 14px 0 0; font-family: var(--hand); font-size: clamp(20px, 2.3vw, 25px); }
+  .thats-me { position: absolute; left: clamp(250px, 33%, 330px); bottom: -34px; display: flex; align-items: center; gap: 4px; font-family: var(--hand); font-weight: 700; font-size: 20px; rotate: -6deg; }
+  .thats-me .doodle { width: 56px; height: 40px; scale: -1 1; rotate: 20deg; }
+
+  /* brown marker rules, like the reference's divider */
+  .rule { height: clamp(18px, 2.4vw, 26px); background: url(images/scrapbook/brush.webp) 0 50% / 100% 100% no-repeat; }
+  .rule--short { width: 72%; justify-self: end; margin-top: -18px; }
+
+  /* note: */
+  .note { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 250px); gap: clamp(16px, 4vw, 40px); align-items: end; }
+  .note__label { margin: 0 0 8px; font-family: var(--bubble); font-size: clamp(26px, 3.4vw, 36px); line-height: 1; display: flex; align-items: center; gap: 4px; }
+  .note__label span { position: relative; padding: 4px 16px; }
+  .note__label .doodle { position: absolute; inset: -8px -6px; width: auto; height: auto; }
+  .note__text { margin: 0; max-width: 44ch; font-family: var(--hand); font-size: clamp(20px, 2.2vw, 24px); line-height: 1.45; letter-spacing: .02em; }
+  .prompt { margin: 18px 0 14px; font-family: var(--hand); font-size: clamp(19px, 2vw, 22px); }
+  .prompt b { padding: 0 6px; border: 2px solid var(--ink); border-radius: var(--wobbly); font-weight: 700; }
+  .enter-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .enter { font-size: 26px; padding: 13px 30px 11px; letter-spacing: .08em; }
+  .enter-row .doodle { width: 70px; height: 46px; rotate: 8deg; }
+  .note__me { position: relative; }
+  .note__me .pose { width: 100%; max-width: 250px; margin-left: auto; }
+  .note__me .smile { position: absolute; left: -10px; top: 32%; width: 40px; height: 40px; }
+  .note__me .heart { position: absolute; right: 8%; top: -6%; width: 30px; height: 30px; }
+  .note__me .loops { position: absolute; right: -14px; top: 40%; width: 46px; height: 30px; }
+
+
+  @media (max-width: 760px) {
+    .intro { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: left; }
+    .frame { width: min(270px, 78%); }
+    .thats-me { display: none; }
+    .note { grid-template-columns: minmax(0, 1fr); }
+    .note__me { justify-self: center; width: min(220px, 70%); }
+    .rule--short { width: 100%; margin-top: -10px; }
+  }
+  @media (max-width: 480px) {
+    .p-grid, .p-book3, .p-stem { display: none; }
+    .cover__title .burst, .cover__title .sp2 { display: none; }
+    .cover__title .sp1 { position: absolute; right: -6px; top: -26px; }
+  }
+</style>
 </head>
 <body>
-<div class="banner">
-  <canvas id="fog" aria-hidden="true"></canvas>
-  <canvas id="storm" aria-hidden="true"></canvas>   <!-- thunderstorm: js/storm.js -->
-  <canvas id="ring" aria-hidden="true"></canvas>
-  <div class="stage">
-    <div id="ringSlot" aria-hidden="true"></div>
-    <section class="ring-content" aria-label="Welcome">
-      <h1>Welcome</h1>
-      <div class="divider" aria-hidden="true"></div>
-      <p class="about">Thanks for stopping by. Step through the ring to discover who I am, the stories behind my work and the projects I've poured my heart into. There's plenty waiting on the other side, so come in and look around.</p>
-      <p class="prompt">Click <span class="key">ENTER</span> to know more about me and my projects</p>
-    </section>
-    <button class="enter-btn" id="enterBtn" type="button" aria-label="Enter the homepage">
-      <span class="shape"><span class="label">ENTER</span></span>
-    </button>
-    <div class="anim-toggle">
-      <span class="anim-toggle__label" id="animLabel">Toggle Animation</span>
-      <button class="switch" id="animSwitch" type="button" role="switch" aria-checked="true"
-              aria-labelledby="animLabel" aria-describedby="animHelp">
-        <span class="switch__knob"></span>
-      </button>
-      <p class="anim-toggle__help" id="animHelp">Turn this off to pause the circle, fog, lightning and Enter button animations</p>
-    </div>
-  </div>
+<div class="pieces" aria-hidden="true">
+  <img class="piece drop p-book" style="--dl:.05s" src="images/scrapbook/torn-book-2.webp" alt="">
+  <img class="piece drop p-grid" style="--dl:.15s" src="images/scrapbook/torn-grid.webp" alt="">
+  <img class="piece drop p-book3" style="--dl:.25s" src="images/scrapbook/torn-book-1.webp" alt="">
+  <img class="piece drop p-script" style="--dl:.35s" src="images/scrapbook/torn-script.webp" alt="">
+  <div class="piece drop p-flowers" style="--dl:.5s"><img class="sway sway--slow" src="images/scrapbook/flowers-blue.webp" alt="" style="width:100%"></div>
+  <div class="piece drop p-stem" style="--dl:.6s"><img class="sway" src="images/scrapbook/flower-stem.webp" alt="" style="width:100%"></div>
 </div>
 
-<script>
-// ---- ENTER: warp into the homepage through the ring (engine: page-transition.js) ----
-(() => {
-  const HOME_URL = './';          // <- your homepage (index.html)
-  const slotEl = document.getElementById('ringSlot');
-  const bannerEl = document.querySelector('.banner');
+<main class="cover">
+  <header class="cover__title">
+    <i class="doodle burst" data-d="burst"></i>
+    <h1 data-ransom>Welcome!</h1>
+    <i class="doodle sp1 twinkle" data-d="sparkle"></i>
+    <i class="doodle sp2 twinkle" data-d="sparkle" style="--dl:.4s"></i>
+  </header>
 
-  function ringCenter() {
-    const s = slotEl.getBoundingClientRect(), sc = s.width / 1419;
-    return [s.left + 709.5 * sc, s.top + 504 * sc];
-  }
-  // the banner zooms into the ring and the fog pours out of it;
-  // the warp always plays, even with animations toggled off
-  function warpTo(url, push = true) {
-    if (!bannerEl.isConnected) return;
-    if (!window.PortfolioWarp || !window.PortfolioWarp.leave) { location.href = url; return; }   // engine missing: plain page load
-    window.PortfolioWarp.leave(url, { push, target: bannerEl, origin: ringCenter() });
-  }
-  window.__warpLeave = warpTo;    // Back / Forward to the homepage use the same ring warp
+  <section class="intro" aria-labelledby="intro-title">
+    <figure class="frame sketch sketch--double drop" style="--drop-r:4deg">
+      <span class="pose"><img src="images/scrapbook/pose-peace.webp" width="500" height="493" alt="Drawing of me, Karl, in a white shirt, holding up a peace sign"><img src="images/scrapbook/pose-heart.webp" alt="" width="500" height="506"></span>
+    </figure>
+    <div class="facts drop" style="--dl:.15s">
+      <h2 class="facts__title" id="intro-title">Let me introduce <span class="hl">myself!!</span></h2>
+      <ul>
+        <li>Karl Albert del Rosario</li>
+        <li>UX/UI designer</li>
+        <li>web &amp; WordPress developer</li>
+        <li>Calgary, Alberta</li>
+        <li>I build what I design</li>
+      </ul>
+      <p class="facts__quote">"thanks for stopping by!"</p>
+    </div>
+    <p class="thats-me" aria-hidden="true"><i class="doodle" data-d="arrow"></i>that's me!</p>
+  </section>
 
-  document.getElementById('enterBtn').addEventListener('click', () => warpTo(HOME_URL));
-})();
-</script>
+  <div class="rule drop" aria-hidden="true" style="--drop-r:0deg"></div>
+  <div class="rule rule--short drop" aria-hidden="true" style="--drop-r:0deg;--dl:.1s"></div>
 
-<script>
-// ---- background fog (separate layer behind the ring and panel) ----
-(() => {
-  const FOG = {
-    puffs: 44,             // number of fog clouds
-    speed: 0.012,          // drift speed (fraction of screen width per second)
-    density: 3.6,          // overall strength; raise for thicker fog
-    insideRing: 0.35,      // how much fog shows inside the circle (0 = none, 1 = same as outside)
-    tints: [[18, 46, 82], [26, 78, 118], [12, 30, 58], [40, 110, 150]],
-    res: 0.35,             // render resolution; low res = softer + faster
-  };
+  <section class="note" aria-label="Welcome note">
+    <div class="drop" style="--drop-r:-2deg">
+      <p class="note__label"><span>note<i class="doodle" data-d="circle"></i></span>:</p>
+      <p class="note__text">Thanks for stopping by. Open this little scrapbook to discover who I am, the stories behind my work and the projects I've poured my heart into. There's plenty waiting inside, so come in and look around.</p>
+      <p class="prompt">Click <b>ENTER</b> to know more about me and my projects</p>
+      <div class="enter-row">
+        <a class="btn btn--ink enter" href="index.html" aria-label="Enter the homepage">ENTER <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="note__me drop" style="--dl:.2s;--drop-r:6deg">
+      <span class="pose"><img src="images/scrapbook/pose-point.webp" width="410" height="501" alt="Drawing of me pointing at you"><img src="images/scrapbook/pose-shy.webp" alt="" width="451" height="502"></span>
+      <i class="doodle smile" data-d="smile"></i>
+      <i class="doodle heart" data-d="heart"></i>
+      <i class="doodle loops" data-d="loops"></i>
+    </div>
+  </section>
 
-  const cvs = document.getElementById('fog');
-  const ctx = cvs.getContext('2d');
-  const slotEl = document.getElementById('ringSlot');
-  let w = 0, h = 0;
+</main>
 
-  function resize() {
-    w = cvs.clientWidth; h = cvs.clientHeight;
-    cvs.width = Math.max(1, Math.round(w * FOG.res));
-    cvs.height = Math.max(1, Math.round(h * FOG.res));
-  }
-  addEventListener('resize', resize); resize();
-
-  // one soft cloud sprite per tint
-  const sprites = FOG.tints.map(([r, g, b]) => {
-    const s = document.createElement('canvas'); s.width = s.height = 128;
-    const c = s.getContext('2d');
-    const grd = c.createRadialGradient(64, 64, 0, 64, 64, 64);
-    grd.addColorStop(0,   `rgba(${r},${g},${b},1)`);
-    grd.addColorStop(.45, `rgba(${r},${g},${b},.45)`);
-    grd.addColorStop(1,   `rgba(${r},${g},${b},0)`);
-    c.fillStyle = grd; c.fillRect(0, 0, 128, 128);
-    return s;
-  });
-
-  const puffs = Array.from({ length: FOG.puffs }, () => ({
-    x: Math.random() * 1.4 - .2,
-    y: Math.random(),
-    r: .16 + Math.random() * .26,          // radius, fraction of min(w,h)
-    sx: 1.3 + Math.random() * .9,          // stretched horizontally like low mist
-    v: (.5 + Math.random()) * (Math.random() < .25 ? -1 : 1),
-    a: Math.random() < .35 ? .14 + Math.random() * .12 : .03 + Math.random() * .06,  // a few dense banks, mostly wisps
-    ph: Math.random() * Math.PI * 2,
-    sp: sprites[Math.floor(Math.random() * sprites.length)],
-  }));
-
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let last = performance.now(), t = 0;
-
-  function frame(now) {
-    if (!cvs.isConnected) { running = false; return; }   // page swapped out by a warp
-    const dt = window.animOff ? 0 : Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
-    if (!reduce) t += dt;
-    const k = FOG.res, m = Math.min(w, h);
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.clearRect(0, 0, cvs.width, cvs.height);
-    ctx.setTransform(k, 0, 0, k, 0, 0);
-
-    for (const p of puffs) {
-      if (!reduce) {
-        p.x += p.v * FOG.speed * dt;
-        if (p.x > 1.35) p.x = -.35; else if (p.x < -.35) p.x = 1.35;
-      }
-      const breathe = .75 + .25 * Math.sin(t * .35 + p.ph);
-      const R = p.r * m * (0.92 + 0.08 * Math.sin(t * .2 + p.ph));
-      const cx = p.x * w, cy = p.y * h + Math.sin(t * .15 + p.ph) * m * .03;
-      ctx.globalAlpha = Math.min(1, p.a * breathe * FOG.density);
-      ctx.drawImage(p.sp, cx - R * p.sx, cy - R, R * 2 * p.sx, R * 2);
-    }
-
-    // thin the fog inside the circle so its centre stays dark
-    const s = slotEl.getBoundingClientRect(), b = cvs.getBoundingClientRect();
-    const sc = s.width / 1419;
-    const rcx = s.left - b.left + 709.5 * sc, rcy = s.top - b.top + 504 * sc;
-    ctx.globalAlpha = 1;
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.save();
-    ctx.translate(rcx, rcy); ctx.scale(1, 254.5 / 277.5);
-    const rr = 268 * sc;
-    const cut = ctx.createRadialGradient(0, 0, 0, 0, 0, rr);
-    cut.addColorStop(0,   `rgba(0,0,0,${1 - FOG.insideRing})`);
-    cut.addColorStop(.8,  `rgba(0,0,0,${(1 - FOG.insideRing) * .8})`);
-    cut.addColorStop(1,   'rgba(0,0,0,0)');
-    ctx.fillStyle = cut;
-    ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
-
-    // vignette: fade fog toward the screen edges so the page stays black there
-    const vg = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .35, w / 2, h / 2, Math.hypot(w, h) * .55);
-    vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, 'rgba(0,0,0,.85)');
-    ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
-
-    if (!reduce && !window.animOff) requestAnimationFrame(frame);
-    else running = false;
-  }
-  let running = true;
-  requestAnimationFrame(frame);
-  // static (reduced motion / animation toggled off): redraw once on resize
-  addEventListener('resize', () => { if (!running) requestAnimationFrame(frame); });
-  // the "Toggle Animation" switch: freeze the fog where it is, resume from there
-  addEventListener('animation-toggle', () => {
-    if (!window.animOff && !running && !reduce) {
-      running = true; last = performance.now(); requestAnimationFrame(frame);
-    }
-  });
-})();
-</script>
-
-<script>
-// ---- Toggle Animation ----
-(() => {
-  // "Toggle Animation": off = circle, background fog and Enter button effects pause.
-  // The warp transition is not affected: Enter always plays it.
-  // Only for this visit (temporary): a reload turns animations back on.
-  const sw = document.getElementById('animSwitch');
-  window.animOff = false;
-  sw.addEventListener('click', () => {
-    window.animOff = !window.animOff;
-    sw.setAttribute('aria-checked', String(!window.animOff));
-    document.body.classList.toggle('anim-off', window.animOff);
-    dispatchEvent(new Event('animation-toggle'));
-  });
-})();
-</script>
-<script>
-(() => {
-  // ---- design space (matches the original 1419 x 1009 frame) ----
-  const W = 1419, H = 1009;
-  const CX = 709.5, CY = 504;
-  const RX = 277.5, RY = 254.5;      // centre line of the blue band
-  const BAND = 16;                    // blue band thickness
-  const GOLD_OUT = [287, 264], GOLD_IN = [268, 245.5];
-  const TAU = Math.PI * 2;
-
-  // ---- tunables ----
-  const WISPS = 170;                  // drifting energy particles
-  const FLOW_SPEED = 0.10;            // radians per second, base drift
-  const COLORS = {
-    deep:  '#06304f',
-    mid:   '#0f6d9e',
-    edge:  '#6fe0ff',
-    core:  '#c9f6ff',
-    haze:  '42,170,255',
-    // glow sprite stops: icy white centre -> cyan -> electric blue fade
-    s0: 'rgba(220,250,255,1)', s1: 'rgba(110,215,255,.55)',
-    s2: 'rgba(40,140,255,.15)', s3: 'rgba(20,90,255,0)',
-  };
-
-  const cvs = document.getElementById('ring');
-  const ctx = cvs.getContext('2d');
-  let scale = 1, ox = 0, oy = 0, dpr = 1;
-
-  function resize() {
-    if (!cvs.isConnected) return;   // page swapped out by the warp: nothing left to size
-    dpr = Math.min(2, window.devicePixelRatio || 1);
-    const w = cvs.clientWidth, h = cvs.clientHeight;
-    cvs.width = w * dpr; cvs.height = h * dpr;
-    // map the ring's design space onto #ringSlot
-    const slot = document.getElementById('ringSlot').getBoundingClientRect();
-    const box = cvs.getBoundingClientRect();
-    scale = slot.width / W;
-    ox = slot.left - box.left; oy = slot.top - box.top;
-  }
-  addEventListener('resize', resize); resize();
-
-  // soft glow sprite, pre-rendered once
-  const sprite = document.createElement('canvas');
-  sprite.width = sprite.height = 64;
-  {
-    const s = sprite.getContext('2d');
-    const g = s.createRadialGradient(32, 32, 0, 32, 32, 32);
-    g.addColorStop(0,   COLORS.s0);
-    g.addColorStop(.25, COLORS.s1);
-    g.addColorStop(.6,  COLORS.s2);
-    g.addColorStop(1,   COLORS.s3);
-    s.fillStyle = g; s.fillRect(0, 0, 64, 64);
-  }
-
-  // cheap smooth 1D noise (sum of sines)
-  const noise = (x, s) =>
-    (Math.sin(x * 1.0 + s) + Math.sin(x * 2.3 + s * 1.7) * .5 + Math.sin(x * 5.1 + s * .6) * .25) / 1.75;
-
-  // wisps travel along the band, swaying across its width
-  const wisps = Array.from({ length: WISPS }, () => ({
-    a: Math.random() * TAU,
-    v: FLOW_SPEED * (0.6 + Math.random() * 0.9) * (Math.random() < .18 ? -0.6 : 1),
-    off: (Math.random() - .5) * BAND * .7,
-    sway: 1.5 + Math.random() * 4,
-    ph: Math.random() * TAU,
-    size: 10 + Math.random() * 26,
-    alpha: .05 + Math.random() * .14,
-  }));
-
-  // two brighter energy surges that sweep around slowly
-  const surges = [
-    { a: 0,           v: 0.55, len: 1.1 },
-    { a: Math.PI,     v: 0.55, len: 1.1 },
-    { a: Math.PI / 2, v: -0.32, len: 0.6 },
-  ];
-
-  const ellipse = (rx, ry) => { ctx.beginPath(); ctx.ellipse(CX, CY, rx, ry, 0, 0, TAU); };
-  const at = (a, off) => [CX + (RX + off) * Math.cos(a), CY + (RY + off) * Math.sin(a)];
-
-  function drawGold() {
-    const g = ctx.createLinearGradient(CX - RX, CY - RY, CX + RX, CY + RY);
-    g.addColorStop(0, '#b8862c'); g.addColorStop(.5, '#7a5418'); g.addColorStop(1, '#a87a26');
-    ctx.strokeStyle = g; ctx.lineWidth = 3;
-    ellipse(...GOLD_OUT); ctx.stroke();
-    ellipse(...GOLD_IN);  ctx.stroke();
-  }
-
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let last = performance.now(), t = 0;
-
-  function frame(now) {
-    if (!cvs.isConnected) { running = false; return; }   // page swapped out by a warp
-    const dt = window.animOff ? 0 : Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
-    if (!reduce) t += dt;
-    const breathe = 0.5 + 0.5 * Math.sin(t * 1.4);
-
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, cvs.width, cvs.height);
-    ctx.setTransform(scale * dpr, 0, 0, scale * dpr, ox * dpr, oy * dpr);
-
-    // 1. outer haze (breathing)
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.shadowColor = `rgba(${COLORS.haze},${0.55 + 0.35 * breathe})`;
-    ctx.shadowBlur = 40 * scale * dpr;
-    ctx.strokeStyle = `rgba(${COLORS.haze},${0.10 + 0.08 * breathe})`;
-    ctx.lineWidth = BAND + 10;
-    ellipse(RX, RY); ctx.stroke();
-    ctx.restore();
-
-    // 2. the glass tube: dark body, brighter edges, faint centre sheen
-    ctx.lineWidth = BAND;     ctx.strokeStyle = COLORS.deep; ellipse(RX, RY); ctx.stroke();
-    ctx.lineWidth = BAND - 6; ctx.strokeStyle = COLORS.mid;  ctx.globalAlpha = .55 + .2 * breathe;
-    ellipse(RX, RY); ctx.stroke(); ctx.globalAlpha = 1;
-
-    // clip everything energetic to the band (plus a little bleed)
-    ctx.save();
-    ctx.beginPath();
-    ctx.ellipse(CX, CY, RX + BAND / 2 + 1, RY + BAND / 2 + 1, 0, 0, TAU);
-    ctx.ellipse(CX, CY, RX - BAND / 2 - 1, RY - BAND / 2 - 1, 0, 0, TAU);
-    ctx.clip('evenodd');
-    ctx.globalCompositeOperation = 'lighter';
-
-    // 3. drifting smoky wisps
-    for (const w of wisps) {
-      if (!reduce) w.a = (w.a + w.v * dt + TAU) % TAU;
-      const off = w.off + Math.sin(t * 1.3 + w.ph) * w.sway;
-      const flick = 0.55 + 0.45 * noise(w.a * 3 + t * .8, w.ph);
-      const [x, y] = at(w.a, off);
-      const s = w.size * (0.8 + 0.4 * flick);
-      ctx.globalAlpha = Math.max(0, w.alpha * (0.6 + flick));
-      ctx.drawImage(sprite, x - s / 2, y - s / 2, s, s);
-    }
-
-    // 4. energy surges: a bright stretch of light that brightens the tube as it passes
-    for (const s of surges) {
-      if (!reduce) s.a = (s.a + s.v * dt + TAU) % TAU;
-      const steps = 46;
-      for (let i = 0; i < steps; i++) {
-        const f = i / steps;                                // 0 = head, 1 = tail end
-        const a = s.a - Math.sign(s.v) * f * s.len;
-        const fall = Math.pow(1 - f, 2.2);
-        const [x, y] = at(a, Math.sin(a * 6 + t * 3) * 2);
-        const size = 18 + 26 * fall;
-        ctx.globalAlpha = 0.28 * fall * (s.len < 1 ? .7 : 1);
-        ctx.drawImage(sprite, x - size / 2, y - size / 2, size, size);
-      }
-    }
-    ctx.globalAlpha = 1;
-
-    // 5. bright rim edges of the tube, shimmering slightly along their length
-    const edgeShimmer = 0.6 + 0.4 * breathe;
-    ctx.shadowColor = COLORS.edge; ctx.shadowBlur = 8 * scale * dpr;
-    ctx.strokeStyle = COLORS.edge;
-    ctx.globalAlpha = 0.85 * edgeShimmer; ctx.lineWidth = 2;
-    ellipse(RX + BAND / 2 - 2, RY + BAND / 2 - 2); ctx.stroke();
-    ctx.globalAlpha = 0.55 * edgeShimmer; ctx.lineWidth = 1.5;
-    ellipse(RX - BAND / 2 + 2, RY - BAND / 2 + 2); ctx.stroke();
-    // thin bright core line
-    ctx.strokeStyle = COLORS.core; ctx.globalAlpha = 0.18 + 0.12 * breathe; ctx.lineWidth = 1;
-    ellipse(RX + 1, RY + 1); ctx.stroke();
-    ctx.restore();
-
-    // 6. gold rims stay crisp on top
-    drawGold();
-
-    if (!reduce && !window.animOff) requestAnimationFrame(frame);
-    else running = false;
-  }
-  let running = true;
-  requestAnimationFrame(frame);
-  // static (reduced motion / animation toggled off): redraw once on resize
-  addEventListener('resize', () => { if (!running) requestAnimationFrame(frame); });
-  // the "Toggle Animation" switch: freeze on the current frame, resume where it left off
-  addEventListener('animation-toggle', () => {
-    if (!window.animOff && !running && !reduce) {
-      running = true; last = performance.now(); requestAnimationFrame(frame);
-    }
-  });
-})();
-</script>
-<script src="js/storm.js"></script>   <!-- thunderstorm in the sky (landing page only) -->
 </body>
 </html>

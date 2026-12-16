@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="page-transition.js?v=2"></script>   <!-- warp back to the landing page -->
 <title>Museum of Arts &amp; Heritage · Case Study · Karl Albert del Rosario</title>
 <meta name="description" content="Case study: a responsive one-page museum website built around a stained-glass window that lights up from behind as you move across it.">
 <!-- link previews (messages, LinkedIn, social posts) -->
@@ -15,17 +14,14 @@
 <meta property="og:image" content="https://kadelrosario.github.io/My-Portfolio/images/social-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Karl Albert del Rosario, UX/UI Designer, Web Designer and WordPress Developer in Calgary, beside the glowing ring from the portfolio's landing page">
+<meta property="og:image:alt" content="Karl Albert del Rosario, UX/UI Designer, Web Designer and WordPress Developer in Calgary">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/marble-sky.css">   <!-- marble sky background, same as My Projects -->
-<link rel="stylesheet" href="css/cursor.css">
-<script src="js/cursor.js"></script>   <!-- custom cursors -->
-<script src="js/fog.js"></script>   <!-- fog between pages (menu clicks) -->
-<link rel="stylesheet" href="css/case-study.css">   <!-- shared case study layout -->
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bagel+Fat+One&family=Gaegu:wght@400;700&family=Patrick+Hand&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/scrapbook.css?v=12">
+<script src="js/scrapbook.js?v=12"></script>
+<link rel="stylesheet" href="css/case-study.css?v=12">   <!-- shared case study layout -->
 </head>
 <body>
 
@@ -40,8 +36,9 @@
 
   <!-- 2. title -->
   <header class="head">
+    <img class="piece cs-piece cs-piece--head sway sway--slow" src="images/scrapbook/statue-seated.webp" alt="" aria-hidden="true">
     <p class="kicker" style="margin:0">Website Design &amp; Development · Case Study</p>
-    <h1>Museum of Arts &amp; Heritage</h1>
+    <h1 data-ransom>Museum of Arts &amp; Heritage</h1>
     <p class="lead">A responsive one-page museum website, built around a stained-glass window that lights up from behind as you move across it.</p>
     <span class="head__line" aria-hidden="true"></span>
     <ul class="facts">
@@ -215,6 +212,8 @@
 
   <!-- 10. see it live -->
   <section class="end reveal" aria-label="See it live">
+    <img class="piece cs-piece cs-piece--end sway" src="images/scrapbook/statue-dancer.webp" alt="" aria-hidden="true" loading="lazy">
+    <span class="pose cs-pose" aria-hidden="true"><img src="images/scrapbook/pose-peace.webp" width="500" height="493" alt=""><img src="images/scrapbook/pose-heart.webp" width="500" height="506" alt=""></span>
     <span class="head__line" aria-hidden="true"></span>
     <p class="kicker" style="margin:0">See it live</p>
     <div class="btns">
@@ -230,7 +229,7 @@
   <img alt="">
 </dialog>
 
-<a class="back" href="my-projects.html">Back to My Projects</a>   <!-- pinned top-left (css/site.css) -->
+<a class="back" href="my-projects.html">Back to My Projects</a>   <!-- pinned top-left (css/scrapbook.css) -->
 
 <!-- bottom menu: the same on every page (icons drawn here, no icon library needed) -->
 <nav class="menu" aria-label="Main">

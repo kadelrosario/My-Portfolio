@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="page-transition.js?v=2"></script>   <!-- warp back to the landing page -->
 <title>My Projects · Karl Albert del Rosario</title>
 <meta name="description" content="Case studies by Karl Albert del Rosario: website design and front-end builds, from wireframes to live, responsive sites.">
 <!-- link previews (messages, LinkedIn, social posts) -->
@@ -15,109 +14,117 @@
 <meta property="og:image" content="https://kadelrosario.github.io/My-Portfolio/images/social-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Karl Albert del Rosario, UX/UI Designer, Web Designer and WordPress Developer in Calgary, beside the glowing ring from the portfolio's landing page">
+<meta property="og:image:alt" content="Karl Albert del Rosario, UX/UI Designer, Web Designer and WordPress Developer in Calgary">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/marble-sky.css">   <!-- marble sky background -->
-<link rel="stylesheet" href="css/cursor.css">
-<script src="js/cursor.js"></script>   <!-- custom cursors -->
-<script src="js/fog.js"></script>   <!-- fog between pages (menu clicks) -->
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bagel+Fat+One&family=Gaegu:wght@400;700&family=Patrick+Hand&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/scrapbook.css?v=12">
+<script src="js/scrapbook.js?v=12"></script>
 <style>
-  /* ===== My Projects: one gold-trimmed card per case study ===== */
-  :root { --gold-soft: rgba(184,138,46,.35); }
-  main { grid-template-columns: minmax(0, 1fr); }
-  .kicker { margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
-  .section-title {
-    margin: 0; font-family: 'Cinzel', Georgia, serif; font-weight: 700;
-    font-size: clamp(26px, 3vw, 38px); letter-spacing: .06em; color: var(--ink);
-    display: flex; align-items: center; gap: 18px;
-  }
-  .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold-soft), transparent); }
-  .intro-text { margin: 14px 0 0; max-width: 62ch; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.7; color: var(--ink-soft); }
+  /* ===== My Projects: one scrapbook page per case study ===== */
+  .head { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 30px; align-items: end; }
+  .head h1 { margin: 0; font-size: clamp(36px, 6vw, 72px); justify-content: flex-start; }
+  .intro-text { margin: 18px 0 0; max-width: 58ch; font-family: var(--hand); font-size: clamp(20px, 1.9vw, 24px); line-height: 1.4; }
+  .head .pose { position: relative; z-index: 1; width: clamp(120px, 15vw, 190px); }
+  .head .torn-page { position: absolute; z-index: 0; right: -30px; bottom: 10px; width: clamp(180px, 22vw, 280px); rotate: 6deg; opacity: .95; }
+  .head .camera { position: absolute; width: clamp(80px, 9vw, 120px); right: calc(clamp(120px, 15vw, 190px) + 20px); bottom: -10px; rotate: -12deg; }
+  .head .doodle.sparkle { position: absolute; width: 38px; height: 38px; right: clamp(120px, 16vw, 200px); top: 0; color: var(--marker); }
 
-  .projects { display: grid; gap: 30px; }
-  .card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(22px, 3vw, 40px);
-    place-items: stretch; align-items: center; padding: 14px; }
-  .card__pic { position: relative; overflow: hidden; border-radius: 4px; aspect-ratio: 16 / 10; }
-  .card__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; display: block;
-    transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
-  .card:hover .card__pic img, .card:focus-within .card__pic img { transform: scale(1.05); }
-  .card__body { display: grid; gap: 14px; padding: 10px clamp(8px, 2vw, 26px) 10px 0; }
-  .card__body .kicker { margin: 0; font-size: 13px; }
-  .card h2 { margin: 0; font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; color: var(--ink); }
-  .card h2 a { color: inherit; text-decoration: none; }
-  .card h2 a::after { content: ''; position: absolute; inset: 0; z-index: 1; }   /* the whole card opens the case study */
-  .card p { margin: 0; font-size: 17px; line-height: 1.65; color: var(--ink-soft); }
+  .projects { display: grid; gap: clamp(40px, 6vw, 64px); }
+  .proj { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 3.5vw, 46px); align-items: center; }
+  .proj:nth-child(even) .proj__pic { order: 2; }
+  .proj__pic { position: relative; margin: 0; padding: 12px 12px 40px; background: #fff; box-shadow: 0 2px 3px rgba(0,0,0,.12), 6px 8px 0 rgba(31,28,26,.1);
+    rotate: var(--tilt, -2deg); transition: rotate .4s cubic-bezier(.3,1.5,.5,1); }
+  .proj:nth-child(even) { --tilt: 2deg; }
+  .proj:hover .proj__pic, .proj:focus-within .proj__pic { rotate: 0deg; }
+  .proj__pic .ph { overflow: hidden; aspect-ratio: 16 / 10; filter: sepia(.12) saturate(.95); }
+  .proj__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; display: block; transition: scale 1.2s cubic-bezier(.2,.7,.2,1); }
+  .proj:hover .proj__pic img, .proj:focus-within .proj__pic img { scale: 1.05; }
+  .proj__pic figcaption { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-family: var(--hand); font-weight: 700; font-size: 20px; }
+  .proj__body { display: grid; gap: 14px; justify-items: start; }
+  .proj__body .kicker { margin: 0; }
+  .proj h2 { margin: 0; font-family: var(--bubble); font-weight: 400; font-size: clamp(28px, 3.2vw, 42px); line-height: 1.1; }
+  .proj h2 a { color: inherit; text-decoration: none; background: linear-gradient(transparent 62%, rgba(139,90,43,.35) 62% 92%, transparent 92%) no-repeat 0 0 / 0% 100%; transition: background-size .5s ease; }
+  .proj:hover h2 a, .proj:focus-within h2 a { background-size: 100% 100%; }
+  .proj h2 a::after { content: ''; position: absolute; inset: 0; z-index: 3; }   /* the whole page opens the case study */
+  .proj p { margin: 0; font-size: 19px; line-height: 1.55; color: var(--ink-soft); }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .tags li { padding: 4px 12px; border: 1px solid var(--gold-soft); border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: .06em; color: var(--gold-lo); background: rgba(255,252,244,.8); }
-  .card__more { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-lo); }
-  .card__more svg { width: 18px; height: 18px; transition: transform .3s ease; }
-  .card:hover .card__more svg, .card:focus-within .card__more svg { transform: translateX(5px); }
-  .card h2 a:focus-visible { outline: none; }
-  .card:has(h2 a:focus-visible) { outline: 2px solid var(--gold); outline-offset: 4px; }
+  .tags li { padding: 3px 11px 1px; font-family: var(--type); font-size: 14px; letter-spacing: .04em; background: rgba(242,181,68,.55); clip-path: polygon(2% 0, 100% 6%, 98% 100%, 0 92%); }
+  .tags li:nth-child(3n+2) { background: rgba(167,199,224,.8); } .tags li:nth-child(3n) { background: rgba(239,111,122,.45); }
+  .card__more { display: inline-flex; align-items: center; gap: 8px; font-family: var(--hand); font-weight: 700; font-size: 22px; }
+  .card__more svg { width: 20px; height: 20px; transition: translate .3s ease; }
+  .proj:hover .card__more svg, .proj:focus-within .card__more svg { translate: 6px 0; }
+  .proj h2 a:focus-visible { outline: none; }
+  .proj:has(h2 a:focus-visible) { outline: 2.5px dashed var(--ink); outline-offset: 10px; }
 
-  /* pinned project: a gold "Featured" banner on the top left */
-  .featured {
-    position: absolute; z-index: 2; top: 28px; left: 28px; pointer-events: none;
-    display: inline-flex; align-items: center; gap: 9px; padding: 9px 20px 8px 16px; border-radius: 10px;
-    font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: clamp(14px, 1.2vw, 17px); line-height: 1.2; letter-spacing: .12em;
-    color: #3a2a08; background: linear-gradient(180deg, #f8e6b4, var(--gold-hi) 55%, #cfa044);
-    border: 1px solid #fff3cf; box-shadow: 0 0 0 1px var(--gold-lo), 0 6px 18px rgba(0,0,0,.4);
-  }
-  .featured svg { width: 16px; height: 16px; }
+  /* the pinned project gets a round "Featured" sticker */
+  .featured { position: absolute; z-index: 4; top: -22px; left: -16px; pointer-events: none; width: 92px; height: 92px; border-radius: 50%;
+    display: grid; place-items: center; align-content: center; gap: 2px; text-align: center; rotate: -14deg;
+    font-family: var(--bubble); font-size: 15px; line-height: 1; color: var(--ink); background: var(--mustard);
+    border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); animation: stickerWobble 4s ease-in-out infinite; }
+  .featured svg { width: 20px; height: 20px; color: #fff8ee; stroke: var(--ink); stroke-width: 1.6; }
+  @keyframes stickerWobble { 50% { rotate: -6deg; } }
 
   /* carousel: 4 projects per page */
-  .carousel { display: flex; flex-direction: column; gap: 34px; }   /* same height on every page: set by the script */
-  .card[hidden], .pager[hidden] { display: none; }
+  .carousel { display: flex; flex-direction: column; gap: 40px; }
+  .proj[hidden], .pager[hidden] { display: none; }
   .projects { scroll-margin-top: 70px; touch-action: pan-y; }
-  .projects.from-right .card { animation: slideIn .5s cubic-bezier(.2,.7,.2,1) both; }
-  .projects.from-left .card { --from: -60px; animation: slideIn .5s cubic-bezier(.2,.7,.2,1) both; }
-  @keyframes slideIn { from { opacity: 0; transform: translateX(var(--from, 60px)); } }
-  .pager--bottom { margin-top: auto; }   /* second set of arrows, at the very bottom of a page that isn't full */
+  .projects.from-right .proj { animation: slideIn .5s cubic-bezier(.2,.7,.2,1) both; }
+  .projects.from-left .proj { --from: -60px; animation: slideIn .5s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes slideIn { from { opacity: 0; translate: var(--from, 60px) 0; } }
+  .pager--bottom { margin-top: auto; }
   .pager { display: flex; justify-content: center; align-items: center; gap: 18px; }
-  .pager__arrow {
-    display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border-radius: 50%;
-    color: var(--gold-lo); background: rgba(255,252,244,.9); border: 1px solid var(--gold); transition: box-shadow .3s ease, opacity .3s ease;
-  }
+  .pager__arrow { display: grid; place-items: center; width: 50px; height: 50px; padding: 0; border-radius: var(--wobbly); color: var(--ink); background: var(--card);
+    border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; transition: translate .2s ease, box-shadow .2s ease, opacity .3s ease; }
   .pager__arrow svg { width: 22px; height: 22px; }
-  .pager__arrow:hover:not(:disabled), .pager__arrow:focus-visible { box-shadow: 0 0 22px rgba(227,189,98,.65); outline: none; }
-  .pager__arrow:focus-visible, .pager__dot:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-  .pager__arrow:disabled { opacity: .35; }
+  .pager__arrow:hover:not(:disabled), .pager__arrow:focus-visible { translate: -2px -2px; box-shadow: 5px 5px 0 var(--ink); outline: none; }
+  .pager__arrow:focus-visible, .pager__dot:focus-visible { outline: 2px dashed var(--ink); outline-offset: 3px; }
+  .pager__arrow:disabled { opacity: .35; cursor: default; }
   .pager__dots { display: flex; gap: 2px; }
-  .pager__dot { display: grid; place-items: center; width: 30px; height: 44px; padding: 0; border: 0; background: none; }
-  .pager__dot::before { content: ''; width: 10px; height: 10px; transform: rotate(45deg); border: 1px solid var(--gold); background: transparent; transition: background-color .3s ease, box-shadow .3s ease; }
-  .pager__dot[aria-current]::before { background: var(--gold-hi); box-shadow: 0 0 10px rgba(227,189,98,.9); }
+  .pager__dot { display: grid; place-items: center; width: 32px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .pager__dot::before { content: '\2606'; font-size: 22px; line-height: 1; color: var(--ink); transition: scale .3s ease; }
+  .pager__dot[aria-current]::before { content: '\2605'; color: var(--marker); scale: 1.25; }
 
   @media (max-width: 800px) {
-    .featured { top: 24px; left: 24px; padding: 7px 15px 6px 12px; }
-    .card { grid-template-columns: minmax(0, 1fr); }
-    .card__body { padding: 4px 8px 12px; }
+    .proj { grid-template-columns: minmax(0, 1fr); }
+    .proj:nth-child(even) .proj__pic { order: 0; }
+    .proj__pic { rotate: 0deg; }
+    .featured { width: 78px; height: 78px; font-size: 13px; top: -18px; left: -6px; }
   }
-  @media (prefers-reduced-motion: reduce) { .card__pic img, .card__more svg { transition: none; } .projects .card { animation: none !important; } }
+  @media (max-width: 560px) {
+    .head { grid-template-columns: minmax(0, 1fr); }
+    .head .pose { justify-self: center; order: 2; width: min(240px, 68vw); }
+    .head .torn-page { right: 50%; translate: 50% 0; bottom: 34%; width: min(300px, 84vw); }
+    .head .doodle.sparkle { display: none; }
+    .head .camera { right: 0; bottom: auto; top: -40px; width: 70px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .proj__pic, .proj__pic img, .card__more svg { transition: none; } .projects .proj, .featured { animation: none !important; } }
 </style>
 </head>
 <body>
 
 <main>
-  <header>
-    <p class="kicker">My Projects</p>
-    <h1 class="section-title">Case Studies</h1>
-    <p class="intro-text">A closer look at how I design and build: the goal behind each project, the decisions along the way, and how it all comes together on every screen size.</p>
+  <header class="head">
+    <div>
+      <p class="kicker">My Projects</p>
+      <h1 data-ransom>Case Studies</h1>
+      <p class="intro-text">A closer look at how I design and build: the goal behind each project, the decisions along the way, and how it all comes together on every screen size.</p>
+    </div>
+    <i class="doodle sparkle twinkle" data-d="sparkle"></i>
+    <img class="piece camera sway sway--slow" src="images/scrapbook/camera.webp" alt="" aria-hidden="true">
+    <img class="piece torn-page" src="images/scrapbook/torn-book-3.webp" alt="" aria-hidden="true">
+    <span class="pose" aria-hidden="true"><img src="images/scrapbook/pose-chin.webp" width="422" height="504" alt=""><img src="images/scrapbook/pose-relax.webp" width="500" height="429" alt=""></span>
   </header>
 
   <!-- To add a project: paste a card here and set its data-date (year-month-day).
        The script below sorts newest to oldest, keeps data-pinned cards first and makes a new page every 4 projects. -->
   <div class="carousel" id="carousel">
   <div class="projects" id="projects">
-    <article class="box card card--pinned" data-date="2026-12-03" data-pinned>
+    <article class="proj drop" data-date="2026-12-03" data-pinned>
       <span class="featured"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg>Featured</span>
-      <div class="card__pic">
-        <img src="images/case-studies/museum/stained-glass.jpg" width="1500" height="875" alt="">
-      </div>
-      <div class="card__body">
+      <figure class="proj__pic"><span class="tape" aria-hidden="true"></span><div class="ph"><img src="images/case-studies/museum/stained-glass.jpg" width="1500" height="875" alt=""></div><figcaption aria-hidden="true">Museum of Arts &amp; Heritage</figcaption></figure>
+      <div class="proj__body">
         <p class="kicker">Website Design &amp; Development</p>
         <h2><a href="museum-of-arts-and-heritage.html">Museum of Arts &amp; Heritage</a></h2>
         <p>A responsive one-page museum website, built around a stained-glass window that lights up from behind as you move across it.</p>
@@ -127,14 +134,11 @@
         <span class="card__more" aria-hidden="true">Read the case study
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
-      <i class="box__glint" aria-hidden="true"></i>
     </article>
 
-    <article class="box card" data-date="2026-12-13">
-      <div class="card__pic">
-        <img src="images/case-studies/vyntro/home.jpg" width="2880" height="2000" alt="" style="object-position: 50% 50%">
-      </div>
-      <div class="card__body">
+    <article class="proj drop" data-date="2026-12-13">
+      <figure class="proj__pic"><span class="tape" aria-hidden="true"></span><div class="ph"><img src="images/case-studies/vyntro/home.jpg" width="2880" height="2000" alt="" style="object-position: 50% 50%"></div><figcaption aria-hidden="true">VYNTRO</figcaption></figure>
+      <div class="proj__body">
         <p class="kicker">UX/UI Design &amp; Front-end</p>
         <h2><a href="vyntro-streetwear.html">VYNTRO</a></h2>
         <p>A concept streetwear store with a loud brand look, a full shopping flow and a thumb-friendly bottom menu on phones.</p>
@@ -144,14 +148,11 @@
         <span class="card__more" aria-hidden="true">Read the case study
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
-      <i class="box__glint" aria-hidden="true"></i>
     </article>
 
-    <article class="box card" data-date="2026-11-26">
-      <div class="card__pic">
-        <img src="images/case-studies/the-bare/banner.jpg" width="2120" height="520" alt="" style="object-position: 50% 70%">
-      </div>
-      <div class="card__body">
+    <article class="proj drop" data-date="2026-11-26">
+      <figure class="proj__pic"><span class="tape" aria-hidden="true"></span><div class="ph"><img src="images/case-studies/the-bare/banner.jpg" width="2120" height="520" alt="" style="object-position: 50% 70%"></div><figcaption aria-hidden="true">The Bare</figcaption></figure>
+      <div class="proj__body">
         <p class="kicker">UI/UX Design &amp; Front-end</p>
         <h2><a href="the-bare.html">The Bare</a></h2>
         <p>A one-frame skincare store with a full shopping journey, from a product carousel and filters to cart, checkout and confirmation.</p>
@@ -161,14 +162,11 @@
         <span class="card__more" aria-hidden="true">Read the case study
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
-      <i class="box__glint" aria-hidden="true"></i>
     </article>
 
-    <article class="box card" data-date="2026-11-24">
-      <div class="card__pic">
-        <img src="images/case-studies/aetheria/world-map.webp" width="1672" height="941" alt="" style="object-position: 50% 40%">
-      </div>
-      <div class="card__body">
+    <article class="proj drop" data-date="2026-11-24">
+      <figure class="proj__pic"><span class="tape" aria-hidden="true"></span><div class="ph"><img src="images/case-studies/aetheria/world-map.webp" width="1672" height="941" alt="" style="object-position: 50% 40%"></div><figcaption aria-hidden="true">Aetheria Online</figcaption></figure>
+      <div class="proj__body">
         <p class="kicker">UX/UI Design &amp; Front-end</p>
         <h2><a href="aetheria-online.html">Aetheria Online</a></h2>
         <p>The official website for a fantasy online RPG, with an animated starfield landing page, an interactive character showcase and a world map.</p>
@@ -178,14 +176,11 @@
         <span class="card__more" aria-hidden="true">Read the case study
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
-      <i class="box__glint" aria-hidden="true"></i>
     </article>
 
-    <article class="box card" data-date="2026-11-23">
-      <div class="card__pic">
-        <img src="images/case-studies/otaku/banner.jpg" width="1600" height="760" alt="" style="object-position: 50% 30%">
-      </div>
-      <div class="card__body">
+    <article class="proj drop" data-date="2026-11-23">
+      <figure class="proj__pic"><span class="tape" aria-hidden="true"></span><div class="ph"><img src="images/case-studies/otaku/banner.jpg" width="1600" height="760" alt="" style="object-position: 50% 30%"></div><figcaption aria-hidden="true">Otaku Central</figcaption></figure>
+      <div class="proj__body">
         <p class="kicker">UX/UI Design &amp; Front-end</p>
         <h2><a href="otaku-central.html">Otaku Central</a></h2>
         <p>A bold, responsive website for an anime and cosplay convention, with a video hero, a tabbed calendar of events and an interactive ticket picker.</p>
@@ -195,7 +190,6 @@
         <span class="card__more" aria-hidden="true">Read the case study
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
-      <i class="box__glint" aria-hidden="true"></i>
     </article>
   </div>
 
@@ -209,7 +203,7 @@
   </div>
 </main>
 
-<a class="back" href="landing-page.html" data-warp>Back to the landing page</a>   <!-- pinned top-left (css/site.css) -->
+<a class="back" href="landing-page.html">Back to the landing page</a>   <!-- pinned top-left (css/scrapbook.css) -->
 
 <!-- bottom menu: the same on every page (icons drawn here, no icon library needed) -->
 <nav class="menu" aria-label="Main">
@@ -238,7 +232,7 @@
     const list = document.getElementById('projects'), pager = document.getElementById('pager');
     const status = document.getElementById('pageStatus');
     const isPinned = (c) => c.hasAttribute('data-pinned') ? 1 : 0;
-    const cards = [...list.querySelectorAll('.card')]
+    const cards = [...list.querySelectorAll('.proj')]
       .sort((a, b) => isPinned(b) - isPinned(a) || (b.dataset.date || '').localeCompare(a.dataset.date || ''));
     cards.forEach((c) => list.append(c));
 

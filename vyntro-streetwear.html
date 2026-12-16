@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="page-transition.js?v=2"></script>   <!-- warp back to the landing page -->
 <title>VYNTRO · Case Study · Karl Albert del Rosario</title>
 <meta name="description" content="Case study: a concept streetwear store, designed in Figma and built in HTML, CSS and JavaScript, with a loud brand look and a thumb-friendly bottom menu on phones.">
 <!-- link previews (messages, LinkedIn, social posts) -->
@@ -15,17 +14,14 @@
 <meta property="og:image" content="https://kadelrosario.github.io/My-Portfolio/images/social-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Karl Albert del Rosario, UX/UI Designer, Web Designer and WordPress Developer in Calgary, beside the glowing ring from the portfolio's landing page">
+<meta property="og:image:alt" content="Karl Albert del Rosario, UX/UI Designer, Web Designer and WordPress Developer in Calgary">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Rajdhani:wght@500;600;700&family=Cutive+Mono&family=Danfo&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/marble-sky.css">   <!-- marble sky background, same as My Projects -->
-<link rel="stylesheet" href="css/cursor.css">
-<script src="js/cursor.js"></script>   <!-- custom cursors -->
-<script src="js/fog.js"></script>   <!-- fog between pages (menu clicks) -->
-<link rel="stylesheet" href="css/case-study.css">   <!-- shared case study layout -->
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bagel+Fat+One&family=Gaegu:wght@400;700&family=Patrick+Hand&family=Special+Elite&family=Cutive+Mono&family=Danfo&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/scrapbook.css?v=12">
+<script src="js/scrapbook.js?v=12"></script>
+<link rel="stylesheet" href="css/case-study.css?v=12">   <!-- shared case study layout -->
 <style>
   .goal { place-items: stretch; align-content: start; gap: 12px; padding: 26px; min-height: 0; }
   .danfo { font-family: 'Danfo', 'Cinzel', serif; line-height: 1; }
@@ -87,8 +83,9 @@
 
   <!-- 2. title -->
   <header class="head">
+    <img class="piece cs-piece cs-piece--head sway sway--slow" src="images/scrapbook/poppy.webp" alt="" aria-hidden="true">
     <p class="kicker" style="margin:0">UX/UI Design &amp; Front-end · Case Study</p>
-    <h1>VYNTRO</h1>
+    <h1 data-ransom>VYNTRO</h1>
     <p class="lead">A concept streetwear store, designed in Figma and built as a working website, with a loud brand look and a menu that stays close to the thumb.</p>
     <span class="head__line" aria-hidden="true"></span>
     <ul class="facts">
@@ -116,7 +113,6 @@
         <div class="box goal">
           <h3 class="label" style="margin:0">The goal</h3>
           <p class="prose">Keep the <b>loud brand look on every page</b>, while making the store <b>simple to use on a phone</b>.</p>
-          <i class="box__glint" aria-hidden="true"></i>
         </div>
       </div>
       <figure style="margin:0">
@@ -143,13 +139,11 @@
           <h3>Danfo</h3>
           <p class="danfo">VYNTRO</p>
           <p>For the name and big titles. Heavy and loud, so it is used sparingly.</p>
-          <i class="box__glint" aria-hidden="true"></i>
         </div>
         <div class="box">
           <h3>Cutive Mono</h3>
           <p class="mono">Tops, Bags, Shoes</p>
           <p>For everything else. A quiet typewriter face that balances the title.</p>
-          <i class="box__glint" aria-hidden="true"></i>
         </div>
       </div>
     </div>
@@ -197,7 +191,6 @@
           <div><dt>Cart</dt><dd>My Cart</dd></div>
           <div><dt>Person</dt><dd>Logged in: My Account<br>Logged out: Login and Register</dd></div>
         </dl>
-        <i class="box__glint" aria-hidden="true"></i>
       </div>
       <div>
         <h3 class="label">Small details</h3>
@@ -271,7 +264,6 @@
         <div class="box goal">
           <h3 class="label" style="margin:0">Demo account</h3>
           <dl class="demo"><div><dt>Username</dt><dd>vyntro_demo</dd></div><div><dt>Password</dt><dd>Streetwear2026</dd></div></dl>
-          <i class="box__glint" aria-hidden="true"></i>
         </div>
         <div class="demo-card">
           <p class="danfo">VYNTRO</p><span>Demo card</span>
@@ -284,6 +276,8 @@
 
   <!-- 11. see it live -->
   <section class="end reveal" aria-label="See it live">
+    <img class="piece cs-piece cs-piece--end sway" src="images/scrapbook/camera.webp" alt="" aria-hidden="true" loading="lazy">
+    <span class="pose cs-pose" aria-hidden="true"><img src="images/scrapbook/pose-peace.webp" width="500" height="493" alt=""><img src="images/scrapbook/pose-heart.webp" width="500" height="506" alt=""></span>
     <span class="head__line" aria-hidden="true"></span>
     <p class="kicker" style="margin:0">See it live</p>
     <div class="btns">
@@ -299,7 +293,7 @@
   <img alt="">
 </dialog>
 
-<a class="back" href="my-projects.html">Back to My Projects</a>   <!-- pinned top-left (css/site.css) -->
+<a class="back" href="my-projects.html">Back to My Projects</a>   <!-- pinned top-left (css/scrapbook.css) -->
 
 <!-- bottom menu: the same on every page (icons drawn here, no icon library needed) -->
 <nav class="menu" aria-label="Main">

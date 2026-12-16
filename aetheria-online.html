@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="page-transition.js?v=2"></script>   <!-- warp back to the landing page -->
 <title>Aetheria Online · Case Study · Karl Albert del Rosario</title>
 <meta name="description" content="Case study: UX/UI design and responsive front-end build for a fantasy online RPG website, with an animated starfield landing page, an interactive character showcase and a world map.">
 <!-- link previews (messages, LinkedIn, social posts) -->
@@ -15,17 +14,14 @@
 <meta property="og:image" content="https://kadelrosario.github.io/My-Portfolio/images/social-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Karl Albert del Rosario, UX/UI Designer, Web Designer and WordPress Developer in Calgary, beside the glowing ring from the portfolio's landing page">
+<meta property="og:image:alt" content="Karl Albert del Rosario, UX/UI Designer, Web Designer and WordPress Developer in Calgary">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Rajdhani:wght@500;600;700&family=Alegreya:wght@800&family=Noto+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/marble-sky.css">   <!-- marble sky background, same as My Projects -->
-<link rel="stylesheet" href="css/cursor.css">
-<script src="js/cursor.js"></script>   <!-- custom cursors -->
-<script src="js/fog.js"></script>   <!-- fog between pages (menu clicks) -->
-<link rel="stylesheet" href="css/case-study.css">   <!-- shared case study layout -->
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bagel+Fat+One&family=Gaegu:wght@400;700&family=Patrick+Hand&family=Special+Elite&family=Alegreya:wght@800&family=Noto+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/scrapbook.css?v=12">
+<script src="js/scrapbook.js?v=12"></script>
+<link rel="stylesheet" href="css/case-study.css?v=12">   <!-- shared case study layout -->
 </head>
 <body>
 
@@ -40,8 +36,9 @@
 
   <!-- 2. title -->
   <header class="head">
+    <img class="piece cs-piece cs-piece--head sway sway--slow" src="images/scrapbook/statue-dancer.webp" alt="" aria-hidden="true">
     <p class="kicker" style="margin:0">UX/UI Design &amp; Front-end · Case Study</p>
-    <h1>Aetheria Online</h1>
+    <h1 data-ransom>Aetheria Online</h1>
     <p class="lead">The official website for a fantasy online RPG: an animated starfield landing page, an interactive character showcase, a world map and a design that adapts to desktop, tablet and phone.</p>
     <span class="head__line" aria-hidden="true"></span>
     <ul class="facts">
@@ -81,7 +78,6 @@
           <li>Tell the <b>story of the world</b> through the map and lore.</li>
           <li>Work well on <b>desktop, tablet and phone</b>.</li>
         </ul>
-        <i class="box__glint" aria-hidden="true"></i>
       </div>
     </div>
     <h3 class="label" style="margin-top:34px">User flow</h3>
@@ -246,9 +242,9 @@
       <figure><div class="frame"><img class="zoom" src="images/case-studies/aetheria/tablet-world.jpg" width="768" height="1024" loading="lazy" alt="Tablet: world map"></div><figcaption>World map</figcaption></figure>
     </div>
     <div class="cards" style="margin:8px 0 40px">
-      <div class="box"><h3>Navigation</h3><p>The menu moves to a <b>sticky bar at the bottom</b>, within thumb reach. If the links don't fit, it scrolls sideways.</p><i class="box__glint" aria-hidden="true"></i></div>
-      <div class="box"><h3>Characters</h3><p><b>« » arrows</b> with a soft gold glow, plus swiping, step through all seven heroes. The character's own glowing star sits under the portrait.</p><i class="box__glint" aria-hidden="true"></i></div>
-      <div class="box"><h3>Layout</h3><p>The logo, account icon and Register move into a header. The landing buttons stack, and the map text gains ornate frame bars.</p><i class="box__glint" aria-hidden="true"></i></div>
+      <div class="box"><h3>Navigation</h3><p>The menu moves to a <b>sticky bar at the bottom</b>, within thumb reach. If the links don't fit, it scrolls sideways.</p></div>
+      <div class="box"><h3>Characters</h3><p><b>« » arrows</b> with a soft gold glow, plus swiping, step through all seven heroes. The character's own glowing star sits under the portrait.</p></div>
+      <div class="box"><h3>Layout</h3><p>The logo, account icon and Register move into a header. The landing buttons stack, and the map text gains ornate frame bars.</p></div>
     </div>
     <h3 class="label">Phone</h3>
     <div class="devices">
@@ -259,9 +255,9 @@
       <figure><div class="frame"><img class="zoom" src="images/case-studies/aetheria/phone-play.jpg" width="390" height="844" loading="lazy" alt="Phone: Play for Free"></div><figcaption>Play for Free</figcaption></figure>
     </div>
     <div class="cards" style="margin-top:8px">
-      <div class="box"><h3>Built for one hand</h3><p>Swipeable bottom menu, large tap targets and a full-screen Play for Free section.</p><i class="box__glint" aria-hidden="true"></i></div>
-      <div class="box"><h3>Readable</h3><p>Text sizes tuned for small screens, and wider frame bars that stay elegant at phone size.</p><i class="box__glint" aria-hidden="true"></i></div>
-      <div class="box"><h3>Same experience</h3><p>All the content, animations and glowing effects of the desktop version, rearranged for a narrow screen.</p><i class="box__glint" aria-hidden="true"></i></div>
+      <div class="box"><h3>Built for one hand</h3><p>Swipeable bottom menu, large tap targets and a full-screen Play for Free section.</p></div>
+      <div class="box"><h3>Readable</h3><p>Text sizes tuned for small screens, and wider frame bars that stay elegant at phone size.</p></div>
+      <div class="box"><h3>Same experience</h3><p>All the content, animations and glowing effects of the desktop version, rearranged for a narrow screen.</p></div>
     </div>
   </section>
 
@@ -287,7 +283,6 @@
         <p>Story text, descriptions and buttons.</p>
         <p class="sample" style="font-family:'Brush Script MT', 'Segoe Script', cursive; font-style:italic">The Aetheria</p>
         <p>A brush script for the world map title.</p>
-        <i class="box__glint" aria-hidden="true"></i>
       </div>
       <div class="box">
         <h3>Components</h3>
@@ -304,7 +299,6 @@
             <tr><td>600px and below</td><td>Phone: tuned text and frames, full-screen sections</td></tr>
           </tbody>
         </table>
-        <i class="box__glint" aria-hidden="true"></i>
       </div>
     </div>
   </section>
@@ -330,16 +324,18 @@
 └── assets/images/
     backgrounds · characters · logo · stars · ui</pre>
       <div class="cards">
-        <div class="box"><h3>Clean structure</h3><p>HTML, CSS and JavaScript live in separate files and folders, and character content lives in one data file, so it's easy to update.</p><i class="box__glint" aria-hidden="true"></i></div>
-        <div class="box"><h3>No frameworks</h3><p>Plain HTML, CSS and JavaScript: canvas animation for the sky, CSS animations for the glow, and scroll detection for the one-time fade-in.</p><i class="box__glint" aria-hidden="true"></i></div>
-        <div class="box"><h3>Responsive</h3><p>One set of pages adapts to desktop, tablet and phone using CSS breakpoints, with a dedicated stylesheet for smaller screens.</p><i class="box__glint" aria-hidden="true"></i></div>
-        <div class="box"><h3>Live online</h3><p>Hosted free on GitHub Pages. Version numbers on the files make sure visitors always get the latest design.</p><i class="box__glint" aria-hidden="true"></i></div>
+        <div class="box"><h3>Clean structure</h3><p>HTML, CSS and JavaScript live in separate files and folders, and character content lives in one data file, so it's easy to update.</p></div>
+        <div class="box"><h3>No frameworks</h3><p>Plain HTML, CSS and JavaScript: canvas animation for the sky, CSS animations for the glow, and scroll detection for the one-time fade-in.</p></div>
+        <div class="box"><h3>Responsive</h3><p>One set of pages adapts to desktop, tablet and phone using CSS breakpoints, with a dedicated stylesheet for smaller screens.</p></div>
+        <div class="box"><h3>Live online</h3><p>Hosted free on GitHub Pages. Version numbers on the files make sure visitors always get the latest design.</p></div>
       </div>
     </div>
   </section>
 
   <!-- 12. see it live -->
   <section class="end reveal" aria-label="See it live">
+    <img class="piece cs-piece cs-piece--end sway" src="images/scrapbook/flower-pressed.webp" alt="" aria-hidden="true" loading="lazy">
+    <span class="pose cs-pose" aria-hidden="true"><img src="images/scrapbook/pose-peace.webp" width="500" height="493" alt=""><img src="images/scrapbook/pose-heart.webp" width="500" height="506" alt=""></span>
     <span class="head__line" aria-hidden="true"></span>
     <p class="kicker" style="margin:0">See it live</p>
     <div class="btns">
@@ -355,7 +351,7 @@
   <img alt="">
 </dialog>
 
-<a class="back" href="my-projects.html">Back to My Projects</a>   <!-- pinned top-left (css/site.css) -->
+<a class="back" href="my-projects.html">Back to My Projects</a>   <!-- pinned top-left (css/scrapbook.css) -->
 
 <!-- bottom menu: the same on every page (icons drawn here, no icon library needed) -->
 <nav class="menu" aria-label="Main">

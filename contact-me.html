@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-menu="light">   <!-- light menu on this page (css/site.css) -->
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="page-transition.js?v=2"></script>   <!-- warp back to the landing page -->
 <title>Contact Me · Karl Albert del Rosario</title>
 <meta name="description" content="Get in touch with Karl Albert del Rosario, a Calgary-based UX/UI designer open to UX/UI roles and freelance website projects.">
 <!-- link previews (messages, LinkedIn, social posts) -->
@@ -15,179 +14,89 @@
 <meta property="og:image" content="https://kadelrosario.github.io/My-Portfolio/images/social-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Karl Albert del Rosario, UX/UI Designer, Web Designer and WordPress Developer in Calgary, beside the glowing ring from the portfolio's landing page">
+<meta property="og:image:alt" content="Karl Albert del Rosario, UX/UI Designer, Web Designer and WordPress Developer in Calgary">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/cursor.css">
-<script src="js/cursor.js"></script>   <!-- custom cursors -->
-<script src="js/fog.js"></script>   <!-- fog between pages (menu clicks) -->
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bagel+Fat+One&family=Gaegu:wght@400;700&family=Patrick+Hand&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/scrapbook.css?v=12">
+<script src="js/scrapbook.js?v=12"></script>
 <style>
-  /* ===== Contact Me: night sky, porcelain form card, icy-blue light (matches About Me) ===== */
-  :root {
-    --ice: #5cc8ff; --ice-hi: #c8eeff; --ice-deep: #1f8fd6; --ice-soft: rgba(92,200,255,.35);
-    --on-dark: #ecebf1; --on-dark-soft: #b5b0c2; --porcelain: #f1f0f3;
-  }
-  body { color: var(--on-dark); }   /* background: css/nebula-sky.css */
-  body::before {
-    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: -1;
-    background: radial-gradient(60% 45% at 78% 8%, rgba(92,200,255,.10), transparent 70%),
-                radial-gradient(50% 40% at 8% 60%, rgba(92,200,255,.05), transparent 70%);
-  }
-  main { gap: clamp(60px, 9vh, 100px); }
+  /* ===== Contact Me: a letter, an envelope and a few sticky notes ===== */
+  /* 1. heading */
+  .head { position: relative; display: grid; justify-items: center; text-align: center; }
+  .head h1 { margin: 0; font-size: clamp(32px, 5.6vw, 66px); }
+  .head__lead { margin: 24px 0 0; max-width: 56ch; font-family: var(--hand); font-size: clamp(20px, 2vw, 25px); line-height: 1.4; }
+  .status { display: inline-flex; align-items: center; gap: 10px; margin: 22px 0 0; padding: 8px 18px 6px; rotate: -1.5deg;
+    font-family: var(--type); font-size: 15px; letter-spacing: .04em; background: #f7e7a6; box-shadow: 3px 4px 0 rgba(31,28,26,.15); }
+  .status i { flex: none; width: 11px; height: 11px; border-radius: 50%; background: #5fae6e; border: 1.5px solid var(--ink); animation: pulse 2.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .4; scale: .8; } }
+  .head .burst { position: absolute; width: 70px; height: 70px; left: clamp(0px, 6vw, 90px); top: -10px; color: var(--marker); }
+  .head .heart { position: absolute; width: 40px; height: 40px; right: clamp(0px, 8vw, 110px); top: 40px; color: var(--pink); }
 
-  /* menu: icy trim on this page */
-  [data-menu="light"] .menu {
-    border-color: var(--ice);
-    box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(92,200,255,.55), 0 0 14px rgba(92,200,255,.45), 0 12px 30px rgba(0,0,0,.45);
-  }
-  [data-menu="light"] .menu a:hover, [data-menu="light"] .menu a:focus-visible { color: var(--ice-deep); background: rgba(92,200,255,.14); }
-  [data-menu="light"] .menu a[aria-current="page"] { color: var(--ice-deep); background: rgba(92,200,255,.2); box-shadow: inset 0 0 0 1px rgba(63,184,255,.7); }
-
-  .kicker { margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--ice); }
-  .section-title {
-    margin: 0 0 28px; font-family: 'Cinzel', Georgia, serif; font-weight: 700;
-    font-size: clamp(24px, 2.8vw, 34px); letter-spacing: .06em; color: var(--on-dark);
-    display: flex; align-items: center; gap: 18px;
-  }
-  .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--ice-soft), transparent); }
-
-  /* ---- 1. heading ---- */
-  .head { text-align: center; padding-top: 10px; display: grid; justify-items: center; }
-  .head h1 {
-    margin: 0; font-family: 'Cinzel', Georgia, serif; font-weight: 700; line-height: 1.1;
-    font-size: clamp(34px, 5.6vw, 68px); letter-spacing: .05em; color: var(--on-dark);
-    text-shadow: 0 0 30px rgba(92,200,255,.3);
-  }
-  .head h1 span { color: var(--ice-hi); }
-  .head__line { display: block; width: min(320px, 60%); height: 1px; margin: 20px auto 0;
-    background: linear-gradient(90deg, transparent, var(--ice), transparent); box-shadow: 0 0 10px rgba(92,200,255,.6); }
-  .head__lead { margin: 22px 0 0; max-width: 62ch; font-size: clamp(16px, 1.45vw, 19px); line-height: 1.75; color: var(--on-dark-soft); }
-  .status { display: inline-flex; align-items: center; gap: 10px; margin: 22px 0 0; padding: 8px 18px; border-radius: 999px;
-    font-size: 15px; font-weight: 700; letter-spacing: .06em; color: var(--ice-hi); border: 1px solid var(--ice-soft); background: rgba(92,200,255,.08); }
-  .status i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #6dffb0; box-shadow: 0 0 10px #6dffb0; animation: pulse 2.2s ease-in-out infinite; }
-  @keyframes pulse { 50% { opacity: .4; transform: scale(.8); } }
-
-  /* ---- 2. form + ways to reach me ---- */
-  .connect { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
-
-  .form-card {
-    position: relative; padding: clamp(22px, 3.5vw, 40px); border-radius: 12px; background: var(--porcelain); color: var(--ink);
-    border: 1px solid rgba(92,200,255,.5); border-top: 4px solid var(--ice);
-    box-shadow: 0 0 30px rgba(92,200,255,.18), 0 18px 40px rgba(0,0,0,.35);
-  }
-  .form-card h2 { margin: 0 0 6px; font-family: 'Cinzel', Georgia, serif; font-size: clamp(22px, 2.4vw, 30px); letter-spacing: .04em; color: var(--ink); }
-  .form-card > p { margin: 0 0 24px; font-size: 16px; line-height: 1.6; color: var(--ink-soft); }
-  .form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
-  .field { display: grid; gap: 7px; }
-  .field--full { grid-column: 1 / -1; }
-  .field > label, .field legend { font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
-  .field input:not([type=radio]), .field textarea {
-    width: 100%; padding: 13px 15px; border-radius: 8px; font: inherit; font-size: 17px; font-weight: 500; color: var(--ink);
-    background: #fff; border: 1px solid #cfcbd8; transition: border-color .25s, box-shadow .25s;
-  }
-  .field textarea { min-height: 160px; resize: vertical; line-height: 1.55; }
-  .field input:focus, .field textarea:focus { outline: none; border-color: var(--ice-deep); box-shadow: 0 0 0 3px rgba(92,200,255,.35); }
-  .field input:user-invalid, .field textarea:user-invalid { border-color: #d0566b; }
-  fieldset.field { margin: 0; padding: 0; border: 0; min-width: 0; }
-  .field legend { padding: 0; margin-bottom: 7px; }
-  .topics { display: flex; flex-wrap: wrap; gap: 8px; }
-  .topics input { position: absolute; opacity: 0; pointer-events: none; }
-  .topics label {
-    padding: 8px 16px; border-radius: 999px; font-size: 15px; font-weight: 700; letter-spacing: .03em;
-    color: var(--ink); background: #fff; border: 1px solid #cfcbd8; transition: all .25s ease;
-  }
-  .topics label:hover { border-color: var(--ice-deep); }
-  .topics input:checked + label { color: #0d2a40; background: linear-gradient(180deg, #e2f6ff, #9fdcfb); border-color: var(--ice-deep); box-shadow: 0 0 12px rgba(92,200,255,.45); }
-  .topics input:focus-visible + label { outline: 2px solid var(--ice-deep); outline-offset: 2px; }
-  .form__foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 4px; }
-  .form__note { margin: 0; flex: 1 1 220px; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
-  .form__done { grid-column: 1 / -1; margin: 0; padding: 14px 16px; border-radius: 8px; font-size: 15px; line-height: 1.55;
-    color: #0d3a57; background: #e3f5ff; border: 1px solid #9fdcfb; }
-  .form__done { font-size: 17px; font-weight: 600; }
-  .form__note a { color: var(--ice-deep); font-weight: 700; }
-  .form[hidden] { display: none; }
-  .honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-  .btn:disabled { opacity: .7; cursor: progress; transform: none; }
-
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px; padding: 13px 28px; border-radius: 999px;
-    font: inherit; font-size: 17px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
-    color: #0d2a40; background: linear-gradient(180deg, #e2f6ff, #8fd6fb); border: 1px solid var(--ice-deep);
-    box-shadow: 0 0 18px rgba(92,200,255,.45); transition: box-shadow .3s ease, transform .3s ease;
-  }
-  .btn svg { width: 18px; height: 18px; transition: transform .3s ease; }
-  .btn:hover, .btn:focus-visible { box-shadow: 0 0 34px rgba(130,220,255,.8); transform: translateY(-2px); outline: none; }
-  .btn:hover svg, .btn:focus-visible svg { transform: translate(3px, -3px); }
-
-  /* email card */
-  .mail-card .mail-card__addr { display: block; width: fit-content; max-width: 100%; margin: 0 0 22px; user-select: all; cursor: text; font-size: clamp(20px, 2.6vw, 30px); font-weight: 700; letter-spacing: .02em;
-    color: var(--ice-deep); text-decoration: none; overflow-wrap: anywhere; border-bottom: 2px solid rgba(31,143,214,.35); transition: border-color .25s, color .25s; }
-  .mail-card__addr:hover, .mail-card__addr:focus-visible { color: #136aa3; border-color: var(--ice-deep); outline: none; }
+  /* 2. the letter (email) beside the ways to reach me */
+  .connect { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(30px, 4vw, 56px); align-items: start; }
+  .letter { position: relative; padding: clamp(26px, 4vw, 46px); background: #fdfbf5; rotate: -.6deg;
+    box-shadow: 0 1px 2px rgba(0,0,0,.08), 7px 9px 0 rgba(31,28,26,.1); }
+  .letter::after { content: ''; position: absolute; right: 18px; top: 18px; width: 64px; height: 76px;   /* a stamp */
+    background: radial-gradient(circle at 50% 42%, var(--pink) 0 12px, transparent 13px), linear-gradient(#f3d2a1, #f3d2a1) content-box, #fff;
+    padding: 5px; -webkit-mask: radial-gradient(circle 3.5px, transparent 97%, #000) -4px -4px / 9px 9px; mask: radial-gradient(circle 3.5px, transparent 97%, #000) -4px -4px / 9px 9px;
+    rotate: 8deg; filter: drop-shadow(1px 1px 0 rgba(0,0,0,.2)); }
+  .letter .poppy { position: absolute; left: -46px; bottom: -40px; width: clamp(80px, 9vw, 120px); z-index: 2; }
+  .letter h2 { margin: 0 0 8px; padding-right: 80px; font-family: var(--bubble); font-weight: 400; font-size: clamp(26px, 3vw, 38px); }
+  .letter > p { margin: 0 0 22px; padding-right: 60px; font-size: 19px; line-height: 1.5; color: var(--ink-soft); }
+  .letter .mail-card__addr { display: block; padding-right: 0; color: var(--ink); width: fit-content; max-width: 100%; margin: 0 0 22px; user-select: all; cursor: text;
+    font-family: var(--hand); font-weight: 700; font-size: clamp(24px, 3vw, 36px); line-height: 1.2; overflow-wrap: anywhere; }
+  .mail-card__addr span { background: linear-gradient(transparent 58%, rgba(242,181,68,.7) 58% 92%, transparent 92%); }
   .mail-card__btns { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn--line { color: var(--ice-deep); background: #fff; box-shadow: none; }
-  .btn--line:hover, .btn--line:focus-visible { box-shadow: 0 0 22px rgba(92,200,255,.5); }
-  .mail-card .mail-card__copied { min-height: 1.4em; margin: 10px 0 0; font-size: 14px; font-weight: 700; color: var(--ice-deep); }
-  .mail-card__tips { margin-top: 18px; padding-top: 20px; border-top: 1px solid #d9d5e0; }
-  .mail-card__tips h3 { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+  .btn svg { width: 18px; height: 18px; }
+  .letter .mail-card__copied { padding-right: 0; min-height: 1.4em; margin: 12px 0 0; font-family: var(--hand); font-weight: 700; font-size: 20px; color: var(--marker); }
+  .mail-card__tips { margin-top: 16px; padding-top: 20px; border-top: 2px dashed rgba(31,28,26,.35); }
+  .mail-card__tips h3 { margin: 0 0 10px; font-family: var(--type); font-weight: 400; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--marker); }
   .mail-card__tips ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-  .mail-card__tips li { display: flex; gap: 10px; align-items: baseline; font-size: 16px; line-height: 1.5; color: var(--ink-soft); }
-  .mail-card__tips li::before { content: '◆'; font-size: 10px; color: var(--ice-deep); transform: translateY(-2px); }
+  .mail-card__tips li { display: flex; gap: 10px; align-items: baseline; font-family: var(--hand); font-size: 21px; line-height: 1.3; }
+  .mail-card__tips li::before { content: '\2713'; font-weight: 700; color: var(--marker); }
 
-  /* ways to reach me: glassy rows on the night sky */
-  .ways { display: grid; gap: 14px; }
-  .way {
-    position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 16px;
-    padding: 18px 20px; border-radius: 12px; color: var(--on-dark); text-decoration: none;
-    background: rgba(18,24,48,.72); border: 1px solid var(--ice-soft);
-    transition: border-color .3s, box-shadow .3s, transform .3s;
-  }
-  a.way:hover, a.way:focus-visible { border-color: var(--ice); box-shadow: 0 0 24px rgba(92,200,255,.35); transform: translateY(-2px); outline: none; }
-  .way__icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%;
-    border: 1px solid var(--ice); background: rgba(92,200,255,.1); box-shadow: 0 0 14px rgba(92,200,255,.3); color: var(--ice-hi); }
+  .ways { position: relative; display: grid; gap: 18px; }
+  .way { position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 14px;
+    padding: 18px 18px 16px; color: var(--ink); text-decoration: none; background: var(--note, #f7e7a6);
+    box-shadow: 3px 5px 0 rgba(31,28,26,.13); rotate: var(--r, -1deg); transition: rotate .3s cubic-bezier(.3,1.5,.5,1), translate .3s ease; }
+  .way:nth-child(2) { --note: #cfe0ee; --r: 1.2deg; } .way:nth-child(3) { --note: #f6d0cf; --r: -.6deg; } .way:nth-child(4) { --note: #dfe8c8; --r: 1deg; }
+  a.way:hover, a.way:focus-visible { rotate: 0deg; translate: 0 -3px; outline: none; }
+  a.way:focus-visible { outline: 2px dashed var(--ink); outline-offset: 4px; }
+  .way__icon { width: 46px; height: 46px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: var(--wobbly); background: #fffdf7; }
   .way__icon svg { width: 21px; height: 21px; }
-  .way__text { min-width: 0; color: inherit; text-decoration: none; }
-  .way__text span { display: block; font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--ice); }
-  .way__text b { display: block; margin-top: 2px; font-size: 17px; font-weight: 700; letter-spacing: .02em; overflow-wrap: anywhere; }
-  a.way__text:hover b, a.way__text:focus-visible b { color: var(--ice-hi); text-decoration: underline; text-underline-offset: 4px; }
-  a.way__text:focus-visible { outline: none; }
-  .way__go { width: 18px; height: 18px; color: var(--ice); opacity: .7; transition: transform .3s, opacity .3s; }
-  a.way:hover .way__go, a.way:focus-visible .way__go { transform: translate(3px, -3px); opacity: 1; }
-  .copy { padding: 7px 13px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-    color: var(--ice-hi); background: rgba(92,200,255,.1); border: 1px solid var(--ice-soft); transition: all .25s; }
-  .copy:hover, .copy:focus-visible { border-color: var(--ice); background: rgba(92,200,255,.2); outline: none; }
-  .copy.done { color: #0d2a40; background: #9fdcfb; border-color: var(--ice-hi); }
+  .way__text span { display: block; font-family: var(--type); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--marker); }
+  .way__text b { display: block; margin-top: 2px; font-family: var(--hand); font-size: 22px; font-weight: 700; overflow-wrap: anywhere; }
+  .way__go { width: 20px; height: 20px; transition: translate .3s; }
+  a.way:hover .way__go, a.way:focus-visible .way__go { translate: 3px -3px; }
+  .ways .pose { justify-self: center; width: clamp(140px, 16vw, 200px); margin-top: 6px; }
 
-  /* ---- 3. what happens next ---- */
-  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
-  .steps li { position: relative; padding: 26px 24px 24px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.035); counter-increment: step; }
-  .steps li::before { content: '0' counter(step); display: block; margin-bottom: 10px; font-family: 'Cinzel', Georgia, serif; font-size: 30px; font-weight: 700;
-    color: var(--ice-hi); text-shadow: 0 0 16px rgba(92,200,255,.6); }
-  .steps h3 { margin: 0 0 8px; font-size: 20px; font-weight: 700; letter-spacing: .03em; color: var(--on-dark); }
-  .steps p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--on-dark-soft); }
+  /* 3. what happens next: three numbered steps on torn paper */
+  .next h2 { margin: 0 0 28px; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 34px); margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  .steps li { position: relative; padding: 30px 24px 26px; counter-increment: step; }
+  .steps li::before { content: counter(step); position: absolute; top: -20px; left: 18px; width: 44px; height: 44px; display: grid; place-items: center;
+    font-family: var(--bubble); font-size: 24px; background: var(--mustard); border: 2.5px solid var(--ink); border-radius: 50%; box-shadow: 2px 2px 0 var(--ink); }
+  .steps li:nth-child(2)::before { background: #a7c7e0; } .steps li:nth-child(3)::before { background: var(--pink); }
+  .steps h3 { margin: 6px 0 8px; font-family: var(--bubble); font-weight: 400; font-size: 22px; }
+  .steps p { margin: 0; font-size: 18px; line-height: 1.55; color: var(--ink-soft); }
+  .steps .doodle.arrow { position: absolute; right: -36px; top: 40%; width: 44px; height: 30px; z-index: 2; }
 
-  /* sections rise in as you scroll */
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-  .reveal.in { opacity: 1; transform: none; }
-
-  @media (max-width: 960px) { .connect { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 760px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 960px) { .connect { grid-template-columns: minmax(0, 1fr); } .ways .pose { display: none; } }
+  @media (max-width: 760px) { .steps { grid-template-columns: minmax(0, 1fr); gap: 36px; } .steps .doodle.arrow { display: none; } }
   @media (max-width: 560px) {
-    .form { grid-template-columns: minmax(0, 1fr); }
+    .letter { rotate: 0deg; }
+    .letter::after { width: 48px; height: 58px; right: 12px; top: 12px; }
+    .letter h2 { padding-right: 56px; } .letter > p { padding-right: 0; }
     .way { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; padding: 16px; }
     .way__icon { width: 40px; height: 40px; }
-    .btn { width: 100%; justify-content: center; }
-    .status { font-size: 14px; }
+    .mail-card__btns .btn { width: 100%; justify-content: center; }
+    .head .burst, .head .heart { display: none; }
+    .letter .poppy { left: auto; right: -8px; bottom: -36px; width: 70px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1; transform: none; transition: none; }
-    .status i { animation: none; }
-    .btn, .btn svg, .way, .way__go { transition: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { .status i { animation: none; } .way, .way__go { transition: none; } }
 </style>
-<link rel="stylesheet" href="css/nebula-sky.css">   <!-- nebula sky background -->
 </head>
 <body>
 
@@ -195,20 +104,23 @@
   <!-- 1. heading -->
   <section class="head" aria-labelledby="contact-title">
     <p class="kicker">Contact Me</p>
-    <h1 id="contact-title">Let's build something <span>great</span></h1>
-    <span class="head__line" aria-hidden="true"></span>
+    <i class="doodle burst twinkle" data-d="burst"></i>
+    <i class="doodle heart twinkle" data-d="heart"></i>
+    <h1 id="contact-title" data-ransom>Let's build something great</h1>
     <p class="head__lead">Hiring for your team, planning a new website, or need a hand with the one you have? Tell me a little about it and I'll get back to you.</p>
     <p class="status"><i aria-hidden="true"></i>Open to UX/UI roles and freelance projects</p>
   </section>
 
   <!-- 2. email + ways to reach me -->
   <section class="connect reveal" aria-label="Get in touch">
-    <div class="form-card mail-card">
+    <div class="letter mail-card drop" style="--drop-r:-.6deg">
+      <span class="tape tape--tl" aria-hidden="true"></span>
+      <img class="piece poppy sway" src="images/scrapbook/poppy.webp" alt="" aria-hidden="true">
       <h2>Email me</h2>
       <p>The quickest way to reach me. Send a note about the role or the project and I'll get back to you.</p>
-      <p class="mail-card__addr">karl_albert25@yahoo.com</p>
+      <p class="mail-card__addr"><span>karl_albert25@yahoo.com</span></p>
       <div class="mail-card__btns">
-        <button class="btn" type="button" id="copyEmail" data-email="karl_albert25@yahoo.com">Copy address <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button>
+        <button class="btn btn--ink" type="button" id="copyEmail" data-email="karl_albert25@yahoo.com">Copy address <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button>
       </div>
       <p class="mail-card__copied" id="copied" role="status"></p>
       <div class="mail-card__tips">
@@ -240,21 +152,22 @@
         <span class="way__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></span>
         <div class="way__text"><span>Languages</span><b>English · Tagalog</b></div>
       </div>
+      <span class="pose" aria-hidden="true"><img src="images/scrapbook/pose-heart.webp" width="500" height="506" alt=""><img src="images/scrapbook/pose-peace.webp" width="500" height="493" alt=""></span>
     </div>
   </section>
 
   <!-- 3. what happens next -->
-  <section class="reveal" aria-labelledby="next-title">
-    <h2 class="section-title" id="next-title">What Happens Next</h2>
+  <section class="next navy-band reveal" aria-labelledby="next-title">
+    <h2 id="next-title" data-boxed>What Happens Next</h2>
     <ol class="steps">
-      <li><h3>You reach out</h3><p>Email me about the role or the project: your goals, your timeline, anything that helps me understand what you need.</p></li>
-      <li><h3>We talk it through</h3><p>I reply to set up a quick chat, so we can go over the details, who the site is for and what success looks like.</p></li>
-      <li><h3>I design and build</h3><p>From the first wireframes in Figma to the live site, with you seeing the work at every step along the way.</p></li>
+      <li class="sketch card drop"><i class="doodle arrow" data-d="arrow"></i><h3>You reach out</h3><p>Email me about the role or the project: your goals, your timeline, anything that helps me understand what you need.</p></li>
+      <li class="sketch card drop" style="--dl:.12s"><i class="doodle arrow" data-d="arrow"></i><h3>We talk it through</h3><p>I reply to set up a quick chat, so we can go over the details, who the site is for and what success looks like.</p></li>
+      <li class="sketch card drop" style="--dl:.24s"><h3>I design and build</h3><p>From the first wireframes in Figma to the live site, with you seeing the work at every step along the way.</p></li>
     </ol>
   </section>
 </main>
 
-<a class="back" href="landing-page.html" data-warp>Back to the landing page</a>   <!-- pinned top-left (css/site.css) -->
+<a class="back" href="landing-page.html">Back to the landing page</a>   <!-- pinned top-left (css/scrapbook.css) -->
 
 <!-- bottom menu: the same on every page (icons drawn here, no icon library needed) -->
 <nav class="menu" aria-label="Main">
@@ -298,17 +211,6 @@
     });
   })();
 
-  // sections rise in as they scroll into view
-  (() => {
-    const els = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      els.forEach((el) => el.classList.add('in')); return;
-    }
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
-    els.forEach((el) => io.observe(el));
-  })();
 </script>
 </body>
 </html>

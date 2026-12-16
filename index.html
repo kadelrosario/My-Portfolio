@@ -14,259 +14,205 @@
 <meta property="og:image" content="https://kadelrosario.github.io/My-Portfolio/images/social-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Karl Albert del Rosario, UX/UI Designer, Web Designer and WordPress Developer in Calgary, beside the glowing ring from the portfolio's landing page">
+<meta property="og:image:alt" content="Karl Albert del Rosario, UX/UI Designer, Web Designer and WordPress Developer in Calgary">
 <meta name="twitter:card" content="summary_large_image">
-<!-- warp transitions (shared with the landing page): keep this in the <head>.
-     Links with data-warp (like "Back to the landing page" below) play the warp. -->
-<script src="page-transition.js?v=2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/marble-sky.css">   <!-- marble sky background -->
-<link rel="stylesheet" href="css/cursor.css">
-<script src="js/cursor.js"></script>   <!-- custom cursors -->
-<script src="js/fog.js"></script>   <!-- fog between pages (menu clicks) -->
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bagel+Fat+One&family=Gaegu:wght@400;700&family=Patrick+Hand&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/scrapbook.css?v=12">
+<script src="js/scrapbook.js?v=12"></script>
 <style>
-  /* ===== Homepage: porcelain page with gold light (the About Me layout, in the homepage's colours) ===== */
-  :root { --gold-soft: rgba(184,138,46,.35); }
-  body::before {
-    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: -1;
-    background: radial-gradient(60% 45% at 78% 8%, rgba(227,189,98,.14), transparent 70%),
-                radial-gradient(50% 40% at 8% 60%, rgba(227,189,98,.07), transparent 70%);
-  }
-  main { gap: clamp(70px, 10vh, 110px); }
+  /* ===== Home: a journal page about me, then what I do and two featured projects ===== */
 
-  .kicker { margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
-  .section-title {
-    margin: 0 0 28px; font-family: 'Cinzel', Georgia, serif; font-weight: 700;
-    font-size: clamp(24px, 2.8vw, 34px); letter-spacing: .06em; color: var(--ink);
-    display: flex; align-items: center; gap: 18px;
-  }
-  .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold-soft), transparent); }
-  strong { color: var(--gold-lo); font-weight: 700; }
-
-  /* 1. intro: "Hello my name is ALBERT, and I am a ..." with a role that changes through a puff of gold smoke
-        (the landing page's ring intro, restyled for the porcelain homepage) */
-  .intro {
-    position: relative; display: grid; grid-template-columns: minmax(0, 1fr);   /* one column, never wider than the page */
-    justify-items: center; text-align: center;
-    padding: clamp(0px, 2vh, 24px) 0 0;   /* no bottom padding: the welcome section sets the gap below */
-    animation: introIn 1.2s .2s cubic-bezier(.2,.7,.2,1) both;
-  }
-  @keyframes introIn { from { opacity: 0; filter: blur(6px); } }
-  .intro > p { position: relative; z-index: 1; margin: 0; }
-  .intro__hello { font-size: clamp(18px, 2vw, 24px); font-weight: 600; letter-spacing: .12em; color: var(--ink-soft); }
-  .intro__name {
-    margin-top: 6px !important; font-family: 'Cinzel', Georgia, serif; font-weight: 700;
-    font-size: clamp(40px, 6vw, 72px); letter-spacing: .22em; padding-left: .22em; line-height: 1.1;
-    background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, var(--gold-lo));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 0 14px rgba(227,189,98,.4));
-  }
-  .intro__iam {
-    justify-self: start; width: min(100%, 760px); margin: clamp(26px, 4vh, 40px) auto 0 !important; text-align: left;
-    font-size: clamp(16px, 1.7vw, 20px); font-weight: 600; letter-spacing: .12em; color: var(--gold);
-  }
-  .intro__role {
-    width: min(100%, 1200px); min-height: 1.2em; margin-top: clamp(24px, 3.5vh, 36px) !important;
-    font-family: 'Cinzel', Georgia, serif; font-weight: 700; line-height: 1.05;
-    font-size: clamp(36px, 6.4vw, 96px); letter-spacing: .05em; color: var(--ink);
-    text-shadow: 0 0 18px rgba(227,189,98,.55), 0 0 40px rgba(227,189,98,.25);
-  }
-  /* the role word dissolves into smoke, then the next one condenses out of it */
-  .role-word { display: inline-block; white-space: nowrap; transition: opacity .7s ease, filter .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
-  .role-word.out { opacity: 0; filter: blur(10px); transform: translateY(-10px) scale(1.08); transition-duration: .4s, .4s, .6s; }
-  .role-word.pre { transition: none; opacity: 0; filter: blur(12px); transform: translateY(8px) scale(.97); }
-  .role-article { display: inline-block; transition: opacity .4s ease; }
+  /* 1. hero: "Hello my name is ALBERT", my portrait in a doodle frame, and the role that keeps changing */
+  .hero { position: relative; display: grid; gap: clamp(26px, 4vh, 40px); }
+  .hero__top { display: flex; justify-content: center; align-items: flex-end; gap: 8px; }
+  .hero__hello { margin: 0; font-family: var(--hand); font-weight: 700; font-size: clamp(24px, 3vw, 34px); rotate: -3deg; }
+  .hero__top .burst { width: clamp(44px, 6vw, 70px); height: clamp(44px, 6vw, 70px); }
+  .hero__name { font-size: clamp(38px, 12vw, 150px); }
+  .hero__name-wrap { display: flex; justify-content: center; align-items: center; gap: clamp(4px, 1vw, 12px); margin-top: -10px; }
+  .hero__name-wrap .sp1 { align-self: flex-start; width: clamp(30px, 4.4vw, 54px); height: clamp(30px, 4.4vw, 54px); }
+  .hero__name-wrap .sp2 { align-self: flex-end; width: clamp(20px, 2.8vw, 34px); height: clamp(20px, 2.8vw, 34px); }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr); gap: clamp(26px, 5vw, 64px); align-items: center; }
+  .frame { position: relative; margin: 9px; padding: 16px 16px 0; aspect-ratio: 4 / 4.4; display: grid; align-items: end; overflow: visible; }
+  .frame .pose { overflow: hidden; }
+  .frame__note { position: absolute; right: -24px; bottom: -22px; z-index: 2; padding: 4px 12px 2px; font-family: var(--hand); font-weight: 700; font-size: 18px; background: #f7e7a6; rotate: 6deg; box-shadow: 2px 2px 0 rgba(31,28,26,.2); }
+  .hero__iam { margin: 0; font-family: var(--hand); font-weight: 700; font-size: clamp(22px, 2.6vw, 30px); }
+  .hero__role { position: relative; margin: 10px 0 0; min-height: 1.3em; font-family: var(--bubble); font-size: clamp(34px, 6vw, 78px); line-height: 1.2; }
+  .role-word { display: inline-block; white-space: nowrap; transform-origin: 30% 100%; transition: opacity .35s ease, transform .55s cubic-bezier(.3,1.5,.5,1); }
+  .role-word.out { opacity: 0; transform: translateY(24px) rotate(9deg); transition: opacity .3s ease, transform .35s cubic-bezier(.6,0,.9,.5); }   /* tears off and falls */
+  .role-word.pre { transition: none; opacity: 0; transform: scale(1.35) rotate(-6deg); }                                                          /* slaps on, like a sticker */
+  .role-article { display: inline-block; transition: opacity .3s ease; }
   .role-article.out { opacity: 0; }
-  .role-smoke {   /* gold smoke canvas around the role word */
-    position: absolute; z-index: 0; left: 50%; bottom: -40px; transform: translateX(-50%);
-    width: min(100%, 1000px); height: 70%; pointer-events: none;
-    -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent);
-            mask-image: radial-gradient(closest-side, #000 70%, transparent);
-  }
+  .hero__role .squiggle { position: absolute; left: 0; bottom: -18px; width: min(420px, 90%); height: 22px; }
+  .hero__flowers { position: absolute; right: calc(8px - var(--gutter)); top: -30px; width: clamp(110px, 14vw, 190px); }
 
-  /* 3. what I do: a services list; each row opens on hover (or click / tap) */
-  .services { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid rgba(184,138,46,.35); }
-  .svc { position: relative; border-top: 1px solid rgba(184,138,46,.35); }
-  .svc::before {                                 /* a gold line sweeps in along the top of the open row */
-    content: ''; position: absolute; left: 0; top: -1px; height: 1px; width: 0;
-    background: linear-gradient(90deg, var(--gold-hi), var(--gold)); transition: width .6s cubic-bezier(.2,.7,.2,1);
+  /* 2. welcome: the lead, a "note:", buttons, four sticky notes and a strip of tape with my tools */
+  .welcome { position: relative; display: grid; gap: 26px; justify-items: center; text-align: center; }
+  .welcome__lead { margin: 0; max-width: 24ch; font-family: var(--bubble); font-weight: 400; font-size: clamp(28px, 4vw, 50px); line-height: 1.25; }
+  .note { position: relative; max-width: 760px; padding: clamp(22px, 3vw, 34px) clamp(20px, 3.4vw, 40px); text-align: left; rotate: -.6deg; }
+  .note__label { margin: 0 0 10px; font-family: var(--bubble); font-size: 30px; line-height: 1; display: inline-flex; align-items: center; gap: 4px; }
+  .note__label span { position: relative; padding: 4px 14px; }
+  .note__label .doodle { position: absolute; inset: -8px -6px; width: auto; height: auto; }
+  .welcome__text { margin: 0; font-family: var(--hand); font-size: clamp(20px, 1.9vw, 23px); line-height: 1.5; letter-spacing: .015em; }
+  .welcome__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+  .highlights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); width: 100%; margin: 18px 0 0; padding: 0; list-style: none; }
+  .highlights li {
+    position: relative; display: grid; gap: 4px; align-content: start; padding: 26px 16px 22px; text-align: center;
+    background: #fbfaf6 url(images/scrapbook/torn-grid.webp) center / 100% 100% no-repeat;
   }
-  .svc__head {
-    display: flex; align-items: center; gap: clamp(14px, 2vw, 26px); width: 100%; padding: 22px 4px;
-    background: none; border: 0; text-align: left; font: inherit; color: var(--ink);
-  }
-  .svc__num { flex: none; width: 34px; font-size: 14px; font-weight: 700; letter-spacing: .14em; color: var(--gold); }
-  .svc__title {
-    flex: 1; font-size: clamp(20px, 2.4vw, 30px); font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
-    transition: color .3s ease, transform .4s cubic-bezier(.2,.7,.2,1);
-  }
-  .svc__plus { position: relative; flex: none; width: 18px; height: 18px; transition: transform .4s ease; }
-  .svc__plus::before, .svc__plus::after { content: ''; position: absolute; left: 0; top: 8px; width: 18px; height: 2px; background: var(--gold); border-radius: 2px; }
-  .svc__plus::after { transform: rotate(90deg); transition: transform .4s ease; }
-  .svc__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.2,.7,.2,1); }
-  .svc__body > div { overflow: hidden; }
-  .svc__body p {
-    margin: 0; padding: 0 4px 24px calc(34px + clamp(14px, 2vw, 26px) + 4px); max-width: 86ch;
-    font-size: clamp(16px, 1.35vw, 18px); line-height: 1.7; color: var(--ink-soft);
-    opacity: 0; transform: translateY(-6px); transition: opacity .4s ease .05s, transform .4s ease .05s;
-  }
-  /* open: on hover (mouse) or when clicked / tapped */
-  .svc.open .svc__body { grid-template-rows: 1fr; }
-  .svc.open .svc__body p { opacity: 1; transform: none; }
-  .svc.open::before { width: 100%; }
-  .svc.open .svc__title { color: var(--gold-lo); transform: translateX(6px); }
-  .svc.open .svc__plus::after { transform: rotate(0deg); }
-  @media (hover: hover) {
-    .svc:hover .svc__body { grid-template-rows: 1fr; }
-    .svc:hover .svc__body p { opacity: 1; transform: none; }
-    .svc:hover::before { width: 100%; }
-    .svc:hover .svc__title { color: var(--gold-lo); transform: translateX(6px); }
-    .svc:hover .svc__plus::after { transform: rotate(0deg); }
-  }
-  .svc__head:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
-  @media (prefers-reduced-motion: reduce) {
-    .svc::before, .svc__title, .svc__plus, .svc__plus::after, .svc__body, .svc__body p { transition: none; }
-  }
-
-  /* 2. welcome: who I help, two buttons, highlights and a toolkit ribbon */
-  .welcome { display: grid; justify-items: center; text-align: center; gap: 26px;
-    margin-top: calc(clamp(34px, 4.5vh, 50px) - clamp(70px, 10vh, 110px)); }   /* main's section gap, pulled in so the divider sits close under the role */
-  .welcome__line { width: min(60%, 420px); height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); position: relative; }
-  .welcome__line::after { content: ''; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; transform: translate(-50%, -50%) rotate(45deg);
-    background: var(--gold-hi); box-shadow: 0 0 10px rgba(227,189,98,.8); }
-  .welcome__lead { margin: 0; max-width: 30ch; font-family: 'Cinzel', Georgia, serif; font-weight: 700; line-height: 1.3;
-    font-size: clamp(24px, 3vw, 38px); letter-spacing: .02em; color: var(--ink); }
-  .welcome__lead em { font-style: normal; color: var(--gold); }
-  .welcome__text { margin: 0; max-width: 68ch; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.75; color: var(--ink-soft); }
-  .welcome__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 4px; }
-  .gbtn {
-    display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 999px;
-    font-size: 17px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
-    transition: transform .3s ease, box-shadow .3s ease, background-color .3s ease, color .3s ease;
-  }
-  .gbtn svg { width: 18px; height: 18px; transition: transform .3s ease; }
-  .gbtn--solid { color: #fffaf0; background: linear-gradient(180deg, var(--gold-hi), var(--gold) 60%, var(--gold-lo));
-    box-shadow: 0 8px 20px rgba(125,90,23,.28), inset 0 1px 0 rgba(255,255,255,.45); }
-  .gbtn--line { color: var(--gold-lo); border: 1px solid var(--gold); background: rgba(255,252,244,.7); }
-  .gbtn:hover, .gbtn:focus-visible { transform: translateY(-2px); box-shadow: 0 0 26px rgba(227,189,98,.6), 0 10px 22px rgba(125,90,23,.2); outline: none; }
-  .gbtn:hover svg, .gbtn:focus-visible svg { transform: translateX(4px); }
-
-  .highlights { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; margin: 26px 0 0; padding: 0; list-style: none;
-    border-top: 1px solid var(--gold-soft); border-bottom: 1px solid var(--gold-soft); }
-  .highlights li { padding: 26px 16px; display: grid; gap: 6px; align-content: start; }
-  .highlights li + li { border-left: 1px solid var(--gold-soft); }
-  .highlights b { font-family: 'Cinzel', Georgia, serif; font-size: clamp(24px, 2.6vw, 34px); color: var(--gold); letter-spacing: .03em; }
-  .highlights span { font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
-
-  .toolkit { width: 100%; overflow: hidden; padding: 6px 0;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .highlights li:nth-child(odd) { --drop-r: -6deg; rotate: -2deg; }
+  .highlights li:nth-child(even) { --drop-r: 6deg; rotate: 1.6deg; }
+  .highlights li { background: none; }
+  .highlights li::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url(images/scrapbook/torn-grid.webp) center / 100% 100% no-repeat; filter: drop-shadow(2px 4px 4px rgba(0,0,0,.12)); }
+  .highlights .tape { width: 70px; height: 22px; top: -8px; }
+  .highlights b { font-family: var(--bubble); font-weight: 400; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.1; }
+  .highlights span { font-family: var(--hand); font-size: 18px; line-height: 1.3; color: var(--ink-soft); }
+  .toolkit { width: 100%; overflow: hidden; padding: 10px 0; rotate: -1.2deg; background: rgba(226,212,184,.85); box-shadow: 0 2px 4px rgba(0,0,0,.1);
+    clip-path: polygon(0 6%, 100% 0, 100% 94%, 0 100%); }
   .toolkit__track { display: flex; width: max-content; animation: drift 40s linear infinite; }
   .toolkit:hover .toolkit__track { animation-play-state: paused; }
   .toolkit ul { display: flex; margin: 0; padding: 0; list-style: none; }
-  .toolkit li { display: inline-flex; align-items: center; gap: 22px; padding-right: 22px; white-space: nowrap;
-    font-size: 16px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
-  .toolkit li::after { content: ''; width: 7px; height: 7px; transform: rotate(45deg); background: var(--gold); opacity: .8; }
+  .toolkit li { display: inline-flex; align-items: center; gap: 20px; padding-right: 20px; white-space: nowrap; font-family: var(--type); font-size: 17px; letter-spacing: .1em; text-transform: uppercase; }
+  .toolkit li::after { content: '\2726'; color: var(--marker); }
   @keyframes drift { to { transform: translateX(-50%); } }
-  @media (max-width: 760px) {
-    .highlights { grid-template-columns: 1fr 1fr; }
-    .highlights li:nth-child(3) { border-left: 0; }
-    .highlights li:nth-child(n+3) { border-top: 1px solid var(--gold-soft); }
-    .highlights li { padding: 20px 10px; }
-    .highlights b { font-size: 19px; letter-spacing: 0; }
-  }
 
-  /* 4. featured project: one big card; the museum window lights up when you hover (or tap) the picture */
-  .feature { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(24px, 3.5vw, 48px);
-    place-items: stretch; align-items: center; padding: clamp(16px, 2vw, 24px); min-height: 0; text-align: left; }
-  .feature__media { position: relative; margin: 0; display: grid; gap: 10px; }
-  .feature__pic { position: relative; display: block; overflow: hidden; border-radius: 6px; aspect-ratio: 16 / 10;
-    border: 1px solid var(--gold-soft); box-shadow: 0 18px 40px rgba(59,54,70,.16); background: #1a1714; }
-  .feature__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
-    transition: opacity .9s ease, transform 1.4s cubic-bezier(.2,.7,.2,1); }
+  /* 3. what I do: a list like the reference's song list; brown marker bars, a row opens on hover / tap */
+  .do { position: relative; }
+  .do__wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 240px); gap: clamp(20px, 4vw, 50px); align-items: start; }
+  .services { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .svc__head { display: flex; align-items: center; gap: 14px; width: 100%; padding: 6px 2px; background: none; border: 0; text-align: left; font: inherit; color: var(--ink); }
+  .svc__num { flex: none; font-family: var(--type); font-size: 14px; color: var(--marker); }
+  .svc__title { flex: none; max-width: 70%; font-family: var(--hand); font-weight: 700; font-size: clamp(22px, 2.5vw, 30px); line-height: 1.15; transition: transform .35s cubic-bezier(.3,1.5,.5,1); }
+  .svc__title::before { content: '\2022'; margin-right: 10px; }
+  .svc__plus { flex: 1; min-width: 30px; height: 20px; background: url(images/scrapbook/brush.webp) 0 50% / 100% 100% no-repeat; opacity: .9; transform-origin: left; transition: transform .45s cubic-bezier(.3,1.4,.5,1); }
+  .svc__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.7,.2,1); }
+  .svc__body > div { overflow: hidden; }
+  .svc__body p { margin: 0; padding: 4px 4px 14px 52px; max-width: 70ch; font-family: var(--hand); font-size: clamp(19px, 1.7vw, 21px); line-height: 1.45; color: var(--ink-soft); opacity: 0; transition: opacity .35s ease .05s; }
+  .svc__body strong { color: var(--marker); }
+  .svc.open .svc__body { grid-template-rows: 1fr; }
+  .svc.open .svc__body p { opacity: 1; }
+  .svc.open .svc__title { transform: translateX(6px) rotate(-1.5deg); }
+  .svc.open .svc__plus { transform: scaleX(.92); }
+  @media (hover: hover) {
+    .svc:hover .svc__body { grid-template-rows: 1fr; }
+    .svc:hover .svc__body p { opacity: 1; }
+    .svc:hover .svc__title { transform: translateX(6px) rotate(-1.5deg); }
+  }
+  .svc__head:focus-visible { outline: 2.5px dashed var(--ink); outline-offset: 2px; }
+  .do__me { position: sticky; top: 90px; display: grid; justify-items: center; gap: 8px; }
+  .do__me .pose { width: 100%; }
+  .do__me p { margin: 0; font-family: var(--hand); font-weight: 700; font-size: 20px; text-align: center; rotate: -3deg; }
+  .do__me .loops { width: 56px; height: 34px; }
+
+  /* 4. featured projects: a taped photo + a sketched card; the photos keep their effects */
+  .feature { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+  .feature + .feature { margin-top: clamp(60px, 8vw, 90px); }
+  .feature--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .feature--flip .feature__media { order: 2; --tilt: 2.5deg; }
+  .feature__media { position: relative; }
+  .feature__pic { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 10; background: #1a1714; }
+  .feature__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: opacity .9s ease, transform 1.4s cubic-bezier(.2,.7,.2,1); }
   .feature__pic .lit { opacity: 0; }
   .feature__pic:hover .lit, .feature__pic:focus-visible .lit, .feature__pic.on .lit { opacity: 1; }
   .feature__pic:hover img, .feature__pic:focus-visible img, .feature__pic.on img { transform: scale(1.04); }
-  .feature__pic:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-  .feature__hint { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; letter-spacing: .08em; color: var(--ink-soft); }
-  .feature__hint i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-hi); box-shadow: 0 0 10px var(--gold-hi); animation: hintPulse 2.4s ease-in-out infinite; }
-  @keyframes hintPulse { 50% { opacity: .35; transform: scale(.8); } }
-  .feature__body { display: grid; gap: 16px; align-content: center; }
-  .feature__body .kicker { margin: 0; }
-  .feature__title { margin: 0; font-family: 'Cinzel', Georgia, serif; font-weight: 700; line-height: 1.15;
-    font-size: clamp(26px, 3vw, 40px); letter-spacing: .03em; color: var(--ink); }
-  .feature__text { margin: 0; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.7; color: var(--ink-soft); }
-  .feature__facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 4px 0 0; padding: 0; list-style: none;
-    border-top: 1px solid var(--gold-soft); border-bottom: 1px solid var(--gold-soft); }
-  .feature__facts li { padding: 14px 10px; display: grid; gap: 4px; }
-  .feature__facts li + li { border-left: 1px solid var(--gold-soft); }
-  .feature__facts span { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
-  .feature__facts b { font-size: 15px; line-height: 1.4; color: var(--ink); }
-  .feature__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
-  .feature__btns .gbtn { padding: 11px 22px; font-size: 15px; }
-  .feature + .feature { margin-top: 30px; }
-  .feature--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }   /* VYNTRO: picture on the right */
-  .feature--flip .feature__media { order: 2; }
-  .feature--flip .feature__body { padding-left: clamp(0px, 1vw, 12px); }
+  .feature__hint { display: inline-flex; align-items: center; gap: 8px; }
+  .feature__hint i { width: 9px; height: 9px; border-radius: 50%; background: var(--mustard); border: 1.5px solid var(--ink); animation: hintPulse 2.4s ease-in-out infinite; }
+  @keyframes hintPulse { 50% { transform: scale(.7); } }
   .feature__pic--sign { aspect-ratio: 1440 / 1000; background: #a92b35; }
   .feature__pic.feature__pic--sign img { object-position: 50% 50%; transform: none; }
-  .sign { position: absolute; left: 43.75%; top: 58.2%; width: 52.78%; height: auto; overflow: visible; }   /* same spot as on the real page */
+  .sign { position: absolute; left: 43.75%; top: 58.2%; width: 52.78%; height: auto; overflow: visible; }
   .sign__pen { stroke-dasharray: 1; stroke-dashoffset: 0; }
   .sign.writing .sign__pen { animation: signWrite 2.4s cubic-bezier(.45,.05,.35,1) both; }
   @keyframes signWrite { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .feature__statue { position: absolute; z-index: 4; width: clamp(80px, 11vw, 140px); left: -34px; bottom: -40px; rotate: -10deg; filter: drop-shadow(3px 4px 0 rgba(31,28,26,.25)); }
+  .feature__stem { position: absolute; z-index: 4; width: clamp(60px, 7vw, 92px); right: -22px; bottom: -30px; }
+  .feature__body { display: grid; gap: 14px; align-content: center; }
+  .feature__title { margin: 0; font-family: var(--bubble); font-weight: 400; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1; }
+  .feature__text { margin: 0; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.55; color: var(--ink-soft); }
+  .feature__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .feature__facts li { display: grid; gap: 2px; padding: 8px 10px; border: 2px dashed rgba(31,28,26,.45); border-radius: 6px; }
+  .feature__facts span { font-family: var(--type); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--marker); }
+  .feature__facts b { font-weight: 400; font-size: 17px; line-height: 1.3; }
+  .feature__btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
+  .feature__btns .btn { font-size: 19px; padding: 10px 18px 8px; }
+
   @media (max-width: 900px) {
     .feature, .feature--flip { grid-template-columns: minmax(0, 1fr); }
     .feature--flip .feature__media { order: 0; }
-    .feature--flip .feature__body { padding-left: 0; }
+    .do__wrap { grid-template-columns: minmax(0, 1fr); }
+    .do__me { position: static; width: min(200px, 60%); justify-self: center; }
+    .do__me .loops { display: none; }
+    .do { margin-bottom: calc(-.5 * clamp(80px, 12vh, 130px)); }   /* stacked: the drawing ends the section, so the usual section gap looks too big */
+    .highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .note { rotate: 0deg; }
+    .polaroid { --tilt: -1deg !important; }
+    .hero__grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+    .hero .frame { width: min(250px, 76%); }
+    .hero__role .squiggle { left: 50%; translate: -50% 0; }
+    .hero__flowers { top: -40px; }
+    .svc__title { max-width: none; flex: 1; }
+    .svc__plus { display: none; }
+    .svc__body p { padding-left: 34px; }
   }
   @media (max-width: 480px) {
+    .hero__name-wrap { position: relative; }
+    .hero__name-wrap .sp1 { position: absolute; right: 0; top: -30px; }
+    .hero__name-wrap .sp2 { position: absolute; left: 4px; bottom: -22px; }
     .feature__facts { grid-template-columns: minmax(0, 1fr); }
-    .feature__facts li + li { border-left: 0; border-top: 1px solid var(--gold-soft); }
+    .highlights { grid-template-columns: minmax(0, 1fr); width: min(280px, 100%); }
+    .frame__note { right: -10px; }
   }
-  @media (prefers-reduced-motion: reduce) { .feature__pic img { transition: none; } .feature__hint i, .sign.writing .sign__pen { animation: none; } }
-
-  /* sections rise in as you scroll (script at the end) */
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-  .reveal.in { opacity: 1; transform: none; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1; transform: none; transition: none; }
-    .intro, .toolkit__track { animation: none; }
-    .gbtn, .gbtn svg { transition: none; }
-    .toolkit { overflow-x: auto; }
-  }
+  @media (prefers-reduced-motion: reduce) { .toolkit { overflow-x: auto; } }
 </style>
 </head>
 <body>
 
 <main>
-  <!-- 1. intro -->
-  <section class="intro" aria-labelledby="name">
+  <!-- 1. hero -->
+  <section class="hero" aria-labelledby="name">
     <h1 class="sr-only" id="name">Hello, my name is Albert, and I am a UX/UI Designer, Web Designer, Product Designer, WordPress Developer, Vibe Coder and AI Annotator.</h1>
-    <p class="intro__hello" aria-hidden="true">Hello my name is</p>
-    <p class="intro__name" aria-hidden="true">ALBERT</p>
-    <p class="intro__iam" aria-hidden="true">and I am <span class="role-article" id="roleArticle">a</span> ...</p>
-    <p class="intro__role" aria-hidden="true"><span class="role-word" id="roleWord">UX/UI DESIGNER</span></p>
-    <canvas class="role-smoke" id="roleSmoke" aria-hidden="true"></canvas>
+    <img class="piece hero__flowers sway sway--slow" src="images/scrapbook/flowers-blue.webp" alt="" aria-hidden="true">
+    <div class="hero__top" aria-hidden="true">
+      <i class="doodle burst" data-d="burst"></i>
+      <p class="hero__hello">Hello my name is</p>
+    </div>
+    <div class="hero__name-wrap" aria-hidden="true">
+      <i class="doodle sp2 twinkle" data-d="star" style="--dl:.3s"></i>
+      <p class="hero__name" data-ransom>ALBERT</p>
+      <i class="doodle sp1 twinkle" data-d="sparkle"></i>
+    </div>
+    <div class="hero__grid" aria-hidden="true">
+      <figure class="frame sketch sketch--double drop" style="--drop-r:5deg">
+        <span class="pose"><img src="images/scrapbook/pose-peace.webp" width="500" height="493" alt=""><img src="images/scrapbook/pose-heart.webp" width="500" height="506" alt=""></span>
+        <span class="frame__note">hi, that's me!</span>
+      </figure>
+      <div class="drop" style="--dl:.15s;--drop-r:0deg">
+        <p class="hero__iam">and I am <span class="role-article" id="roleArticle">a</span> ...</p>
+        <p class="hero__role"><span class="role-word hl" id="roleWord">UX/UI DESIGNER</span><i class="doodle squiggle" data-d="squiggle"></i></p>
+      </div>
+    </div>
   </section>
 
   <!-- 2. welcome -->
-  <section class="welcome reveal" aria-labelledby="welcome-title">
-    <span class="welcome__line" aria-hidden="true"></span>
-    <h2 class="welcome__lead" id="welcome-title">I design digital experiences that <em>people love to use</em></h2>
-    <p class="welcome__text">I'm a Calgary-based UX/UI designer who also builds what I design. Every project starts with the people who will use it: I map their journeys, then shape wireframes, interfaces and prototypes in Figma. From there I bring the design to life in WordPress, WooCommerce or Shopify, using AI tools like Claude Code to move fast without cutting corners. Whether you're hiring for your team or need a website built, you get someone who takes a project from the first wireframe to the live site and cares about every detail along the way.</p>
+  <section class="welcome" aria-labelledby="welcome-title">
+    <h2 class="welcome__lead drop" id="welcome-title" style="--drop-r:0deg">I design digital experiences that <span class="hl">people love to use</span></h2>
+    <div class="note sketch card drop" style="--drop-r:-3deg">
+      <span class="tape" aria-hidden="true"></span>
+      <p class="note__label" aria-hidden="true"><span>note<i class="doodle" data-d="circle"></i></span>:</p>
+      <p class="welcome__text">I'm a Calgary-based UX/UI designer who also builds what I design. Every project starts with the people who will use it: I map their journeys, then shape wireframes, interfaces and prototypes in Figma. From there I bring the design to life in WordPress, WooCommerce or Shopify, using AI tools like Claude Code to move fast without cutting corners. Whether you're hiring for your team or need a website built, you get someone who takes a project from the first wireframe to the live site and cares about every detail along the way.</p>
+    </div>
     <div class="welcome__btns">
-      <a class="gbtn gbtn--solid" href="my-projects.html" data-via-menu>View my projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="gbtn gbtn--line" href="contact-me.html" data-via-menu>Let's work together</a>
+      <a class="btn btn--ink" href="my-projects.html" data-via-menu>View my projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="contact-me.html" data-via-menu>Let's work together</a>
     </div>
     <ul class="highlights" aria-label="Highlights">
-      <li><b>2023</b><span>Designing and building for the web since</span></li>
-      <li><b>Figma → Live</b><span>From wireframes and prototypes to a live, working site</span></li>
-      <li><b>AI-Powered</b><span>Vibe coding with Claude Code, AI features with Claude AI</span></li>
-      <li><b>EN · TL</b><span>Bilingual in English and Tagalog</span></li>
+      <li class="drop"><span class="tape" aria-hidden="true"></span><b>2023</b><span>Designing and building for the web since</span></li>
+      <li class="drop" style="--dl:.1s"><span class="tape" aria-hidden="true"></span><b>Figma → Live</b><span>From wireframes and prototypes to a live, working site</span></li>
+      <li class="drop" style="--dl:.2s"><span class="tape" aria-hidden="true"></span><b>AI-Powered</b><span>Vibe coding with Claude Code, AI features with Claude AI</span></li>
+      <li class="drop" style="--dl:.3s"><span class="tape" aria-hidden="true"></span><b>EN · TL</b><span>Bilingual in English and Tagalog</span></li>
     </ul>
     <div class="toolkit" aria-label="Tools I use">
       <div class="toolkit__track">
@@ -277,10 +223,11 @@
   </section>
 
   <!-- 3. what I do -->
-  <section class="reveal" aria-labelledby="do-title">
-    <h2 class="section-title" id="do-title">What I Do</h2>
-    <!-- services: hover (or click / tap) a row to read more -->
-    <ol class="services">
+  <section class="do" aria-labelledby="do-title">
+    <h2 id="do-title" data-boxed>What I Do</h2>
+    <div class="do__wrap">
+      <!-- services: hover (or click / tap) a row to read more -->
+      <ol class="services">
       <li class="svc">
         <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-4"><span class="svc__num">01</span><span class="svc__title">UI / UX Design</span><span class="svc__plus" aria-hidden="true"></span></button>
         <div class="svc__body" id="svc-4"><div><p>The heart of my work. I start with the people who will use the product: mapping their journeys, sketching wireframes and designing clear, consistent interfaces and prototypes in Figma, so every screen feels intuitive before a single line of code is written.</p></div></div>
@@ -314,20 +261,28 @@
         <div class="svc__body" id="svc-8"><div><p>Reviewing AI chatbot responses for accuracy, tone and intent in English and Tagalog, and labelling text, image, audio and video data so AI models learn from clean, reliable examples.</p></div></div>
       </li>
     </ol>
+      <aside class="do__me drop" aria-hidden="true" style="--drop-r:6deg">
+        <span class="pose"><img src="images/scrapbook/pose-chin.webp" width="422" height="504" alt=""><img src="images/scrapbook/pose-relax.webp" width="500" height="429" alt=""></span>
+        <p>hover a row to read more</p>
+        <i class="doodle loops" data-d="loops"></i>
+      </aside>
+    </div>
   </section>
 
   <!-- 4. featured projects -->
-  <section class="reveal" aria-labelledby="feature-title">
-    <h2 class="section-title" id="feature-title">Featured Projects</h2>
-    <article class="box feature">
-      <figure class="feature__media">
+  <section aria-labelledby="feature-title">
+    <h2 id="feature-title" data-boxed>Featured Projects</h2>
+    <article class="feature">
+      <figure class="feature__media polaroid drop" style="--drop-r:-7deg">
+        <span class="tape" aria-hidden="true"></span>
         <a class="feature__pic" href="museum-of-arts-and-heritage.html" id="featurePic" aria-label="Read the Museum of Arts &amp; Heritage case study">
           <img src="images/case-studies/museum/hero-unlit.jpg" alt="" loading="lazy">
           <img class="lit" src="images/case-studies/museum/hero-lit.jpg" alt="" loading="lazy">
         </a>
         <figcaption class="feature__hint"><i aria-hidden="true"></i><span id="featureHint">Hover the window to light it up</span></figcaption>
+        <img class="feature__statue" src="images/scrapbook/statue.webp" alt="" aria-hidden="true" loading="lazy">
       </figure>
-      <div class="feature__body">
+      <div class="feature__body sketch card drop" style="--dl:.12s;--drop-r:3deg">
         <p class="kicker">Website Design &amp; Development</p>
         <h3 class="feature__title">Museum of Arts &amp; Heritage</h3>
         <p class="feature__text">A responsive one-page museum website, built around a stained-glass window that lights up from behind as you move across it. Calm, gallery-like pages let the collections speak, while one signature moment makes the first impression unforgettable.</p>
@@ -337,15 +292,15 @@
           <li><span>Year</span><b>2026</b></li>
         </ul>
         <div class="feature__btns">
-          <a class="gbtn gbtn--solid" href="museum-of-arts-and-heritage.html">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="gbtn gbtn--line" href="https://kadelrosario.github.io/Museum-of-Arts-and-Heritage/" target="_blank" rel="noopener">Visit the live site</a>
+          <a class="btn btn--ink" href="museum-of-arts-and-heritage.html">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" href="https://kadelrosario.github.io/Museum-of-Arts-and-Heritage/" target="_blank" rel="noopener">Visit the live site</a>
         </div>
       </div>
-      <i class="box__glint" aria-hidden="true"></i>
     </article>
 
-    <article class="box feature feature--flip">
-      <figure class="feature__media">
+    <article class="feature feature--flip">
+      <figure class="feature__media polaroid drop" style="--drop-r:7deg">
+        <span class="tape" aria-hidden="true"></span>
         <a class="feature__pic feature__pic--sign" href="vyntro-streetwear.html" id="signPic" aria-label="Read the VYNTRO case study">
           <img src="images/case-studies/vyntro/home-blank.jpg" width="1440" height="1000" alt="" loading="lazy">
           <!-- the signature: a thick "pen" line uncovers it in writing order, as on the real homepage -->
@@ -358,8 +313,9 @@
           </svg>
         </a>
         <figcaption class="feature__hint"><i aria-hidden="true"></i><span id="signHint">Hover to watch the signature write itself</span></figcaption>
+        <img class="feature__stem sway" src="images/scrapbook/flower-stem.webp" alt="" aria-hidden="true" loading="lazy">
       </figure>
-      <div class="feature__body">
+      <div class="feature__body sketch card drop" style="--dl:.12s;--drop-r:-3deg">
         <p class="kicker">UX/UI Design &amp; Front-end</p>
         <h3 class="feature__title">VYNTRO</h3>
         <p class="feature__text">A concept streetwear store, designed in Figma and built as a working website. One strong crimson and a signature that writes itself carry the brand, while a bottom menu keeps shopping simple on a phone.</p>
@@ -369,16 +325,15 @@
           <li><span>Year</span><b>2026</b></li>
         </ul>
         <div class="feature__btns">
-          <a class="gbtn gbtn--solid" href="vyntro-streetwear.html">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="gbtn gbtn--line" href="https://kadelrosario.github.io/Vyntro-Streetwear/" target="_blank" rel="noopener">Visit the live site</a>
+          <a class="btn btn--ink" href="vyntro-streetwear.html">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" href="https://kadelrosario.github.io/Vyntro-Streetwear/" target="_blank" rel="noopener">Visit the live site</a>
         </div>
       </div>
-      <i class="box__glint" aria-hidden="true"></i>
     </article>
   </section>
 </main>
 
-<a class="back" href="landing-page.html" data-warp>Back to the landing page</a>   <!-- pinned top-left (css/site.css) -->
+<a class="back" href="landing-page.html">Back to the landing page</a>   <!-- pinned top-left (css/scrapbook.css) -->
 
 <!-- bottom menu: the same on every page (icons drawn here, no icon library needed) -->
 <nav class="menu" aria-label="Main">
@@ -401,118 +356,41 @@
 </nav>
 <script src="js/site.js"></script>
 <script>
-// ---- rotating role: changes every 5s, through a puff of gold smoke (same as the landing page) ----
+// ---- rotating role: every 5s the word tears off and a new one is stuck on ----
 (() => {
-  const ROLES = ['UX/UI DESIGNER', 'WEB DESIGNER', 'PRODUCT DESIGNER', 'WORDPRESS DEVELOPER',
-                 'VIBE CODER', 'AI ANNOTATOR'];
-  const EVERY_MS = 5000;     // time each role stays on screen
-  const SWAP_MS = 420;       // when, during the smoke, the new word starts to appear
-
+  const ROLES = ['UX/UI DESIGNER', 'WEB DESIGNER', 'PRODUCT DESIGNER', 'WORDPRESS DEVELOPER', 'VIBE CODER', 'AI ANNOTATOR'];
+  const EVERY_MS = 5000, SWAP_MS = 360;
   const word = document.getElementById('roleWord');
   const article = document.getElementById('roleArticle');
-  // "an" before a vowel sound: "an AI Annotator", but "a UX Designer" / "a UI Designer" (U said "you")
+  // "an" before a vowel sound: "an AI Annotator", but "a UX Designer" (U said "you")
   const articleFor = (role) => /^[AEIO]/.test(role) ? 'an' : 'a';
-  const cvs = document.getElementById('roleSmoke');
-  const ctx = cvs.getContext('2d');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // long roles (WORDPRESS DEVELOPER...) shrink just enough to stay on one line; short ones keep the full size
+  // long roles shrink just enough to stay on one line
   function fitWord() {
-    word.style.fontSize = "";
+    word.style.fontSize = '';
     const room = word.parentElement.clientWidth, need = word.scrollWidth;
-    if (need > room) word.style.fontSize = (parseFloat(getComputedStyle(word).fontSize) * room / need * .98) + "px";
+    if (need > room) word.style.fontSize = (parseFloat(getComputedStyle(word).fontSize) * room / need * .97) + 'px';
   }
-  fitWord(); addEventListener("resize", fitWord); document.fonts?.ready.then(fitWord);   // re-measure once Cinzel loads
-
-  // smoke sprites: a few soft blobs clumped together, so puffs look billowy rather than round
-  const sprites = [[227, 189, 98], [196, 150, 62], [240, 222, 176]].map(([r, g, b]) => {
-    const s = document.createElement('canvas'); s.width = s.height = 128;
-    const c = s.getContext('2d');
-    for (let i = 0; i < 6; i++) {
-      const x = 64 + (Math.random() - .5) * 46, y = 64 + (Math.random() - .5) * 46, rad = 22 + Math.random() * 20;
-      const g2 = c.createRadialGradient(x, y, 0, x, y, rad);
-      g2.addColorStop(0, `rgba(${r},${g},${b},.55)`);
-      g2.addColorStop(.5, `rgba(${r},${g},${b},.22)`);
-      g2.addColorStop(1, `rgba(${r},${g},${b},0)`);
-      c.fillStyle = g2; c.fillRect(0, 0, 128, 128);
-    }
-    return s;
-  });
-
-  let puffs = [], looping = false, last = 0;
-  function fit() {
-    const k = Math.min(devicePixelRatio || 1, 1.5);
-    cvs.width = Math.max(1, Math.round(cvs.clientWidth * k));
-    cvs.height = Math.max(1, Math.round(cvs.clientHeight * k));
-  }
-  addEventListener('resize', fit); fit();
-
-  // a burst of smoke along the current word
-  function burst() {
-    const c = cvs.getBoundingClientRect(), r = word.getBoundingClientRect();
-    if (!c.width) return;
-    const k = cvs.width / c.width;
-    const x0 = (r.left - c.left) * k, x1 = (r.right - c.left) * k, ym = (r.top + r.height / 2 - c.top) * k;
-    const hgt = r.height * k;
-    for (let i = 0; i < 40; i++) {
-      const life = 1300 + Math.random() * 900;
-      puffs.push({
-        x: x0 + Math.random() * (x1 - x0), y: ym + (Math.random() - .5) * hgt * .5,
-        vx: (Math.random() - .5) * hgt * .9, vy: -(0.25 + Math.random() * .7) * hgt,   // per second: spread, drift up
-        s0: hgt * (.3 + Math.random() * .3), grow: hgt * (.7 + Math.random() * .7),
-        rot: Math.random() * 6.28, spin: (Math.random() - .5) * .8,
-        a: .12 + Math.random() * .12, age: -Math.random() * 120, life,
-        sp: sprites[(Math.random() * sprites.length) | 0],
-      });
-    }
-    if (!looping) { looping = true; last = performance.now(); requestAnimationFrame(draw); }
-  }
-
-  function draw(now) {
-    const dt = Math.min(50, now - last); last = now;
-    ctx.clearRect(0, 0, cvs.width, cvs.height);
-    puffs = puffs.filter(p => (p.age += dt) < p.life);
-    for (const p of puffs) {
-      if (p.age < 0) continue;
-      const t = p.age / p.life, sec = dt / 1000;
-      p.x += p.vx * sec; p.y += p.vy * sec; p.vx *= .985; p.rot += p.spin * sec;
-      const size = p.s0 + p.grow * (1 - Math.pow(1 - t, 2));              // billows out, then slows
-      const a = p.a * Math.min(1, p.age / 140) * Math.pow(1 - t, 1.6);     // quick puff in, long fade
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-      ctx.globalAlpha = a; ctx.drawImage(p.sp, -size, -size, size * 2, size * 2);
-      ctx.restore();
-    }
-    ctx.globalAlpha = 1;
-    if (puffs.length) requestAnimationFrame(draw);
-    else { looping = false; ctx.clearRect(0, 0, cvs.width, cvs.height); }
-  }
-
-  let i = 0, timer = null;
-  function next() {
-    if (!word.isConnected) return;                        // page swapped out by a warp
+  fitWord(); addEventListener('resize', fitWord); document.fonts?.ready.then(fitWord);
+  let i = 0;
+  setInterval(() => {
     i = (i + 1) % ROLES.length;
     const art = articleFor(ROLES[i]);
-    if (reduce) { word.textContent = ROLES[i]; fitWord(); article.textContent = art; schedule(); return; }
-    if (article.textContent !== art) article.classList.add('out');   // a <-> an fades with the word
-    burst();                               // smoke billows out of the old word...
-    word.classList.add('out');             // ...as it dissolves
+    if (reduce) { word.textContent = ROLES[i]; fitWord(); article.textContent = art; return; }
+    if (article.textContent !== art) article.classList.add('out');
+    word.classList.add('out');
     setTimeout(() => {
       word.textContent = ROLES[i]; fitWord();
       article.textContent = art; article.classList.remove('out');
       word.classList.remove('out'); word.classList.add('pre');
-      void word.offsetWidth;               // apply the hidden state before animating in
-      word.classList.remove('pre');        // the new word condenses out of the smoke
+      void word.offsetWidth;
+      word.classList.remove('pre');
     }, SWAP_MS);
-    schedule();
-  }
-  function schedule() { clearTimeout(timer); timer = window.animOff ? null : setTimeout(next, EVERY_MS); }
-  schedule();
-
-  // "Toggle Animation": off keeps the current role on screen; on resumes the rotation
-  addEventListener('animation-toggle', schedule);
+  }, EVERY_MS);
 })();
 </script>
 <script>
-  // welcome buttons travel through the same fog as the bottom menu
+  // welcome buttons use the bottom menu's page turn
   for (const a of document.querySelectorAll('a[data-via-menu]')) {
     a.addEventListener('click', (e) => {
       const m = document.querySelector(`.menu a[href="${a.getAttribute('href')}"]`);
@@ -528,6 +406,8 @@
       btn.setAttribute('aria-expanded', String(open));
     });
   }
+  // touch screens: the hint under the character says "tap"
+  if (!matchMedia('(hover: hover)').matches) { const p = document.querySelector('.do__me p'); if (p) p.textContent = 'tap a row to read more'; }
 
   // featured project: on touch screens (no hover) the first tap lights the window, the second opens the case study
   (() => {
@@ -535,8 +415,8 @@
     if (!pic || matchMedia('(hover: hover)').matches) return;
     document.getElementById('featureHint').textContent = 'Tap the window to light it up, tap again to read more';
     pic.addEventListener('click', (e) => {
-      if (!pic.classList.contains('on')) { e.preventDefault(); pic.classList.add('on'); }
-    });
+      if (!pic.classList.contains('on')) { e.preventDefault(); e.stopPropagation(); pic.classList.add('on'); }
+    }, true);
   })();
 
   // VYNTRO: the signature writes itself when it scrolls into view, and again on every hover
@@ -551,21 +431,9 @@
     pic.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') write(); });
     pic.addEventListener('focus', () => { if (pic.matches(':focus-visible')) write(); });
     if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { io.disconnect(); write(); } }, { threshold: .6 });
+      const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { io.disconnect(); setTimeout(write, 600); } }, { threshold: .6 });
       io.observe(pic);
     }
-  })();
-
-  // sections rise in as they scroll into view
-  (() => {
-    const els = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      els.forEach((el) => el.classList.add('in')); return;
-    }
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
-    els.forEach((el) => io.observe(el));
   })();
 </script>
 </body>
