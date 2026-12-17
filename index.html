@@ -41,7 +41,11 @@
   .frame .pose { overflow: hidden; }
   .frame__note { position: absolute; right: -24px; bottom: -22px; z-index: 2; padding: 4px 12px 2px; font-family: var(--hand); font-weight: 700; font-size: 18px; background: #f7e7a6; rotate: 6deg; box-shadow: 2px 2px 0 rgba(31,28,26,.2); }
   .hero__iam { margin: 0; font-family: var(--hand); font-weight: 700; font-size: clamp(22px, 2.6vw, 30px); }
-  .hero__role { position: relative; margin: 10px 0 0; min-height: 1.3em; font-family: var(--bubble); font-size: clamp(34px, 6vw, 78px); line-height: 1.2; }
+  .hero__role { position: relative; margin: 10px 0 0; min-height: 1.3em; font-family: var(--bubble); font-size: clamp(40px, 6vw + 16px, 78px); line-height: 1.2; --c: #c9a06e; --cl: #8b5a2b; }
+  /* each role gets its own marker colour: a light brush behind the word and a stronger squiggle under it */
+  .hero__role .role-word { position: relative; isolation: isolate; background: none; }
+  .hero__role .role-word::before { content: ''; position: absolute; inset: 26% 0 16%; z-index: -1; background: var(--c); -webkit-mask: url(images/scrapbook/brush.webp) 0 0 / 100% 100% no-repeat; mask: url(images/scrapbook/brush.webp) 0 0 / 100% 100% no-repeat; transition: background-color .4s ease; }
+  .hero__role .squiggle { color: var(--cl); transition: color .4s ease; }
   .role-word { display: inline-block; white-space: nowrap; transform-origin: 30% 100%; transition: opacity .35s ease, transform .55s cubic-bezier(.3,1.5,.5,1); }
   .role-word.out { opacity: 0; transform: translateY(24px) rotate(9deg); transition: opacity .3s ease, transform .35s cubic-bezier(.6,0,.9,.5); }   /* tears off and falls */
   .role-word.pre { transition: none; opacity: 0; transform: scale(1.35) rotate(-6deg); }                                                          /* slaps on, like a sticker */
@@ -49,6 +53,14 @@
   .role-article.out { opacity: 0; }
   .hero__role .squiggle { position: absolute; left: 0; bottom: -18px; width: min(420px, 90%); height: 22px; }
   .hero__flowers { position: absolute; right: calc(8px - var(--gutter)); top: -30px; width: clamp(110px, 14vw, 190px); }
+
+  /* between the hero and the welcome: a torn page with a poppy and a statice bouquet pressed on it */
+  .tuck { position: relative; justify-self: center; width: min(360px, 74vw); margin: calc(-.35 * clamp(80px, 12vh, 130px)) 0 calc(-.55 * clamp(80px, 12vh, 130px)); pointer-events: none; }
+  .tuck__page { display: block; width: 100%; height: auto; rotate: -3deg; filter: drop-shadow(3px 4px 0 rgba(31,28,26,.18)); }
+  .tuck .tape { top: -6px; }
+  .tuck__poppy { position: absolute; left: -16%; bottom: -14%; width: 34%; height: auto; rotate: -14deg; }
+  .tuck__statice { position: absolute; right: -14%; top: -22%; width: 32%; height: auto; rotate: 12deg; }
+  .tuck .doodle { position: absolute; right: 8%; bottom: -24%; width: 42px; height: 42px; }
 
   /* 2. welcome: the lead, a "note:", buttons, four sticky notes and a strip of tape with my tools */
   .welcome { position: relative; display: grid; gap: 26px; justify-items: center; text-align: center; }
@@ -155,6 +167,7 @@
     .hero__grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
     .hero .frame { width: min(250px, 76%); }
     .hero__role .squiggle { left: 50%; translate: -50% 0; }
+    .hero__grid > .drop { justify-self: stretch; }   /* full row width, so long roles shrink to fit the screen */
     .hero__flowers { top: -40px; }
     .svc__title { max-width: none; flex: 1; }
     .svc__plus { display: none; }
@@ -198,6 +211,14 @@
       </div>
     </div>
   </section>
+
+  <div class="tuck drop" aria-hidden="true" style="--drop-r:-3deg">
+    <img class="tuck__page" src="images/scrapbook/torn-script.webp" width="900" height="386" alt="" loading="lazy">
+    <span class="tape"></span>
+    <img class="tuck__poppy sway" src="images/scrapbook/poppy.webp" width="460" height="524" alt="" loading="lazy">
+    <img class="tuck__statice sway sway--slow" src="images/scrapbook/statice.webp" width="480" height="500" alt="" loading="lazy">
+    <i class="doodle twinkle" data-d="sparkle" style="--dl:.4s"></i>
+  </div>
 
   <!-- 2. welcome -->
   <section class="welcome" aria-labelledby="welcome-title">
@@ -359,10 +380,14 @@
 </nav>
 <script src="js/site.js"></script>
 <script>
-// ---- rotating role: every 5s the word tears off and a new one is stuck on ----
+// ---- rotating role: every 3.5s the word tears off and a new one is stuck on ----
 (() => {
   const ROLES = ['UX/UI DESIGNER', 'WEB DESIGNER', 'PRODUCT DESIGNER', 'WORDPRESS DEVELOPER', 'VIBE CODER', 'AI ANNOTATOR'];
   const EVERY_MS = 3500, SWAP_MS = 360;
+  // marker colours, one per role: [brush behind the word, squiggle line]
+  const COLORS = [['#c9a06e', '#8b5a2b'], ['#a9bbe0', '#4f68a0'], ['#f5a3aa', '#d94f5c'], ['#f4c862', '#c78a12'], ['#b4d39a', '#5c8f3e'], ['#f8ab7f', '#d9642a']];
+  const roleLine = document.querySelector('.hero__role');
+  const paint = (n) => { roleLine.style.setProperty('--c', COLORS[n][0]); roleLine.style.setProperty('--cl', COLORS[n][1]); };
   const word = document.getElementById('roleWord');
   const article = document.getElementById('roleArticle');
   // "an" before a vowel sound: "an AI Annotator", but "a UX Designer" (U said "you")
@@ -379,11 +404,11 @@
   setInterval(() => {
     i = (i + 1) % ROLES.length;
     const art = articleFor(ROLES[i]);
-    if (reduce) { word.textContent = ROLES[i]; fitWord(); article.textContent = art; return; }
+    if (reduce) { word.textContent = ROLES[i]; fitWord(); paint(i); article.textContent = art; return; }
     if (article.textContent !== art) article.classList.add('out');
     word.classList.add('out');
     setTimeout(() => {
-      word.textContent = ROLES[i]; fitWord();
+      word.textContent = ROLES[i]; fitWord(); paint(i);
       article.textContent = art; article.classList.remove('out');
       word.classList.remove('out'); word.classList.add('pre');
       void word.offsetWidth;
