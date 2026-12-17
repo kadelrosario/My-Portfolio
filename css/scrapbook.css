@@ -157,6 +157,8 @@ main {
 /* ---------- the character (that's me): a second pose fades in on hover ---------- */
 .pose { position: relative; display: block; }
 .pose img { display: block; width: 100%; height: auto; transition: opacity .25s ease; }
+/* every pose gets the same box, so a narrow pose (arms in) doesn't come out taller than a wide one */
+.pose img:first-child { aspect-ratio: 10 / 11; object-fit: contain; object-position: 50% 100%; }
 /* the second pose sits in the same box, bottom-aligned (the cut-outs have different shapes) */
 .pose img + img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; opacity: 0; }
 /* swap: one pose fades out while the other fades in (they're see-through, so never both at once) */
