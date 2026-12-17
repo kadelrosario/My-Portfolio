@@ -192,7 +192,7 @@ body.is-leaving .back { opacity: 0; pointer-events: none; }
 
 /* ---------- bottom menu: a strip of paper with ink icons; the current page gets a scribbled circle ---------- */
 .menu {
-  position: fixed; z-index: 50; bottom: 18px; left: 0; right: 0; margin: 0 auto; width: min(520px, calc(100vw - 32px));
+  position: fixed; z-index: 50; bottom: 18px; left: 0; right: 0; margin: 0 auto; width: min(460px, calc(100vw - 32px));
   display: flex; justify-content: space-evenly; gap: 4px; padding: 7px 14px; rotate: -.6deg;
   background: var(--paper-lite); border: 2.5px solid var(--ink); border-radius: var(--wobbly);
   box-shadow: 4px 5px 0 rgba(31,28,26,.85);
@@ -205,7 +205,6 @@ body.is-leaving .back { opacity: 0; pointer-events: none; }
 }
 .menu a[aria-current="page"] { color: var(--marker); }
 @media (max-width: 620px) { .menu { padding: 7px 8px; } .menu a { width: 50px; } }
-@media (max-width: 360px) { .menu { gap: 2px; } .menu a { width: 46px; } }
 
 /* ---------- footer (written by js/site.js): the navy collage with pressed flowers ---------- */
 body.has-footer main { padding-bottom: clamp(70px, 10vh, 110px); }
