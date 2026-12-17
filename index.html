@@ -141,7 +141,7 @@
   .sign.writing .sign__pen { animation: signWrite 2.4s cubic-bezier(.45,.05,.35,1) both; }
   @keyframes signWrite { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   .feature__statue { position: absolute; z-index: 4; width: clamp(80px, 11vw, 140px); left: -34px; bottom: -40px; rotate: -10deg; filter: drop-shadow(3px 4px 0 rgba(31,28,26,.25)); }
-  .feature__stem { position: absolute; z-index: 4; width: clamp(60px, 7vw, 92px); right: -22px; bottom: -30px; }
+  .feature__camera { position: absolute; z-index: 4; width: clamp(84px, 10vw, 140px); height: auto; right: -26px; bottom: -34px; rotate: 10deg; filter: drop-shadow(3px 5px 4px rgba(31,28,26,.25)); pointer-events: none; }
   .feature__body { display: grid; gap: 14px; align-content: center; }
   .feature__title { margin: 0; font-family: var(--bubble); font-weight: 400; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1; }
   .feature__text { margin: 0; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.55; color: var(--ink-soft); }
@@ -168,6 +168,7 @@
     .hero .frame { width: min(250px, 76%); }
     .hero__role .squiggle { left: 50%; translate: -50% 0; }
     .hero__grid > .drop { justify-self: stretch; }   /* full row width, so long roles shrink to fit the screen */
+    .feature__camera { right: -6px; bottom: -40px; width: 80px; }   /* keep the camera on screen */
     .hero__flowers { top: -40px; }
     .svc__title { max-width: none; flex: 1; }
     .svc__plus { display: none; }
@@ -337,7 +338,7 @@
           </svg>
         </a>
         <figcaption class="feature__hint"><i aria-hidden="true"></i><span id="signHint">Hover to watch the signature write itself</span></figcaption>
-        <img class="feature__stem sway" src="images/scrapbook/flower-stem.webp" alt="" aria-hidden="true" loading="lazy">
+        <img class="feature__camera" src="images/scrapbook/camera.webp" width="520" height="522" alt="" aria-hidden="true" loading="lazy">
       </figure>
       <div class="feature__body sketch card drop" style="--dl:.12s;--drop-r:-3deg">
         <p class="kicker">UX/UI Design &amp; Front-end</p>
