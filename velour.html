@@ -84,6 +84,24 @@
 
   .cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
   .cats li { padding: 4px 12px; font-family: 'Playfair Display SC', Georgia, serif; font-size: 15px; background: #e9e1d6; border-radius: 3px; }
+  /* the QR code: a taped card, so phone visitors can scan it from a computer screen */
+  .qr { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: 20px; width: min(520px, 100%); margin: 6px auto 0; padding: 18px 22px 18px 18px;
+    text-align: left; background: #fffdf8; box-shadow: 0 2px 3px rgba(0,0,0,.12), 5px 7px 0 rgba(31,28,26,.1); rotate: -1deg; }
+  .qr img { width: 150px; height: 150px; image-rendering: pixelated; }
+  .qr figcaption { display: grid; gap: 6px; font-size: 17px; line-height: 1.5; color: var(--ink-soft); }
+  .qr figcaption b { font-family: var(--bubble); font-weight: 400; font-size: 21px; line-height: 1.2; color: var(--ink); }
+  /* on a phone or tablet you can't scan your own screen, so they get a button instead */
+  .qr-alt { display: none; }
+  @media (max-width: 1024px), (hover: none) and (pointer: coarse) { .qr { display: none; } .qr-alt { display: flex; } }
+  /* the iteration table: on phones each row becomes a small stacked entry */
+  @media (max-width: 600px) {
+    .iter thead { display: none; }
+    .iter tr { display: grid; gap: 4px; padding: 12px 0; border-top: 2px dashed var(--gold-soft); }
+    .iter tr:first-child { border-top: 0; padding-top: 0; }
+    .iter td { padding: 0; border: 0; white-space: normal !important; }
+    .iter td:nth-child(2)::before { content: 'Saw: '; font-family: var(--type); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--marker); }
+    .iter td:nth-child(3)::before { content: 'Changed: '; font-family: var(--type); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--marker); }
+  }
 </style>
 </head>
 <body>
@@ -110,10 +128,21 @@
       <li><span>Tools</span><b>Figma · Interactive prototype</b></li>
       <li><span>Prototype</span><b><a href="https://kadelrosario.github.io/Velour/" target="_blank" rel="noopener">kadelrosario.github.io/<wbr>Velour</a></b></li>
     </ul>
-    <div class="btns">
+    <div class="btns qr-alt">
       <a class="gbtn gbtn--solid" href="https://kadelrosario.github.io/Velour/" target="_blank" rel="noopener">Try the prototype
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
+    <figure class="qr">
+      <span class="tape" aria-hidden="true"></span>
+      <img src="images/case-studies/velour/qr.png" width="512" height="512" alt="QR code that opens the Velour prototype at kadelrosario.github.io/Velour">
+      <figcaption><b>Scan to try it on your phone</b>Please scan the QR code for a better user experience. Velour is a mobile app, so it feels best on a real phone.</figcaption>
+    </figure>
+    <p class="credits"><b>Photo credits</b> · The photography in the Velour prototype (and in the screenshots on this page) is from free stock libraries:
+      <a href="https://www.shopify.com/stock-photos" target="_blank" rel="noopener">Shopify Burst</a>,
+      <a href="https://kaboompics.com/" target="_blank" rel="noopener">Kaboompics</a>,
+      <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>,
+      <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> and
+      <a href="https://pixabay.com/" target="_blank" rel="noopener">Pixabay</a>.</p>
     <p class="note"><b>Note</b> · Velour is a concept project. The articles were written to give the layouts realistic content, and the account, saved stories and subscriptions only exist inside the prototype.</p>
   </header>
 
@@ -408,7 +437,7 @@
   <section class="reveal" aria-labelledby="t-iter">
     <h2 class="section-title" id="t-iter"><span class="num">15</span> Tested on a Real Phone, Refined in Small Steps</h2>
     <div class="box" style="place-items:stretch;padding:clamp(18px,3vw,30px);min-height:0;overflow-x:auto">
-      <table class="bp">
+      <table class="bp iter">
         <thead><tr><th scope="col">Area</th><th scope="col">What I saw</th><th scope="col">What changed</th></tr></thead>
         <tbody>
           <tr><td>Active tab</td><td>A white oval highlight felt "too perfect" and heavy</td><td>A 1px underline and dimmed inactive icons</td></tr>
@@ -505,9 +534,16 @@
     <span class="pose cs-pose" aria-hidden="true"><img src="images/scrapbook/pose-coffee.webp" width="383" height="500" alt=""><img src="images/scrapbook/pose-chin2.webp" width="380" height="500" alt=""></span>
     <span class="head__line" aria-hidden="true"></span>
     <p class="kicker" style="margin:0">Try it yourself</p>
-    <div class="btns">
+    <div class="btns qr-alt">
       <a class="gbtn gbtn--solid" href="https://kadelrosario.github.io/Velour/" target="_blank" rel="noopener">Try the prototype
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <figure class="qr">
+      <span class="tape" aria-hidden="true"></span>
+      <img src="images/case-studies/velour/qr.png" width="512" height="512" alt="QR code that opens the Velour prototype at kadelrosario.github.io/Velour">
+      <figcaption><b>Scan to try it on your phone</b>Please scan the QR code for a better user experience. Velour is a mobile app, so it feels best on a real phone.</figcaption>
+    </figure>
+    <div class="btns">
       <a class="gbtn gbtn--line" href="my-projects.html">All projects</a>
     </div>
   </section>
