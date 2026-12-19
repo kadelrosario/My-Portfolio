@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en" data-section="my-projects.html">   <!-- part of My Projects: its menu icon stays lit (js/site.js) -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velour · Case Study · Karl Albert del Rosario</title>
+<meta name="description" content="Case study: Velour, a mobile app for a luxury fashion and lifestyle magazine, designed end to end in Figma and turned into a clickable, high-fidelity prototype.">
+<!-- link previews (messages, LinkedIn, social posts) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Karl Albert del Rosario">
+<meta property="og:title" content="Velour · Case Study · Karl Albert del Rosario">
+<meta property="og:description" content="Case study: Velour, a mobile app for a luxury fashion and lifestyle magazine, designed end to end in Figma and turned into a clickable, high-fidelity prototype.">
+<meta property="og:url" content="https://kadelrosario.github.io/My-Portfolio/velour.html">
+<meta property="og:image" content="https://kadelrosario.github.io/My-Portfolio/images/social-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Karl Albert del Rosario, UX/UI Designer, Web Designer and WordPress Developer in Calgary">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bagel+Fat+One&family=Gaegu:wght@400;700&family=Patrick+Hand&family=Special+Elite&family=Playfair+Display:wght@400;500&family=Playfair+Display+SC&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/scrapbook.css?v=17">
+<script src="js/scrapbook.js?v=13"></script>
+<link rel="stylesheet" href="css/case-study.css?v=13">   <!-- shared case study layout -->
+<style>
+  .goal { place-items: stretch; align-content: start; gap: 12px; padding: 26px; min-height: 0; }
+  .playfair { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; }
+  .playfair-sc { font-family: 'Playfair Display SC', Georgia, serif; }
+  .ds .playfair-sc { font-size: clamp(30px, 3vw, 40px); line-height: 1.1; color: #111; }
+  .ds .playfair { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; color: #111; }
+
+  /* six numbers across, three per row on smaller screens */
+  .stats--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  @media (max-width: 900px) { .stats--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .stats--6 li:nth-child(4) { border-left: 0; } }
+  @media (max-width: 480px) { .stats--6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stats--6 li:nth-child(odd) { border-left: 0; } .stats--6 li:nth-child(4) { border-left: 2px dashed var(--gold-soft); } }
+
+  .hmw { margin: 0; padding: 22px 26px; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(20px, 2vw, 26px); line-height: 1.45; color: #111;
+    background: #fffdf8; border-left: 4px solid var(--marker); box-shadow: 3px 4px 0 rgba(31,28,26,.12); }
+
+  /* personas and principles */
+  .persona p + p { margin-top: 6px; }
+  .persona .who { font-family: var(--type); font-size: 13px; letter-spacing: .08em; color: var(--marker); }
+  .roman { font-family: 'Playfair Display SC', Georgia, serif; font-size: 30px; line-height: 1; color: var(--marker); }
+
+  /* information architecture: the four tabs, then the article layer over them */
+  .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .tabs .box { place-items: stretch; align-content: start; gap: 8px; padding: 20px; min-height: 0; }
+  .tabs .box h3 { margin: 0; font-family: var(--bubble); font-weight: 400; font-size: 20px; }
+  .tabs .box h3 small { display: block; font-family: var(--type); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--marker); }
+  .tabs ul { margin: 0; padding-left: 18px; font-size: 16px; line-height: 1.5; color: var(--ink-soft); }
+  .layer { margin-top: 18px; padding: 16px 20px; text-align: center; font-size: 17px; line-height: 1.5; color: #f3e7cf; background: #1f1c1a; border-radius: 6px; rotate: -.4deg; }
+  .layer b { font-family: var(--bubble); font-weight: 400; color: #fff; }
+  @media (max-width: 900px) { .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .tabs { grid-template-columns: minmax(0, 1fr); } }
+
+  /* user flows: six steps, three per row */
+  .flow--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .flow--6 b { font-size: 18px; }
+  @media (max-width: 1100px) { .flow--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .flow--6 li:nth-child(4)::after { display: none; } }
+  @media (max-width: 760px) { .flow--6 { grid-template-columns: minmax(0, 1fr); } .flow--6 li:nth-child(4)::after { display: block; } }
+  section .flow + .flow-title { margin-top: 38px; }
+
+  /* phone screens side by side */
+  .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 210px)); gap: 16px; justify-content: center; align-items: start; }
+  .phones--2 { grid-template-columns: repeat(2, minmax(0, 230px)); }
+  .phones .frame { border-radius: 14px; }
+  .phones .frame img { border-radius: 8px; }
+  .phones figure { margin: 0; }
+  .phones figcaption { text-align: center; }
+  @media (max-width: 560px) { .phones, .phones--2 { gap: 10px; } .phones figcaption { font-size: 14px; } }
+
+  .demo { margin: 0; display: flex; flex-wrap: wrap; gap: 14px 40px; font-size: 17px; line-height: 1.5; color: var(--ink-soft); }
+  .demo dt { font-size: 14px; }
+  .demo dd { margin: 0; font-family: 'Courier New', monospace; font-size: 19px; color: var(--ink); overflow-wrap: anywhere; }
+
+  .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: baseline; padding: 15px 0; border-top: 1px solid var(--gold-soft);
+    font-size: 17px; line-height: 1.6; color: var(--ink-soft); }
+  .steps li::before { content: counter(s); font-family: var(--bubble); font-size: 24px; line-height: 1; color: var(--gold); }
+  .steps li:first-child { border-top: 0; padding-top: 0; }
+
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .cats li { padding: 4px 12px; font-family: 'Playfair Display SC', Georgia, serif; font-size: 15px; background: #e9e1d6; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<main>
+  <!-- 1. banner -->
+  <section class="banner" aria-label="Project banner">
+    <figure class="frame" id="banner">
+      <img src="images/case-studies/velour/banner.jpg" width="2120" height="520" style="object-position: 50% 50%"
+           alt="The Velour wordmark in white on black, with a hairline and a four-point star under it">
+    </figure>
+  </section>
+
+  <!-- 2. title -->
+  <header class="head">
+    <img class="piece cs-piece cs-piece--head sway sway--slow" src="images/scrapbook/flowers-blue.webp" alt="" aria-hidden="true">
+    <p class="kicker" style="margin:0">UX/UI Design · Mobile App · Case Study</p>
+    <h1 data-ransom>Velour</h1>
+    <p class="lead">A mobile app for a luxury fashion and lifestyle magazine: an editorial reading experience that feels as considered as print.</p>
+    <span class="head__line" aria-hidden="true"></span>
+    <ul class="facts">
+      <li><span>Role</span><b>UX/UI Designer, end to end</b></li>
+      <li><span>Platform</span><b>iOS-style mobile app · 375 × 812</b></li>
+      <li><span>Tools</span><b>Figma · Interactive prototype</b></li>
+      <li><span>Prototype</span><b><a href="https://kadelrosario.github.io/Velour/" target="_blank" rel="noopener">kadelrosario.github.io/<wbr>Velour</a></b></li>
+    </ul>
+    <div class="btns">
+      <a class="gbtn gbtn--solid" href="https://kadelrosario.github.io/Velour/" target="_blank" rel="noopener">Try the prototype
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <p class="note"><b>Note</b> · Velour is a concept project. The articles were written to give the layouts realistic content, and the account, saved stories and subscriptions only exist inside the prototype.</p>
+  </header>
+
+  <!-- 3. overview -->
+  <section class="reveal" aria-labelledby="t-overview">
+    <h2 class="section-title" id="t-overview"><span class="num">01</span> A Magazine, Rethought for the Phone</h2>
+    <div class="split">
+      <div class="stack">
+        <div class="prose">
+          <p>Velour is a concept mobile app for a luxury fashion and lifestyle publication. It brings <b>long-form editorial</b> (fashion, beauty, culture, celebrity and wellness) into a calm, image-led app that readers can browse, save and come back to.</p>
+          <p>The project covered the <b>full mobile product</b>: the brand moment on launch, an editorial home feed, article reading, discovery and search, a personal library, and the account journey from sign-up to managing a subscription.</p>
+          <p>Every screen was designed in Figma and turned into a <b>clickable, high-fidelity prototype</b> that runs in a phone frame, so the flows could be tested with real swipes, taps and transitions rather than static artboards.</p>
+        </div>
+        <div class="box goal">
+          <h3 class="label" style="margin:0">Scope</h3>
+          <p class="prose">UX strategy, information architecture, user flows, UI and visual design, interaction and motion design, content design and UX writing, and the high-fidelity prototype.</p>
+        </div>
+      </div>
+      <div class="phones phones--2">
+        <figure><div class="frame"><img class="zoom" src="images/case-studies/velour/home-hero.jpg" width="375" height="812" loading="lazy" alt="Velour home screen: the wordmark over a full-screen fashion portrait"></div><figcaption>Home · hero film</figcaption></figure>
+        <figure><div class="frame"><img class="zoom" src="images/case-studies/velour/latest.jpg" width="375" height="812" loading="lazy" alt="The Latest: large feature cards with a category tag, read time and byline"></div><figcaption>The Latest</figcaption></figure>
+      </div>
+    </div>
+    <ul class="stats stats--6" style="margin-top:34px">
+      <li><b>18</b><span>Screens &amp; states</span></li>
+      <li><b>29</b><span>Articles written</span></li>
+      <li><b>8</b><span>Categories</span></li>
+      <li><b>4</b><span>Tabs</span></li>
+      <li><b>50+</b><span>Iterations</span></li>
+      <li><b>3</b><span>Subscription tiers</span></li>
+    </ul>
+  </section>
+
+  <!-- 4. the challenge -->
+  <section class="reveal" aria-labelledby="t-challenge">
+    <h2 class="section-title" id="t-challenge"><span class="num">02</span> The Challenge</h2>
+    <div class="split">
+      <div class="stack">
+        <div>
+          <h3 class="label">Luxury print doesn't shrink well</h3>
+          <p class="prose">Luxury magazines rely on <b>scale, white space and photography</b>. Their mobile experiences often lose all three: crowded feeds, autoplay clutter, banner ads and generic UI that make a premium brand feel like any news app.</p>
+        </div>
+        <p class="prose">The challenge was to keep the editorial voice of a print title while still meeting modern app expectations: fast one-thumb browsing, easy discovery, a personal library and a smooth account experience.</p>
+        <blockquote class="hmw">How might we make reading a luxury magazine on a phone feel unhurried and beautiful, while still letting readers find, save and return to stories in a few taps?</blockquote>
+      </div>
+      <div>
+        <h3 class="label">Design goals</h3>
+        <ul class="points">
+          <li><b>Editorial first.</b> Large photography, serif typography and generous spacing; the interface stays quiet.</li>
+          <li><b>Browse with one thumb.</b> Horizontal carousels, a fixed bottom tab bar and large tap targets.</li>
+          <li><b>Effortless discovery.</b> Search, categories and "See more" pages, so any story is two taps away.</li>
+          <li><b>A personal library.</b> Save articles and see what you recently read, behind a simple log-in.</li>
+          <li><b>A clear account journey.</b> Log in, sign up, verify, then manage details and subscription.</li>
+          <li><b>Consistency.</b> One card style, one button style and one set of motion rules on every screen.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. audience -->
+  <section class="reveal" aria-labelledby="t-audience">
+    <h2 class="section-title" id="t-audience"><span class="num">03</span> Who the App Is For</h2>
+    <p class="prose" style="margin-bottom:18px">These are <b>proto-personas</b>: assumptions built from the brief and the magazine's positioning, used to guide design decisions and meant to be validated through user research next.</p>
+    <div class="cards">
+      <div class="box persona"><h3>The Curious Reader</h3><p class="who">25–34 · reads on the commute and before bed</p>
+        <p>Wants beautiful stories in short sessions and an easy way to keep the ones she likes for later.</p>
+        <p><b>Design response:</b> carousels with read times, a bookmark on every article and a Recently Read list.</p></div>
+      <div class="box persona"><h3>The Style Seeker</h3><p class="who">20–30 · follows fashion, beauty and celebrity</p>
+        <p>Wants to jump straight to the topics she cares about, without generic search noise or dead ends.</p>
+        <p><b>Design response:</b> categories in search, "See more" category pages and a Related carousel after each article.</p></div>
+      <div class="box persona"><h3>The Loyal Subscriber</h3><p class="who">30–45 · values quality and will pay for it</p>
+        <p>Wants a clear picture of what each plan includes and control over his account, without hidden pricing.</p>
+        <p><b>Design response:</b> three transparent plan cards and an edit form that only changes the fields you fill in.</p></div>
+    </div>
+  </section>
+
+  <!-- 6. principles -->
+  <section class="reveal" aria-labelledby="t-principles">
+    <h2 class="section-title" id="t-principles"><span class="num">04</span> Five Rules Behind Every Screen</h2>
+    <div class="cards">
+      <div class="box"><span class="roman">I</span><h3>Quiet luxury</h3><p>Restraint over decoration. Black, white and warm neutrals let <b>photography carry the colour</b>.</p></div>
+      <div class="box"><span class="roman">II</span><h3>Thin lines, not heavy shapes</h3><p>Active states use a <b>1px underline</b> and dimming instead of pills, echoing print rules and the logo's hairline stroke.</p></div>
+      <div class="box"><span class="roman">III</span><h3>Content, not controls</h3><p>No visible video chrome. The hero film <b>loops silently</b> like a moving magazine cover.</p></div>
+      <div class="box"><span class="roman">IV</span><h3>Motion with purpose</h3><p>Fades and slides explain where you're going. Nothing animates just to decorate, and <b>reduced motion</b> is respected.</p></div>
+      <div class="box"><span class="roman">V</span><h3>One system</h3><p>Every carousel, grid, button and form follows the same rules, so a reader <b>learns the app once</b>.</p></div>
+    </div>
+  </section>
+
+  <!-- 7. information architecture -->
+  <section class="reveal" aria-labelledby="t-ia">
+    <h2 class="section-title" id="t-ia"><span class="num">05</span> Four Tabs, One Reading Layer</h2>
+    <p class="prose" style="margin-bottom:18px">The app is organised around a fixed bottom tab bar. Articles open as a <b>full-screen layer above whichever tab you're in</b>, so readers never lose their place, and Back always returns them to where they came from.</p>
+    <div class="tabs">
+      <div class="box"><h3><small>Tab 1</small>Home</h3><ul><li>Hero film + logo</li><li>The Latest feature cards</li><li>Six section carousels</li><li>Essays between sections</li><li>See more → category page</li></ul></div>
+      <div class="box"><h3><small>Tab 2</small>Saved</h3><ul><li>Saved articles grid</li><li>Remove from saved</li><li>Logged out → log-in prompt</li></ul></div>
+      <div class="box"><h3><small>Tab 3</small>Discover</h3><ul><li>Search field and results</li><li>Categories and their results</li><li>Recently Read</li><li>Newsletter sign-up</li></ul></div>
+      <div class="box"><h3><small>Tab 4</small>Profile</h3><ul><li>Logged out: log in or sign up</li><li>Logged in: My Account</li><li>Edit details · Subscription · Log out</li></ul></div>
+    </div>
+    <p class="layer"><b>Article layer</b> · Opens from any card in any tab · Back · Bookmark · Share · Article body · Related carousel → next article</p>
+  </section>
+
+  <!-- 8. key user flows -->
+  <section class="reveal" aria-labelledby="t-flows">
+    <h2 class="section-title" id="t-flows"><span class="num">06</span> Three Journeys That Shape the App</h2>
+    <h3 class="label flow-title">1 · Read and save a story</h3>
+    <ol class="flow flow--6">
+      <li><b>Home</b>Swipe a carousel</li>
+      <li><b>Card</b>Category, read time, title, author</li>
+      <li><b>Article</b>Read the full story</li>
+      <li><b>Bookmark</b>Saves it to the library</li>
+      <li><b>Not logged in?</b>A prompt, then log in</li>
+      <li><b>Saved tab</b>The story is waiting there</li>
+    </ol>
+    <h3 class="label flow-title">2 · Discover by topic</h3>
+    <ol class="flow flow--6">
+      <li><b>Discover tab</b>The screen turns black</li>
+      <li><b>Search or category</b>Type a word or tap a topic</li>
+      <li><b>Results</b>A 3-column grid with a count</li>
+      <li><b>Article</b>Opens above the results</li>
+      <li><b>Back</b>Returns to the results</li>
+      <li><b>Back again</b>Returns to search</li>
+    </ol>
+    <h3 class="label flow-title">3 · Create and manage an account</h3>
+    <ol class="flow flow--6">
+      <li><b>Profile tab</b>The log-in screen</li>
+      <li><b>Register here</b>The sign-up form</li>
+      <li><b>Validation</b>Inline errors under fields</li>
+      <li><b>Success</b>Verify your email</li>
+      <li><b>Log in</b>Lands on My Account</li>
+      <li><b>Edit</b>Only filled fields change</li>
+    </ol>
+  </section>
+
+  <!-- 9. the look -->
+  <section class="reveal" aria-labelledby="t-look">
+    <h2 class="section-title" id="t-look"><span class="num">07</span> Typography &amp; Colour</h2>
+    <div class="split">
+      <div class="stack">
+        <ul class="swatches" style="grid-template-columns: repeat(4, minmax(0, 1fr))">
+          <li><i style="background:#111111"></i><b>Ink</b><code>#111111</code>Text</li>
+          <li><i style="background:#FFFFFF"></i><b>Paper</b><code>#FFFFFF</code>Pages</li>
+          <li><i style="background:#000000"></i><b>Noir</b><code>#000000</code>Dark screens</li>
+          <li><i style="background:#8A8580"></i><b>Muted</b><code>#8A8580</code>Meta</li>
+          <li><i style="background:#E9E1D6"></i><b>Linen</b><code>#E9E1D6</code>Tags</li>
+          <li><i style="background:#ECECEC"></i><b>Mist</b><code>#ECECEC</code>Icon buttons</li>
+          <li><i style="background:#B3261E"></i><b>Error</b><code>#B3261E</code>Light screens</li>
+          <li><i style="background:#FF8A80"></i><b>Error, dark</b><code>#FF8A80</code>Black screens</li>
+        </ul>
+        <p class="prose"><b>Colour comes from photography; the interface stays monochrome.</b> Black screens (Search, Registration, My Account) invert the tab bar to white, so the app always has contrast at the edges.</p>
+      </div>
+      <div class="ds" style="margin-top:0">
+        <div class="box">
+          <h3>Playfair Display SC</h3>
+          <p class="playfair-sc">The Latest</p>
+          <p>Small caps for section titles, labels, buttons and meta. It gives the app the feel of a printed masthead.</p>
+        </div>
+        <div class="box">
+          <h3>Playfair Display, Medium</h3>
+          <p class="playfair">The New Language of Luxury</p>
+          <p>Regular serif for headlines and body text. Small caps were tested for long copy and swapped out, because readability came first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. components -->
+  <section class="reveal" aria-labelledby="t-kit">
+    <h2 class="section-title" id="t-kit"><span class="num">08</span> A Small, Consistent Kit</h2>
+    <div class="cards">
+      <div class="box"><h3>Editorial card</h3><p>Image (4:5), category, read time and date, title and byline. Cards show <b>2.3 per screen</b>, so the third peeks in as a swipe hint. One card style is used in every carousel and grid.</p></div>
+      <div class="box"><h3>Buttons &amp; controls</h3><p>Primary: black, 120 × 36, small caps. Secondary: a 1px outline. Icon buttons are <b>42 × 42 circles</b>, enlarged after testing on a real phone.</p></div>
+      <div class="box"><h3>Tab bar</h3><p>Black and fixed to the bottom. The active tab gets a <b>1px underline</b>; the others dim to 50%.</p></div>
+      <div class="box"><h3>Dividers, tags &amp; forms</h3><p>A hairline divider with a <b>four-point star</b> from the logo separates every home section. Errors appear right under their field, never as browser pop-ups.</p></div>
+    </div>
+  </section>
+
+  <!-- 11. launch, home and browsing -->
+  <section class="reveal" aria-labelledby="t-home">
+    <h2 class="section-title" id="t-home"><span class="num">09</span> First Impressions &amp; Browsing</h2>
+    <div class="split">
+      <ul class="points">
+        <li><b>A brand moment.</b> The wordmark writes itself onto black, then fades into the feed. It plays <b>once per visit</b>, not every time you return to Home.</li>
+        <li><b>A moving cover.</b> The hero is a looping fashion film with no play or pause controls. A still frame covers it until playback starts, so no video UI ever flashes.</li>
+        <li><b>Sections you can swipe.</b> Six sections use the same rail, and "See more" opens the full category.</li>
+        <li><b>Essays as pauses.</b> Full-width essays slow the rhythm like a magazine spread. They open only from "Read more", so readers can look at the photo without leaving the feed.</li>
+      </ul>
+      <div class="phones">
+        <figure><div class="frame"><img class="zoom" src="images/case-studies/velour/launch.jpg" width="375" height="812" loading="lazy" alt="Launch screen: the Velour wordmark on black"></div><figcaption>Launch</figcaption></figure>
+        <figure><div class="frame"><img class="zoom" src="images/case-studies/velour/carousels.jpg" width="375" height="812" loading="lazy" alt="Home feed: swipeable section carousels with a See more link"></div><figcaption>Carousels</figcaption></figure>
+        <figure><div class="frame"><img class="zoom" src="images/case-studies/velour/essay.jpg" width="375" height="812" loading="lazy" alt="An editorial essay: a framed print with a pull quote and a Read more link"></div><figcaption>Essay</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. reading -->
+  <section class="reveal" aria-labelledby="t-read">
+    <h2 class="section-title" id="t-read"><span class="num">10</span> An Article Page That Gets Out of the Way</h2>
+    <div class="split split--flip">
+      <ul class="points">
+        <li><b>Pinned controls.</b> Back, Bookmark and Share stay fixed at the top on a white bar, so text scrolls behind them instead of under them.</li>
+        <li><b>Images as shot.</b> Photos keep their natural portrait or landscape shape instead of being cropped to one ratio.</li>
+        <li><b>Clear hierarchy.</b> Small-caps headline, category and date, author, then a centred serif body.</li>
+        <li><b>No dead ends.</b> A star divider and a Related carousel lead to the next story, and Back steps through each article you opened.</li>
+      </ul>
+      <div class="phones phones--2">
+        <figure><div class="frame"><img class="zoom" src="images/case-studies/velour/article.jpg" width="375" height="812" loading="lazy" alt="Article page: pinned Back, Bookmark and Share buttons above a portrait photo and the headline"></div><figcaption>Article · top</figcaption></figure>
+        <figure><div class="frame"><img class="zoom" src="images/case-studies/velour/article-related.jpg" width="375" height="812" loading="lazy" alt="The end of an article: a star divider and a Related carousel"></div><figcaption>Article · Related</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. discover -->
+  <section class="reveal" aria-labelledby="t-discover">
+    <h2 class="section-title" id="t-discover"><span class="num">11</span> Search That Feels Like a Contents Page</h2>
+    <div class="split">
+      <ul class="points">
+        <li><b>A different mode.</b> The Discover tab turns the screen black and inverts the tab bar to white, so search feels distinct from reading.</li>
+        <li><b>One clear X.</b> The X in the search field only clears the text. It never closes the screen, and the duplicate system X was removed.</li>
+        <li><b>Results.</b> A 3-column grid with the query and article count. Search covers titles, categories, authors and article text.</li>
+        <li><b>Category pages.</b> "See more" on any carousel opens every story in that category.</li>
+      </ul>
+      <div class="phones">
+        <figure><div class="frame"><img class="zoom" src="images/case-studies/velour/search.jpg" width="375" height="812" loading="lazy" alt="Discover: a black search screen with categories"></div><figcaption>Search</figcaption></figure>
+        <figure><div class="frame"><img class="zoom" src="images/case-studies/velour/results.jpg" width="375" height="812" loading="lazy" alt="Search results in a 3-column grid with the article count"></div><figcaption>Results</figcaption></figure>
+        <figure><div class="frame"><img class="zoom" src="images/case-studies/velour/category.jpg" width="375" height="812" loading="lazy" alt="A category page listing every story in that category"></div><figcaption>Category</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. library -->
+  <section class="reveal" aria-labelledby="t-library">
+    <h2 class="section-title" id="t-library"><span class="num">12</span> Your Stories, Kept</h2>
+    <div class="split split--flip">
+      <ul class="points">
+        <li><b>Saved.</b> A grid of bookmarked stories. Tapping the bookmark under a card removes it with a fade and a confirmation toast.</li>
+        <li><b>Recently Read.</b> Every story you open, newest first, with no duplicates. It was renamed from "History", which sounded like browser settings rather than a magazine.</li>
+        <li><b>A gentle gate.</b> When logged out, both pages explain the benefit in a friendly message with one Login button, then bring the reader back to the page they asked for.</li>
+      </ul>
+      <div class="phones">
+        <figure><div class="frame"><img class="zoom" src="images/case-studies/velour/saved.jpg" width="375" height="812" loading="lazy" alt="Saved: a grid of bookmarked stories"></div><figcaption>Saved</figcaption></figure>
+        <figure><div class="frame"><img class="zoom" src="images/case-studies/velour/recent.jpg" width="375" height="812" loading="lazy" alt="Recently Read: stories newest first"></div><figcaption>Recently Read</figcaption></figure>
+        <figure><div class="frame"><img class="zoom" src="images/case-studies/velour/gate.jpg" width="375" height="812" loading="lazy" alt="Logged-out prompt with one Login button"></div><figcaption>Logged out</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. account -->
+  <section class="reveal" aria-labelledby="t-account">
+    <h2 class="section-title" id="t-account"><span class="num">13</span> Log In, Sign Up, Manage</h2>
+    <div class="split">
+      <ul class="points">
+        <li><b>Log in.</b> Email and password, Google and Facebook options, and a demo-account card that fills in test details with one tap.</li>
+        <li><b>Sign up.</b> A three-box MM / DD / YYYY birthdate with a number keypad and auto-advance, and a double-entered password.</li>
+        <li><b>Helpful validation.</b> Every problem shows under its field, including impossible dates like 02/30 and passwords that don't match.</li>
+        <li><b>Success.</b> A black, logo-led confirmation tells the reader to verify their email and check spam.</li>
+      </ul>
+      <div class="phones">
+        <figure><div class="frame"><img class="zoom" src="images/case-studies/velour/login.jpg" width="375" height="812" loading="lazy" alt="Log in screen with a demo account card"></div><figcaption>Log in</figcaption></figure>
+        <figure><div class="frame"><img class="zoom" src="images/case-studies/velour/signup.jpg" width="375" height="812" loading="lazy" alt="Sign up form showing inline validation errors"></div><figcaption>Sign up</figcaption></figure>
+        <figure><div class="frame"><img class="zoom" src="images/case-studies/velour/registered.jpg" width="375" height="812" loading="lazy" alt="Registration successful on black"></div><figcaption>Success</figcaption></figure>
+      </div>
+    </div>
+    <div class="split split--flip" style="margin-top:34px">
+      <ul class="points">
+        <li><b>Edit only what you type.</b> The form shows current values as grey hints. Empty fields are left untouched, so changing one detail can never wipe another.</li>
+        <li><b>Easy exits.</b> Cancel sits beside Save, and the view and form swap with a soft fade-and-slide.</li>
+        <li><b>Transparent plans.</b> Reader (Free), Insider ($5.99/month) and The Collector ($59.99/month) list exactly what each includes.</li>
+        <li><b>Log out.</b> An outlined button below the plans returns the reader to Log in.</li>
+      </ul>
+      <div class="phones">
+        <figure><div class="frame"><img class="zoom" src="images/case-studies/velour/account.jpg" width="375" height="812" loading="lazy" alt="My Account on black"></div><figcaption>My Account</figcaption></figure>
+        <figure><div class="frame"><img class="zoom" src="images/case-studies/velour/edit.jpg" width="375" height="812" loading="lazy" alt="Edit details with an inline error"></div><figcaption>Edit</figcaption></figure>
+        <figure><div class="frame"><img class="zoom" src="images/case-studies/velour/plans.jpg" width="375" height="812" loading="lazy" alt="Three subscription plan cards"></div><figcaption>Plans</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. interaction and motion -->
+  <section class="reveal" aria-labelledby="t-motion">
+    <h2 class="section-title" id="t-motion"><span class="num">14</span> The Details You Feel, Not See</h2>
+    <div class="cards">
+      <div class="box"><h3>Swipe and drag</h3><p>Carousels swipe on touch and drag with a mouse; a drag <b>never triggers an accidental tap</b>.</p></div>
+      <div class="box"><h3>Layered navigation</h3><p>Articles slide in from the right, and Back <b>restores your exact scroll position</b>.</p></div>
+      <div class="box"><h3>No-flash transitions</h3><p>The new page fades in over a solid old page, so Home <b>never flashes through</b>.</p></div>
+      <div class="box"><h3>Adaptive tab bar</h3><p>It <b>inverts to white</b> on black screens and lights up the right tab for every page.</p></div>
+      <div class="box"><h3>Feedback toasts</h3><p>Short messages confirm actions: <b>Removed from saved</b>, Logged in, Account updated.</p></div>
+      <div class="box"><h3>Smart inputs</h3><p>Number keypads for dates, <b>auto-advance</b> between date boxes and automatic slashes.</p></div>
+    </div>
+  </section>
+
+  <!-- 17. iteration -->
+  <section class="reveal" aria-labelledby="t-iter">
+    <h2 class="section-title" id="t-iter"><span class="num">15</span> Tested on a Real Phone, Refined in Small Steps</h2>
+    <div class="box" style="place-items:stretch;padding:clamp(18px,3vw,30px);min-height:0;overflow-x:auto">
+      <table class="bp">
+        <thead><tr><th scope="col">Area</th><th scope="col">What I saw</th><th scope="col">What changed</th></tr></thead>
+        <tbody>
+          <tr><td>Active tab</td><td>A white oval highlight felt "too perfect" and heavy</td><td>A 1px underline and dimmed inactive icons</td></tr>
+          <tr><td>Search field</td><td>Two X icons, and one closed the screen</td><td>A single X that only clears the text</td></tr>
+          <tr><td>Form errors</td><td>Browser pop-up bubbles broke the visual style</td><td>Custom messages under each field, in red</td></tr>
+          <tr><td>Tap targets</td><td>Bookmark and share were too small on a phone</td><td>All icon buttons enlarged to 42 × 42 px</td></tr>
+          <tr><td>Back button</td><td>When pinned, it covered page titles while scrolling</td><td>A white top bar that content scrolls behind</td></tr>
+          <tr><td>Transitions</td><td>Home flashed for a split second between pages</td><td>The new page fades in over a solid old page</td></tr>
+          <tr><td>Launch</td><td>Replaying on every return to Home felt slow</td><td>Plays once per visit, only when starting on Home</td></tr>
+          <tr><td>Naming</td><td>"History" sounded technical</td><td>Renamed "Recently Read"</td></tr>
+          <tr><td>Plan text</td><td>Small-caps body copy was hard to read</td><td>Regular Playfair at 13px with more line height</td></tr>
+          <tr><td>Account buttons</td><td>Edit and Save were small, with no way to back out</td><td>Login-sized buttons plus a Cancel button</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 18. accessibility and content -->
+  <section class="reveal" aria-labelledby="t-access">
+    <h2 class="section-title" id="t-access"><span class="num">16</span> Beautiful and Usable</h2>
+    <div class="split">
+      <div>
+        <h3 class="label">Accessibility</h3>
+        <ul class="points">
+          <li><b>Touch targets</b> of at least 42px for icon buttons and 36px tall text buttons.</li>
+          <li><b>Contrast:</b> black on white and white on black for all interface text, with a lighter error red on dark screens.</li>
+          <li><b>Labels:</b> every icon-only control has a spoken label (Back, Bookmark, Share, Clear search, tab names).</li>
+          <li><b>Errors</b> are announced to screen readers and tied to their fields.</li>
+          <li><b>Readable type:</b> long text uses regular serif, never small caps, and motion respects the reduced-motion setting.</li>
+        </ul>
+      </div>
+      <div class="box goal">
+        <h3 class="label" style="margin:0">Real words, not lorem ipsum</h3>
+        <p class="prose">To judge layouts honestly, every card has a real article: <b>29 stories</b> with titles, authors, dates, read times and 2–3 paragraphs each.</p>
+        <ul class="cats" aria-label="Articles per category">
+          <li>Fashion · 6</li><li>Beauty · 5</li><li>Living in Style · 4</li><li>Men's · 4</li><li>Celebrity · 4</li><li>Culture · 4</li><li>Spotlight · 1</li><li>Wellness · 1</li>
+        </ul>
+        <p class="prose">The UX writing follows the brand voice: short, warm and specific, like "Only the fields you fill in will be changed."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 19. outcome and next steps -->
+  <section class="reveal" aria-labelledby="t-outcome">
+    <h2 class="section-title" id="t-outcome"><span class="num">17</span> Outcome &amp; Next Steps</h2>
+    <div class="split">
+      <div class="stack">
+        <p class="prose">A <b>complete, clickable mobile app prototype</b> that covers every core journey (browse, read, discover, save, sign up, log in and manage an account) in one consistent editorial language.</p>
+        <p class="prose">Because the prototype runs on a real phone, every decision was checked under real conditions: thumb reach, scroll behaviour, transitions and readability at arm's length.</p>
+        <div class="box goal">
+          <h3 class="label" style="margin:0">Reflection</h3>
+          <p class="prose">The biggest lesson was that <b>luxury lives in the small things</b>: a 1px line instead of a pill, a heading that scrolls behind a bar instead of under a button, a launch animation that knows when to stay away.</p>
+        </div>
+      </div>
+      <div>
+        <h3 class="label">Where it goes next</h3>
+        <ul class="points">
+          <li><b>Usability testing</b> with 5–8 readers to validate the proto-personas and measure task success for save, search and sign-up.</li>
+          <li>A <b>subscription checkout</b> flow and plan comparison, including trial and cancellation.</li>
+          <li><b>Onboarding</b> to pick favourite categories and personalise the Home feed.</li>
+          <li><b>Reading progress</b>, so Recently Read can resume where you stopped.</li>
+          <li><b>Offline issues</b> and download states for The Collector tier.</li>
+          <li>A <b>dark reading mode</b> and adjustable text size.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20. try it -->
+  <section class="reveal" aria-labelledby="t-try">
+    <h2 class="section-title" id="t-try"><span class="num">18</span> Try the Prototype</h2>
+    <div class="split">
+      <ol class="steps">
+        <li>Open the prototype on your phone. On a computer it appears inside a phone frame.</li>
+        <li>Swipe a carousel on Home and open a story.</li>
+        <li>Tap the bookmark, then log in with the demo account when asked.</li>
+        <li>Open the Saved tab to find the story waiting there.</li>
+        <li>Try Discover: search for a word or tap a category.</li>
+        <li>Visit Profile to edit your details or look at the plans.</li>
+      </ol>
+      <div class="stack">
+        <div class="box goal">
+          <h3 class="label" style="margin:0">Demo account</h3>
+          <dl class="demo"><div><dt>Email</dt><dd>demo@velour.test</dd></div><div><dt>Password</dt><dd>velour2026</dd></div></dl>
+        </div>
+        <p class="prose" style="font-size:15px">The demo account is for testing only, so please don't enter a real password.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 21. see it live -->
+  <section class="end reveal" aria-label="Try the prototype">
+    <img class="piece cs-piece cs-piece--end sway" src="images/scrapbook/flower-stem.webp" alt="" aria-hidden="true" loading="lazy">
+    <span class="pose cs-pose" aria-hidden="true"><img src="images/scrapbook/pose-coffee.webp" width="383" height="500" alt=""><img src="images/scrapbook/pose-chin2.webp" width="380" height="500" alt=""></span>
+    <span class="head__line" aria-hidden="true"></span>
+    <p class="kicker" style="margin:0">Try it yourself</p>
+    <div class="btns">
+      <a class="gbtn gbtn--solid" href="https://kadelrosario.github.io/Velour/" target="_blank" rel="noopener">Try the prototype
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="gbtn gbtn--line" href="my-projects.html">All projects</a>
+    </div>
+  </section>
+</main>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot">
+  <button type="button" aria-label="Close">×</button>
+  <img alt="">
+</dialog>
+
+<a class="back" href="my-projects.html">Back to My Projects</a>   <!-- pinned top-left (css/scrapbook.css) -->
+
+<!-- bottom menu: the same on every page (icons drawn here, no icon library needed) -->
+<nav class="menu" aria-label="Main">
+  <a href="index.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11.2 12 3.8l9 7.4V20a1 1 0 0 1-1 1h-5.2v-5.6H9.2V21H4a1 1 0 0 1-1-1z"/></svg>
+    <span class="sr-only">Home</span>
+  </a>
+  <a href="about-me.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.6" r="4.3"/><path d="M3.6 21c0-4.6 3.8-7.4 8.4-7.4s8.4 2.8 8.4 7.4z"/></svg>
+    <span class="sr-only">About Me</span>
+  </a>
+  <a href="my-projects.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.5 5.6A1.6 1.6 0 0 1 4.1 4h4.8l2.2 2.3h8.8a1.6 1.6 0 0 1 1.6 1.6v10.5a1.6 1.6 0 0 1-1.6 1.6H4.1a1.6 1.6 0 0 1-1.6-1.6z"/></svg>
+    <span class="sr-only">My Projects</span>
+  </a>
+  <a href="contact-me.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.7 10.6a15.6 15.6 0 0 0 6.7 6.7l2.2-2.2a1 1 0 0 1 1-.25 11.5 11.5 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.58 3.6a1 1 0 0 1-.25 1z"/></svg>
+    <span class="sr-only">Contact Me</span>
+  </a>
+</nav>
+<script src="js/site.js"></script>
+<script src="js/case-study.js"></script>   <!-- banner light, lightbox, reveal -->
+</body>
+</html>
