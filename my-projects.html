@@ -76,7 +76,6 @@
   .projects.from-right .proj { animation: slideIn .5s cubic-bezier(.2,.7,.2,1) both; }
   .projects.from-left .proj { --from: -60px; animation: slideIn .5s cubic-bezier(.2,.7,.2,1) both; }
   @keyframes slideIn { from { opacity: 0; translate: var(--from, 60px) 0; } }
-  .pager--bottom { margin-top: auto; }
   .pager { display: flex; justify-content: center; align-items: center; gap: 18px; }
   .pager__arrow { display: grid; place-items: center; width: 50px; height: 50px; padding: 0; border-radius: var(--wobbly); color: var(--ink); background: var(--card);
     border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; transition: translate .2s ease, box-shadow .2s ease, opacity .3s ease; }
@@ -277,47 +276,29 @@
       dotsBox.append(d);
     }
     pager.hidden = false;
-    // a copy of the arrows for the bottom of the carousel (shown when a page has empty space)
-    const bottom = pager.cloneNode(true);
-    bottom.classList.add('pager--bottom'); bottom.hidden = true;
-    bottom.setAttribute('aria-label', 'Project pages, bottom');
-    bottom.querySelector('[role="status"]').remove();
-    [bottom, ...bottom.querySelectorAll('[id]')].forEach((el) => el.removeAttribute('id'));
-    pager.after(bottom);
-    const bars = [pager, bottom].map((el) => {
-      const [prev, next] = el.querySelectorAll('.pager__arrow');
-      return { el, prev, next, dots: [...el.querySelectorAll('.pager__dot')] };
-    });
-    let tallest = 0, heights = [];                // filled in by lockHeight()
+    const prev = document.getElementById('pagePrev'), next = document.getElementById('pageNext'), dots = [...dotsBox.children];
     function show() {
       cards.forEach((c, i) => { c.hidden = Math.floor(i / PER_PAGE) !== page; });
-      for (const b of bars) {
-        b.dots.forEach((d, i) => i === page ? d.setAttribute('aria-current', 'page') : d.removeAttribute('aria-current'));
-        b.prev.disabled = page === 0; b.next.disabled = page === pages - 1;
-      }
-      bottom.hidden = !(tallest - (heights[page] || tallest) > 150);   // only when there is empty space to fill
+      dots.forEach((d, i) => i === page ? d.setAttribute('aria-current', 'page') : d.removeAttribute('aria-current'));
+      prev.disabled = page === 0; next.disabled = page === pages - 1;
     }
     function go(to) {
       if (to === page || to < 0 || to >= pages) return;
       list.classList.remove('from-left', 'from-right');
       void list.offsetWidth;                     // restart the slide
       list.classList.add(to > page ? 'from-right' : 'from-left');
-      const hadFocus = bottom.contains(document.activeElement);
       page = to; show();
-      if (hadFocus) bars[0].dots[page].focus({ preventScroll: true });   // keep the keyboard near the new projects
       status.textContent = `Page ${page + 1} of ${pages}`;
       history.replaceState(history.state, '', page ? '#page-' + (page + 1) : location.pathname + location.search);   // Back returns to this page
       list.scrollIntoView({ block: 'start' });
     }
-    for (const b of bars) {
-      b.prev.addEventListener('click', () => go(page - 1));
-      b.next.addEventListener('click', () => go(page + 1));
-      b.dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
-      b.el.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') go(page - 1);
-        if (e.key === 'ArrowRight') go(page + 1);
-      });
-    }
+    prev.addEventListener('click', () => go(page - 1));
+    next.addEventListener('click', () => go(page + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    pager.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') go(page - 1);
+      if (e.key === 'ArrowRight') go(page + 1);
+    });
     // swipe on touch screens
     let x0 = null, y0 = 0;
     list.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
@@ -330,22 +311,6 @@
     const asked = Number((location.hash.match(/^#page-(\d+)$/) || [])[1]);
     if (asked >= 1 && asked <= pages) page = asked - 1;
     show();
-
-    // fixed height: every page is as tall as the fullest one, so the footer never jumps up
-    const box = document.getElementById('carousel');
-    let lastWidth = 0;
-    function lockHeight() {
-      lastWidth = box.clientWidth;
-      const current = page;
-      box.style.minHeight = ''; tallest = 0; heights = [];
-      for (page = 0; page < pages; page++) { show(); bottom.hidden = true; heights[page] = list.offsetHeight + pager.offsetHeight + 34; }
-      tallest = Math.max(...heights);
-      page = current; show();
-      box.style.minHeight = tallest + 'px';
-    }
-    lockHeight();
-    addEventListener('resize', () => { if (box.clientWidth !== lastWidth) lockHeight(); });
-    document.fonts?.ready.then(lockHeight);   // the text can wrap differently once the fonts load
   })();
 </script>
 <script data-goatcounter="https://kadelrosario.goatcounter.com/count"
