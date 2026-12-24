@@ -24,13 +24,13 @@
     range.addEventListener('input', set); set();
   }
 
-  // screenshots open larger
+  // screenshots open larger (data-full: a bigger file to show instead)
   const box = document.getElementById('lightbox');
   if (box) {
     const big = box.querySelector('img');
     document.querySelectorAll('img.zoom').forEach((img) => {
       img.tabIndex = 0; img.setAttribute('role', 'button');
-      const open = () => { big.src = img.src; big.alt = img.alt; box.showModal(); };
+      const open = () => { big.src = img.dataset.full || img.src; big.alt = img.alt; box.classList.toggle('lightbox--full', !!img.dataset.full); box.showModal(); box.scrollTo(0, 0); };
       img.addEventListener('click', open);
       img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
     });
