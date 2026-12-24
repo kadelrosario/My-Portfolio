@@ -107,6 +107,23 @@
     .iter td:nth-child(2)::before { content: 'Saw: '; font-family: var(--type); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--marker); }
     .iter td:nth-child(3)::before { content: 'Changed: '; font-family: var(--type); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--marker); }
   }
+
+  /* all 54 screens: the big number beside the poster */
+  #screens { scroll-margin-top: 74px; }
+  .wall { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+  .wall .shot { width: 100%; margin: 0; }
+  .wall .shot figcaption { text-align: center; }
+  .wall__big { margin: 0; font-family: 'Playfair Display SC', Georgia, serif; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; color: #111; }
+  .wall__big b { display: block; font-family: 'Playfair Display', Georgia, serif; font-weight: 500; font-variant-numeric: lining-nums; font-size: clamp(120px, 16vw, 210px); line-height: 1; letter-spacing: -.02em; }
+  .wall__list { margin: 0; padding: 0; list-style: none; }
+  .wall__list li { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: baseline; padding: 10px 0; border-top: 2px dashed var(--gold-soft); font-size: 18px; line-height: 1.4; color: var(--ink-soft); }
+  .wall__list b { font-family: var(--bubble); font-weight: 400; font-size: 24px; line-height: 1; color: var(--marker); }
+  /* enlarged on a small screen it stays big enough to read, and can be swiped around */
+  @media (max-width: 900px) {
+    .wall { grid-template-columns: minmax(0, 1fr); }
+    dialog.lightbox--full img { width: 1800px; max-width: none; }
+    dialog.lightbox--full button { float: left; left: calc(100% - 56px); margin: 10px 0 -56px; }
+  }
 </style>
 </head>
 <body>
@@ -173,7 +190,7 @@
       </div>
     </div>
     <ul class="stats stats--6" style="margin-top:34px">
-      <li><b>18</b><span>Screens &amp; states</span></li>
+      <li><b>54</b><span>Screens &amp; states</span></li>
       <li><b>29</b><span>Articles written</span></li>
       <li><b>8</b><span>Categories</span></li>
       <li><b>4</b><span>Tabs</span></li>
@@ -182,9 +199,29 @@
     </ul>
   </section>
 
+  <!-- all 54 screens on one poster -->
+  <section class="reveal" id="screens" aria-labelledby="t-screens">
+    <h2 class="section-title" id="t-screens"><span class="num">02</span> All 54 Screens</h2>
+    <div class="wall">
+      <div class="stack">
+        <p class="wall__big"><b>54</b> Screens &amp; States</p>
+        <p class="prose">The whole app on one page. It counts every screen, and the states readers meet along the way: <b>empty, filled in, a mistake, saved and logged out</b>.</p>
+        <ul class="wall__list">
+          <li><b>8</b>Loading and homepage</li>
+          <li><b>8</b>Articles</li>
+          <li><b>14</b>Categories, search and newsletter</li>
+          <li><b>7</b>Saved and recently read</li>
+          <li><b>10</b>Login and sign-up</li>
+          <li><b>7</b>My Account and subscription</li>
+        </ul>
+      </div>
+      <figure class="shot"><div class="frame"><img class="zoom" src="images/case-studies/velour/all-screens.jpg" data-full="images/case-studies/velour/all-screens-large.jpg" width="1200" height="1813" loading="lazy" alt="All 54 Velour screens and states in rows on a black background, from the loading screen to logging out"></div><figcaption>Click or tap to look closer</figcaption></figure>
+    </div>
+  </section>
+
   <!-- 4. the challenge -->
   <section class="reveal" aria-labelledby="t-challenge">
-    <h2 class="section-title" id="t-challenge"><span class="num">02</span> The Challenge</h2>
+    <h2 class="section-title" id="t-challenge"><span class="num">03</span> The Challenge</h2>
     <div class="split">
       <div class="stack">
         <div>
@@ -210,7 +247,7 @@
 
   <!-- 5. audience -->
   <section class="reveal" aria-labelledby="t-audience">
-    <h2 class="section-title" id="t-audience"><span class="num">03</span> Who the App Is For</h2>
+    <h2 class="section-title" id="t-audience"><span class="num">04</span> Who the App Is For</h2>
     <p class="prose" style="margin-bottom:18px">These are <b>proto-personas</b>: assumptions built from the brief and the magazine's positioning, used to guide design decisions and meant to be validated through user research next.</p>
     <div class="cards">
       <div class="box persona"><h3>The Curious Reader</h3><p class="who">25–34 · reads on the commute and before bed</p>
@@ -227,7 +264,7 @@
 
   <!-- 6. principles -->
   <section class="reveal" aria-labelledby="t-principles">
-    <h2 class="section-title" id="t-principles"><span class="num">04</span> Five Rules Behind Every Screen</h2>
+    <h2 class="section-title" id="t-principles"><span class="num">05</span> Five Rules Behind Every Screen</h2>
     <div class="cards">
       <div class="box"><span class="roman">I</span><h3>Quiet luxury</h3><p>Restraint over decoration. Black, white and warm neutrals let <b>photography carry the colour</b>.</p></div>
       <div class="box"><span class="roman">II</span><h3>Thin lines, not heavy shapes</h3><p>Active states use a <b>1px underline</b> and dimming instead of pills, echoing print rules and the logo's hairline stroke.</p></div>
@@ -239,7 +276,7 @@
 
   <!-- 7. information architecture -->
   <section class="reveal" aria-labelledby="t-ia">
-    <h2 class="section-title" id="t-ia"><span class="num">05</span> Four Tabs, One Reading Layer</h2>
+    <h2 class="section-title" id="t-ia"><span class="num">06</span> Four Tabs, One Reading Layer</h2>
     <p class="prose" style="margin-bottom:18px">The app is organised around a fixed bottom tab bar. Articles open as a <b>full-screen layer above whichever tab you're in</b>, so readers never lose their place, and Back always returns them to where they came from.</p>
     <div class="tabs">
       <div class="box"><h3><small>Tab 1</small>Home</h3><ul><li>Hero film + logo</li><li>The Latest feature cards</li><li>Six section carousels</li><li>Essays between sections</li><li>See more → category page</li></ul></div>
@@ -252,7 +289,7 @@
 
   <!-- 8. key user flows -->
   <section class="reveal" aria-labelledby="t-flows">
-    <h2 class="section-title" id="t-flows"><span class="num">06</span> Three Journeys That Shape the App</h2>
+    <h2 class="section-title" id="t-flows"><span class="num">07</span> Three Journeys That Shape the App</h2>
     <h3 class="label flow-title">1 · Read and save a story</h3>
     <ol class="flow flow--6">
       <li><b>Home</b>Swipe a carousel</li>
@@ -284,7 +321,7 @@
 
   <!-- 9. the look -->
   <section class="reveal" aria-labelledby="t-look">
-    <h2 class="section-title" id="t-look"><span class="num">07</span> Typography &amp; Colour</h2>
+    <h2 class="section-title" id="t-look"><span class="num">08</span> Typography &amp; Colour</h2>
     <div class="split">
       <div class="stack">
         <ul class="swatches" style="grid-template-columns: repeat(4, minmax(0, 1fr))">
@@ -316,7 +353,7 @@
 
   <!-- 10. components -->
   <section class="reveal" aria-labelledby="t-kit">
-    <h2 class="section-title" id="t-kit"><span class="num">08</span> A Small, Consistent Kit</h2>
+    <h2 class="section-title" id="t-kit"><span class="num">09</span> A Small, Consistent Kit</h2>
     <div class="cards">
       <div class="box"><h3>Editorial card</h3><p>Image (4:5), category, read time and date, title and byline. Cards show <b>2.3 per screen</b>, so the third peeks in as a swipe hint. One card style is used in every carousel and grid.</p></div>
       <div class="box"><h3>Buttons &amp; controls</h3><p>Primary: black, 120 × 36, small caps. Secondary: a 1px outline. Icon buttons are <b>42 × 42 circles</b>, enlarged after testing on a real phone.</p></div>
@@ -327,7 +364,7 @@
 
   <!-- 11. launch, home and browsing -->
   <section class="reveal" aria-labelledby="t-home">
-    <h2 class="section-title" id="t-home"><span class="num">09</span> First Impressions &amp; Browsing</h2>
+    <h2 class="section-title" id="t-home"><span class="num">10</span> First Impressions &amp; Browsing</h2>
     <div class="split">
       <ul class="points">
         <li><b>A brand moment.</b> The wordmark writes itself onto black, then fades into the feed. It plays <b>once per visit</b>, not every time you return to Home.</li>
@@ -345,7 +382,7 @@
 
   <!-- 12. reading -->
   <section class="reveal" aria-labelledby="t-read">
-    <h2 class="section-title" id="t-read"><span class="num">10</span> An Article Page That Gets Out of the Way</h2>
+    <h2 class="section-title" id="t-read"><span class="num">11</span> An Article Page That Gets Out of the Way</h2>
     <div class="split split--flip">
       <ul class="points">
         <li><b>Pinned controls.</b> Back, Bookmark and Share stay fixed at the top on a white bar, so text scrolls behind them instead of under them.</li>
@@ -362,7 +399,7 @@
 
   <!-- 13. discover -->
   <section class="reveal" aria-labelledby="t-discover">
-    <h2 class="section-title" id="t-discover"><span class="num">11</span> Search That Feels Like a Contents Page</h2>
+    <h2 class="section-title" id="t-discover"><span class="num">12</span> Search That Feels Like a Contents Page</h2>
     <div class="split">
       <ul class="points">
         <li><b>A different mode.</b> The Discover tab turns the screen black and inverts the tab bar to white, so search feels distinct from reading.</li>
@@ -380,7 +417,7 @@
 
   <!-- 14. library -->
   <section class="reveal" aria-labelledby="t-library">
-    <h2 class="section-title" id="t-library"><span class="num">12</span> Your Stories, Kept</h2>
+    <h2 class="section-title" id="t-library"><span class="num">13</span> Your Stories, Kept</h2>
     <div class="split split--flip">
       <ul class="points">
         <li><b>Saved.</b> A grid of bookmarked stories. Tapping the bookmark under a card removes it with a fade and a confirmation toast.</li>
@@ -397,7 +434,7 @@
 
   <!-- 15. account -->
   <section class="reveal" aria-labelledby="t-account">
-    <h2 class="section-title" id="t-account"><span class="num">13</span> Log In, Sign Up, Manage</h2>
+    <h2 class="section-title" id="t-account"><span class="num">14</span> Log In, Sign Up, Manage</h2>
     <div class="signin">
       <ul class="points">
         <li><b>One page, two buttons.</b> Login and Sign Up sit side by side at the top of My Account. The current one is solid black, and the title and buttons stay put while the form slides in.</li>
@@ -430,7 +467,7 @@
 
   <!-- 16. interaction and motion -->
   <section class="reveal" aria-labelledby="t-motion">
-    <h2 class="section-title" id="t-motion"><span class="num">14</span> The Details You Feel, Not See</h2>
+    <h2 class="section-title" id="t-motion"><span class="num">15</span> The Details You Feel, Not See</h2>
     <div class="cards">
       <div class="box"><h3>Swipe and drag</h3><p>Carousels swipe on touch and drag with a mouse; a drag <b>never triggers an accidental tap</b>.</p></div>
       <div class="box"><h3>Layered navigation</h3><p>Articles slide in from the right, and Back <b>restores your exact scroll position</b>.</p></div>
@@ -443,7 +480,7 @@
 
   <!-- 17. iteration -->
   <section class="reveal" aria-labelledby="t-iter">
-    <h2 class="section-title" id="t-iter"><span class="num">15</span> Tested on a Real Phone, Refined in Small Steps</h2>
+    <h2 class="section-title" id="t-iter"><span class="num">16</span> Tested on a Real Phone, Refined in Small Steps</h2>
     <div class="box" style="place-items:stretch;padding:clamp(18px,3vw,30px);min-height:0;overflow-x:auto">
       <table class="bp iter">
         <thead><tr><th scope="col">Area</th><th scope="col">What I saw</th><th scope="col">What changed</th></tr></thead>
@@ -466,7 +503,7 @@
 
   <!-- 18. accessibility and content -->
   <section class="reveal" aria-labelledby="t-access">
-    <h2 class="section-title" id="t-access"><span class="num">16</span> Beautiful and Usable</h2>
+    <h2 class="section-title" id="t-access"><span class="num">17</span> Beautiful and Usable</h2>
     <div class="split">
       <div>
         <h3 class="label">Accessibility</h3>
@@ -491,7 +528,7 @@
 
   <!-- 19. outcome and next steps -->
   <section class="reveal" aria-labelledby="t-outcome">
-    <h2 class="section-title" id="t-outcome"><span class="num">17</span> Outcome &amp; Next Steps</h2>
+    <h2 class="section-title" id="t-outcome"><span class="num">18</span> Outcome &amp; Next Steps</h2>
     <div class="split">
       <div class="stack">
         <p class="prose">A <b>complete, clickable mobile app prototype</b> that covers every core journey (browse, read, discover, save, sign up, log in and manage an account) in one consistent editorial language.</p>
@@ -517,7 +554,7 @@
 
   <!-- 20. try it -->
   <section class="reveal" aria-labelledby="t-try">
-    <h2 class="section-title" id="t-try"><span class="num">18</span> Try the Prototype</h2>
+    <h2 class="section-title" id="t-try"><span class="num">19</span> Try the Prototype</h2>
     <div class="split">
       <ol class="steps">
         <li>Open the prototype on your phone. On a computer it appears inside a phone frame.</li>
