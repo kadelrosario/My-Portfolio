@@ -26,18 +26,186 @@
 <script src="js/scrapbook.js?v=13"></script>
 <link rel="stylesheet" href="css/case-study.css?v=13">   <!-- shared case study layout -->
 <style>
-  .goal { place-items: stretch; align-content: start; gap: 12px; padding: 26px; min-height: 0; }
-  .danfo { font-family: 'Danfo', 'Cinzel', serif; line-height: 1; }
-  .mono { font-family: 'Cutive Mono', 'Courier New', monospace; }
-  .ds .danfo { font-size: clamp(34px, 3.4vw, 46px); line-height: 1.1; color: #a92b35; }
-  .ds .mono { font-size: clamp(19px, 1.8vw, 24px); line-height: 1.5; color: #191919; }
+  .goal { place-items: stretch; align-content: start; gap: 12px; padding: 24px; min-height: 0; }
+  h4 { margin: 0; }
+  h4.label { font-family: var(--type); font-weight: 400; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--marker); }
+  .cards h4 { font-family: var(--bubble); font-weight: 400; font-size: 20px; line-height: 1.25; color: var(--ink); }
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 900px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+  .small { max-width: 68ch; font-size: 16px; line-height: 1.55; color: var(--ink-soft); }
+  .small b { color: var(--ink); }
 
-  /* phones side by side */
-  .phones { display: grid; grid-template-columns: repeat(2, minmax(0, 250px)); gap: 22px; justify-content: center; }
-  .phones--3 { grid-template-columns: repeat(3, minmax(0, 220px)); gap: 16px; }
+  /* parts and the topics inside them */
+  .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(44px, 6vh, 64px); scroll-margin-top: 80px; }
+  .part .section-title { margin-bottom: 0; }
+  .part__intro { margin-top: calc(-1 * clamp(20px, 3vh, 36px)); }
+  .sub { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; scroll-margin-top: 74px; }
+  .sub + .sub { padding-top: clamp(36px, 5vh, 54px); border-top: 2px dashed var(--gold-soft); }
+  .sub__title { margin: 0; font-family: var(--bubble); font-weight: 400; font-size: clamp(21px, 2.2vw, 28px); line-height: 1.25; color: var(--ink); }
+  .stack { gap: 20px; }
+  .pair { gap: 28px clamp(28px, 4vw, 56px); align-items: start; }
+  @media (min-width: 901px) { .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } .split--flip { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+  .pair > div:not(.stack) > h4 { margin-bottom: 16px; }
+
+  /* table of contents: a taped page, four columns on a computer and one on a phone */
+  .toc { position: relative; padding: clamp(26px, 3.4vw, 44px) clamp(20px, 3.4vw, 46px) clamp(24px, 3vw, 38px); background: #fffdf8; scroll-margin-top: 60px;
+    box-shadow: 0 2px 3px rgba(0,0,0,.12), 6px 8px 0 rgba(31,28,26,.1); }
+  .toc h2 { margin: 0; font-family: var(--bubble); font-weight: 400; font-size: clamp(25px, 3vw, 38px); line-height: 1.15; color: var(--ink); }
+  .toc__hint { margin: 8px 0 24px; font-size: 17px; line-height: 1.5; color: var(--ink-soft); }
+  .toc__hint b { font-weight: 400; color: var(--ink); background: #f7e7a6; padding: 1px 6px; }
+  .toc__list, .toc__list ol { margin: 0; padding: 0; list-style: none; }
+  .toc .toc__list { columns: 4 220px; column-gap: 34px; }
+  .toc__list > li { break-inside: avoid; margin-bottom: 24px; }
+  .toc__part { display: flex; align-items: baseline; gap: 9px; margin-bottom: 4px; font-family: var(--bubble); font-size: 19px; line-height: 1.25; color: var(--ink); text-decoration: none; }
+  .toc__part span { font-family: var(--type); font-size: 13px; color: var(--marker); }
+  .toc__list ol a { display: block; padding: 5px 8px 5px 26px; font-size: 16.5px; line-height: 1.35; color: var(--ink-soft); text-decoration: none; border-radius: 4px; }
+  .toc__list a:hover, .toc__list a:focus-visible { color: var(--marker); text-decoration: underline; text-underline-offset: 3px; }
+  .toc__list ol a.is-here { color: var(--ink); background: #f7e7a6; }
+
+  /* the note that opens the contents from anywhere, pinned opposite "Back to My Projects" */
+  .toc-btn { position: fixed; z-index: 50; top: 14px; right: 14px; rotate: 2.5deg; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 15px 6px; border: 0; cursor: pointer;
+    font-family: var(--hand); font-size: 18px; font-weight: 700; color: var(--ink); background: #f7e7a6; box-shadow: 2px 3px 6px rgba(0,0,0,.18);
+    opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s, rotate .2s ease; }
+  .toc-btn.is-shown { opacity: 1; visibility: visible; }
+  .toc-btn:hover, .toc-btn:focus-visible { rotate: 0deg; }
+  .toc-btn:focus-visible { outline: 2.5px dashed var(--ink); outline-offset: 3px; }
+  .toc-btn svg { width: 17px; height: 17px; }
+  dialog.toc-panel { position: fixed; inset: 14px 14px auto auto; margin: 0; width: min(380px, calc(100vw - 28px)); max-width: none; max-height: calc(100dvh - 28px); padding: 0; border: 0; overflow: hidden; background: #fffdf8; box-shadow: 8px 10px 0 rgba(0,0,0,.25); }
+  dialog.toc-panel[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  dialog.toc-panel::backdrop { background: rgba(31,28,26,.45); }
+  .toc-panel__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 12px 22px; border-bottom: 2px dashed var(--gold-soft); }
+  .toc-panel__top h2 { margin: 0; font-family: var(--bubble); font-weight: 400; font-size: 23px; color: var(--ink); }
+  .toc-panel__top button { width: 44px; height: 44px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--mustard); color: var(--ink); font-family: var(--bubble); font-size: 21px; line-height: 1; cursor: pointer; }
+  .toc-panel .toc__list { overflow-y: auto; overscroll-behavior: contain; padding: 18px 16px 24px 22px; }
+  .toc-panel .toc__list ol a { padding-block: 8px; }
+  @media (max-width: 620px) { .toc-btn { top: 10px; right: 10px; font-size: 16px; padding-inline: 12px; } .toc-panel .toc__list ol a { padding-block: 10px; } }
+  @media (max-width: 360px) { .toc-btn { font-size: 15px; padding-inline: 10px; gap: 6px; } }
+  @media (prefers-reduced-motion: reduce) { .toc-btn { transition: none; } }
+  @media print { .toc-btn, .toc-panel { display: none !important; } }
+
+  .stats { margin: 6px 0 0; }
+  .stats--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  @media (max-width: 900px) { .stats--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .stats--6 li:nth-child(4) { border-left: 0; } }
+  @media (max-width: 480px) { .stats--6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stats--6 li:nth-child(odd) { border-left: 0; } .stats--6 li:nth-child(4) { border-left: 2px dashed var(--gold-soft); } }
+
+  /* flows */
+  .flow--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .flow--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (min-width: 761px) { .flow--4 li:nth-child(4n+1)::after, .flow--6 li:nth-child(3n+1)::after { display: none; } .flow li + li::after { content: '\279C'; left: -9px; top: 50%; } }
+  @media (max-width: 760px) { .flow--4, .flow--6 { grid-template-columns: minmax(0, 1fr); } }
+
+  /* phone screens side by side */
+  .phones { display: grid; gap: 16px; justify-content: center; align-items: start; }
+  .phones--1 { grid-template-columns: minmax(0, 270px); }
+  .phones--2 { grid-template-columns: repeat(2, minmax(0, 230px)); }
+  .phones--3 { grid-template-columns: repeat(3, minmax(0, 210px)); }
+  .phones--4 { grid-template-columns: repeat(4, minmax(0, 220px)); gap: 22px; }
+  @media (max-width: 700px) { .phones--4 { grid-template-columns: repeat(2, minmax(0, 210px)); } }
   .phones .frame { border-radius: 14px; }
-  .phones figcaption { text-align: center; }
-  @media (max-width: 560px) { .phones, .phones--3 { gap: 12px; } .phones figcaption { font-size: 14px; } }
+  .phones .frame img { border-radius: 8px; }
+  .phones figure, .shot { margin: 0; }
+  .phones figcaption, .shot figcaption { text-align: center; font-size: 18px; line-height: 1.25; }
+  .shot { width: min(100%, 440px); justify-self: center; }
+  @media (max-width: 560px) { .phones { gap: 10px; } .phones figcaption { font-size: 15px; } }
+
+  /* tables: on phones each row becomes a small stacked entry */
+  .tablebox { place-items: stretch; padding: 20px 22px 10px; min-height: 0; }
+  .tablebox .bp td { padding: 10px 14px 10px 0; line-height: 1.4; }
+  .tablebox .bp td:first-child { font-size: 18px; line-height: 1.3; white-space: normal; }
+  .tablebox tbody tr:first-child td { border-top: 2px solid var(--gold-soft); }
+  .bp td b { font-weight: 400; color: var(--ink); background: linear-gradient(transparent 58%, rgba(242,181,68,.5) 58% 92%, transparent 92%); }
+  .tablebox--scroll { overflow-x: auto; }
+  .tablebox--scroll:focus-visible { outline: 2.5px dashed var(--ink); outline-offset: 3px; }
+  .matrix { min-width: 760px; }
+  .matrix :is(th, td):nth-child(n+2):nth-child(-n+6) { text-align: center; }
+  .yes { font-family: var(--bubble); font-size: 20px; color: #2c7a4b; } .no { color: var(--ink-faint); }
+  .sums :is(th, td):nth-child(n+2) { text-align: right; padding-right: 0; padding-left: 8px; }
+  .sums tr:last-child td { border-top: 2px solid var(--ink); }
+  @media (max-width: 600px) {
+    .tablebox { padding: 18px 18px 8px; }
+    .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .rows, .rows tbody { display: block; }
+    .rows tr { display: grid; gap: 4px; padding: 12px 0; border-top: 2px dashed var(--gold-soft); }
+    .rows tr:first-child { border-top: 0; padding-top: 0; }
+    .tablebox .rows td { padding: 0; border: 0 !important; }
+    .rows td:nth-child(n+2)::before { content: attr(data-l) ': '; font-family: var(--type); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--marker); }
+    .tablebox .sums td, .tablebox .sums td:first-child { font-size: 15.5px; }
+  }
+
+  .demo { margin: 0; display: flex; flex-wrap: wrap; gap: 14px 40px; font-size: 17px; line-height: 1.5; color: var(--ink-soft); }
+  .demo dt { font-size: 14px; }
+  .demo dd { margin: 0; font-family: 'Courier New', monospace; font-size: 19px; color: var(--ink); overflow-wrap: anywhere; }
+
+  .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: baseline; padding: 12px 0; border-top: 1px solid var(--gold-soft);
+    font-size: 18px; line-height: 1.55; color: var(--ink-soft); }
+  .steps li::before { content: counter(s); font-family: var(--bubble); font-size: 24px; line-height: 1; color: var(--gold); }
+  .steps li:first-child { border-top: 0; padding-top: 0; }
+  .steps b { color: var(--ink); font-weight: 400; background: linear-gradient(transparent 58%, rgba(242,181,68,.5) 58% 92%, transparent 92%); }
+
+
+  .danfo { font-family: 'Danfo', 'Cinzel', serif; line-height: 1.1; }
+  .mono { font-family: 'Cutive Mono', 'Courier New', monospace; }
+  .ds .danfo { font-size: clamp(34px, 3.6vw, 50px); color: #a92b35; }
+  .ds .mono { font-size: clamp(19px, 1.9vw, 25px); line-height: 1.5; color: #191919; }
+  .ds .danfo small { display: block; margin-top: 8px; font-size: .5em; }
+  .hmw { margin: 0; padding: 20px 24px; font-family: 'Cutive Mono', 'Courier New', monospace; font-size: clamp(19px, 1.8vw, 24px); line-height: 1.5; color: #191919;
+    background: #fffdf8; border-left: 5px solid #a92b35; box-shadow: 3px 4px 0 rgba(31,28,26,.12); }
+  .stats--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 560px) { .stats--3 { grid-template-columns: minmax(0, 1fr); } .stats--3 li { border-left: 0 !important; } }
+
+  /* a computer screenshot with its phone version beside it */
+  .duo { display: grid; grid-template-columns: minmax(0, 2.7fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .duo--2 { grid-template-columns: minmax(0, 2.2fr) repeat(2, minmax(0, 1fr)); }
+  .duo figure, .trio figure { margin: 0; }
+  .duo figcaption, .trio figcaption { text-align: center; font-size: 17px; line-height: 1.25; }
+  .duo .phone .frame { border-radius: 14px; }
+  .duo .phone .frame img { border-radius: 8px; }
+  @media (max-width: 560px) {
+    .duo { grid-template-columns: minmax(0, 210px); justify-content: center; } .duo--2 { grid-template-columns: repeat(2, minmax(0, 210px)); }
+    .duo .wide { grid-column: 1 / -1; width: calc(100vw - 2 * var(--gutter)); max-width: 100%; }
+    .duo:not(.duo--2) { grid-template-columns: minmax(0, 1fr); } .duo:not(.duo--2) .phone { width: min(210px, 100%); justify-self: center; }
+  }
+  .trio { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 18px; align-items: start; }
+  .trio--2 { --n: 2; } .trio--4 { --n: 4; } .trio--5 { --n: 5; }
+  @media (max-width: 760px) { .trio--4, .trio--5 { --n: 2; } }
+  @media (max-width: 560px) { .trio { gap: 12px; } .trio--2.trio--stack, .trio--3 { --n: 1; } .trio figcaption { font-size: 15px; } }
+  .phones--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  @media (max-width: 900px) { .phones--6 { grid-template-columns: repeat(3, minmax(0, 200px)); } }
+  @media (max-width: 480px) { .phones--6 { grid-template-columns: repeat(2, minmax(0, 200px)); } }
+
+  /* site map: the homepage, four branches, and the pages under each */
+  .map { display: grid; gap: 18px; }
+  .map__top { justify-self: center; min-width: 220px; padding: 12px 20px; text-align: center; font-family: 'Cutive Mono', monospace; font-size: 20px; color: #fff; background: #a92b35; }
+  .map__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 18px 0 0; list-style: none; border-top: 3px solid #a92b35; }
+  .map__row > li { display: grid; align-content: start; gap: 8px; font-family: 'Cutive Mono', monospace; font-size: 17px; line-height: 1.4; text-align: center; }
+  .map__row b { padding: 11px 10px; font-weight: 400; color: #fff; background: #a92b35; }
+  .map__row span { padding: 9px 10px; color: #191919; background: #fffdf8; border: 2px solid #a92b35; }
+  .map__row .member b { background: #191919; } .map__row .member span { color: #fff; background: #191919; border-color: #191919; }
+  @media (max-width: 760px) { .map__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 420px) { .map__row { grid-template-columns: minmax(0, 1fr); } }
+
+  /* journeys: steps in a row, wrapping onto the next line */
+  .trails { display: grid; gap: 24px; }
+  .trail { display: flex; flex-wrap: wrap; gap: 10px 32px; margin: 10px 0 0; padding: 0 28px 0 0; list-style: none; }
+  .trail li { position: relative; padding: 9px 14px; font-family: 'Cutive Mono', monospace; font-size: 17px; line-height: 1.35; color: #191919; background: #fffdf8; border: 2px solid #a92b35; }
+  .trail li:first-child, .trail li:last-child { color: #fff; background: #a92b35; }
+  .trail li:not(:last-child)::after { content: '\279C'; position: absolute; right: -27px; top: 50%; translate: 0 -50%; color: #a92b35; }
+
+  /* interface parts, drawn live */
+  .kit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .kit .box { place-items: start; align-content: start; gap: 12px; padding: 22px; min-height: 0; text-align: left; }
+  .kit p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-soft); }
+  .kit__demo { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 7px; min-height: 44px; font-family: 'Cutive Mono', monospace; font-size: 17px; color: #191919; }
+  .kit__btn { padding: 10px 34px; color: #fff; background: #a92b35; }
+  .kit__size { min-width: 34px; padding: 5px 6px; text-align: center; color: #a92b35; background: #fff; border: 1.5px solid #a92b35; } .kit__size.on { color: #fff; background: #a92b35; }
+  .kit__select { display: flex; justify-content: space-between; width: min(230px, 100%); padding: 8px 12px; background: #fff; border: 1.5px solid #191919; }
+  .kit__dot { width: 13px; height: 13px; border-radius: 50%; background: #191919; } .kit__dot.on { background: #a92b35; }
+  .kit__qty { padding: 5px 12px; background: #d9d7d2; } .kit__qty.n { background: #fff; }
+  .kit__demo svg { width: 28px; height: 28px; fill: #a92b35; } .kit__demo .pale { opacity: .4; }
+  @media (max-width: 900px) { .kit { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .kit { grid-template-columns: minmax(0, 1fr); } }
 
   /* the menu bar, drawn at its real size (54px tall, 24px icons) */
   .bar-demo { display: grid; place-items: center; padding: 44px 16px; background: #fff; }
@@ -47,30 +215,26 @@
   .bar-demo--red .bar { color: #a92b35; background: #fff; }
   .bar svg { width: 24px; height: 24px; fill: currentColor; }
 
-  .goes, .demo { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-soft); }
-  .goes div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--gold-soft); }
-  .goes dt { font-weight: 700; color: var(--ink); }
-  .goes dd, .demo dd { margin: 0; }
-  .demo { display: flex; flex-wrap: wrap; gap: 14px 40px; }
-  .demo dt { font-size: 14px; }
-  .demo dd { font-family: 'Cutive Mono', 'Courier New', monospace; font-size: 19px; color: var(--ink); }
-  .demo .wide { flex: 1 1 100%; }
-  .demo-card { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 26px 16px; max-width: 460px; padding: 26px; border-radius: 18px;
+  .lists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 3vw, 44px); }
+  .lists h4 { margin-bottom: 14px; } .lists .points { font-size: 18px; gap: 11px; }
+  @media (max-width: 860px) { .lists { grid-template-columns: minmax(0, 1fr); } }
+
+  .demo-card { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 26px 16px; width: 100%; max-width: 460px; padding: 26px; border-radius: 18px;
     color: #fff; background: #191919; box-shadow: 0 14px 34px rgba(59,54,70,.25); }
-  .demo-card .danfo { font-size: 28px; }
-  .demo-card span { font-size: 15px; }
+  .demo-card p { margin: 0; } .demo-card .danfo { font-size: 28px; }
   .demo-card .demo { grid-column: 1 / -1; color: #cfcad6; }
-  .demo-card dd { color: #fff; }
-  .demo-card .wide dd { font-size: clamp(19px, 2vw, 25px); }
-
-  .sizes { display: grid; grid-template-columns: 2880fr 1350fr 831fr; gap: 20px; align-items: start; }   /* all three about the same height */
-  @media (max-width: 760px) { .sizes { grid-template-columns: 1536fr 946fr; } .sizes figure:first-child { grid-column: 1 / -1; } }
-
-  .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; }
-  .steps li { counter-increment: s; display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: baseline; padding: 15px 0; border-top: 1px solid var(--gold-soft);
-    font-size: 17px; line-height: 1.6; color: var(--ink-soft); }
-  .steps li::before { content: counter(s); font-family: 'Cinzel', Georgia, serif; font-size: 24px; font-weight: 700; line-height: 1; color: var(--gold); }
-  .steps li:first-child { border-top: 0; padding-top: 0; }
+  .demo dd { font-family: 'Cutive Mono', 'Courier New', monospace; } .demo-card dd { color: #fff; }
+  .demo .full { flex: 1 1 100%; } .demo-card .full dd { font-size: clamp(18px, 2vw, 25px); }
+  .cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 700px) { .cards--2 { grid-template-columns: minmax(0, 1fr); } }
+  .shot--wide { width: 100%; }
+  .plain figure { margin: 0; }
+  .plain figcaption { text-align: center; }
+  .trio--sizes { grid-template-columns: 1600fr 829fr 547fr; }   /* all three about the same height */
+  @media (max-width: 560px) { .trio--sizes { grid-template-columns: 829fr 547fr; } .trio--sizes figure:first-child { grid-column: 1 / -1; } }
+  .swatches { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 900px; }
+  .swatches li { align-content: start; }
+  @media (max-width: 560px) { .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -94,7 +258,7 @@
     <ul class="facts">
       <li><span>Type</span><b>Concept project</b></li>
       <li><span>Tools</span><b>Figma · HTML · CSS · JavaScript</b></li>
-      <li><span>Pages</span><b>Homepage to checkout</b></li>
+      <li><span>Built</span><b>December 2026 · 13 pages</b></li>
       <li><span>Live site</span><b><a href="https://kadelrosario.github.io/Vyntro-Streetwear/" target="_blank" rel="noopener">kadelrosario.github.io/<wbr>Vyntro-Streetwear</a></b></li>
     </ul>
     <div class="btns">
@@ -104,180 +268,307 @@
     <p class="note"><b>Note</b> · VYNTRO is a concept project. Product photos and names are placeholders, so the focus stays on the layout and the shopping flow. No payment is taken, no order is placed and no emails are sent.</p>
   </header>
 
-  <!-- 3. the project -->
-  <section class="reveal" aria-labelledby="t-project">
-    <h2 class="section-title" id="t-project"><span class="num">01</span> The Project</h2>
-    <div class="split">
-      <div class="stack">
-        <div class="prose">
-          <p>VYNTRO is a concept streetwear store. It was <b>designed in Figma and built as a working website</b>.</p>
-          <p>Visitors can browse eight categories, save favorites, review past purchases and go through checkout to a thank you page.</p>
-        </div>
-        <div class="box goal">
-          <h3 class="label" style="margin:0">The goal</h3>
-          <p class="prose">Keep the <b>loud brand look on every page</b>, while making the store <b>simple to use on a phone</b>.</p>
-        </div>
-      </div>
-      <figure style="margin:0">
-        <div class="frame"><img class="zoom" src="images/case-studies/vyntro/home.jpg" width="2880" height="2000" loading="lazy" alt="VYNTRO desktop homepage: the name across the top, the category list on the left, the account links on the right and a large white signature on crimson"></div>
-        <figcaption><b>Desktop homepage</b> · The name, the menu and a signature that writes itself when the page opens</figcaption>
-      </figure>
-    </div>
+  <!-- table of contents: the "Contents" note at the top right opens a copy of this list from anywhere on the page -->
+  <nav class="toc" id="contents" aria-labelledby="t-contents">
+    <span class="tape" aria-hidden="true"></span>
+    <h2 id="t-contents">Table of Contents</h2>
+    <p class="toc__hint">Jump to any part. The <b>Contents</b> note at the top right brings this list back while you read.</p>
+    <ol class="toc__list"><li><a class="toc__part" href="#project"><span>01</span>The project</a><ol><li><a href="#overview">Overview</a></li><li><a href="#goals">Goals and challenges</a></li><li><a href="#process">Process</a></li><li><a href="#sitemap">Site map</a></li><li><a href="#flows">User flows</a></li></ol></li><li><a class="toc__part" href="#look"><span>02</span>Visual design</a><ol><li><a href="#color">Color</a></li><li><a href="#type">Typography</a></li><li><a href="#signature">The signature</a></li><li><a href="#parts">Interface parts</a></li></ol></li><li><a class="toc__part" href="#pages"><span>03</span>Page by page</a><ol><li><a href="#homepage">Homepage</a></li><li><a href="#login">Login and Register</a></li><li><a href="#shop">Shop</a></li><li><a href="#product">Product page</a></li><li><a href="#kinds">Three kinds of products</a></li><li><a href="#size-guide">Size guide</a></li><li><a href="#cart">My Cart</a></li><li><a href="#checkout">Checkout</a></li><li><a href="#shipping">Shipping to another address</a></li><li><a href="#thank-you">Thank you</a></li><li><a href="#history">Purchase History</a></li><li><a href="#favorites">Favorites</a></li><li><a href="#details">My Details</a></li><li><a href="#footer">Footer and policies</a></li><li><a href="#error">Error 404</a></li></ol></li><li><a class="toc__part" href="#features"><span>04</span>Key features</a><ol><li><a href="#highlights">Feature highlights</a></li><li><a href="#bottom-menu">The bottom menu</a></li><li><a href="#menu-works">How the bottom menu works</a></li><li><a href="#one-menu">One menu on every page</a></li><li><a href="#fading">Fading pages</a></li><li><a href="#swipe">Swipeable product images</a></li><li><a href="#dropdowns">Dropdowns on phones</a></li><li><a href="#menus">Menus that know you</a></li><li><a href="#demo-card">The demo card</a></li></ol></li><li><a class="toc__part" href="#sizes"><span>05</span>Every screen size</a><ol><li><a href="#responsive">Responsive layout</a></li><li><a href="#tablet">Tablet</a></li><li><a href="#widescreen">Widescreen</a></li><li><a href="#to-phone">From desktop to phone</a></li></ol></li><li><a class="toc__part" href="#changes"><span>06</span>What changed and why</a><ol><li><a href="#dots">Dots instead of arrows</a></li><li><a href="#calmer-guide">A calmer size guide</a></li><li><a href="#account-pages">Account pages</a></li><li><a href="#tablet-empty">Tablet and empty states</a></li><li><a href="#refinements">Full list of refinements</a></li></ol></li><li><a class="toc__part" href="#hood"><span>07</span>Under the hood</a><ol><li><a href="#built">How it is built</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#testing">Testing</a></li><li><a href="#real">What is real and what is a demo</a></li></ol></li><li><a class="toc__part" href="#wrap"><span>08</span>Wrapping up</a><ol><li><a href="#takeaways">Takeaways</a></li><li><a href="#next">Next steps</a></li><li><a href="#try">Try it yourself</a></li></ol></li></ol>
+  </nav>
+
+  <!-- part 01 -->
+  <section class="part" id="project" aria-labelledby="t-project">
+    <h2 class="section-title" id="t-project"><span class="num">01</span> The project</h2>
+    <p class="prose part__intro">What VYNTRO is, what it had to solve, and how visitors move through it.</p>
+    <article class="sub reveal" id="overview">
+      <h3 class="sub__title">Overview</h3>
+      <div class="split"><div class="stack"><p class="prose">VYNTRO is a concept streetwear store. It was <b>designed in Figma and then built as a working website</b> that anyone can open and try.</p><p class="prose">It covers the whole shopping journey: browse, look closely, choose a size, save favorites, check out and look back at past purchases.</p><p class="prose"><b>The brand is loud on purpose.</b> One deep red, one heavy display typeface and a handwritten signature do most of the work. The store around them stays plain, so products are easy to find.</p></div><figure class="shot shot--wide"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-home-guest.jpg" width="1600" height="1112" loading="lazy" alt="VYNTRO homepage: the name in heavy white letters on crimson, short link lists on both sides and a large white signature"></div><figcaption>The homepage</figcaption></figure></div>
+    </article>
+    <article class="sub reveal" id="goals">
+      <h3 class="sub__title">Goals and challenges</h3>
+      <p class="prose">Four goals guided the decisions in this project. Each came with its own problem to solve.</p>
+<div class="cards cards--2"><div class="box"><h4>1. Keep the brand loud on every page</h4><p>The big VYNTRO title and red header had to feel the same from the homepage to checkout, without pushing the products too far down the page.</p></div><div class="box"><h4>2. Work on every screen</h4><p>The Figma design was drawn at 1440px. The site also had to work on small phones, tablets, laptops and very wide monitors.</p></div><div class="box"><h4>3. Make phones simple</h4><p>A desktop menu does not fit a phone. Links, categories and size charts each needed a version made for small screens and thumbs.</p></div><div class="box"><h4>4. Let people really try it</h4><p>A portfolio visitor should be able to log in, save a product and finish an order, without a real account or a real card.</p></div></div>
+<p class="hmw">In short: a store with a strong personality that still behaves like a store people already know how to use.</p>
+    </article>
+    <article class="sub reveal" id="process">
+      <h3 class="sub__title">Process</h3>
+      <p class="prose">The project moved in short rounds: <b>build a piece, publish it, look at it on real screens, then fix what felt wrong</b>.</p>
+<ol class="flow flow--4"><li><b>Design</b>Pages, colors and type were designed in Figma at 1440px wide</li><li><b>Build</b>Each page was rebuilt in HTML and CSS to match the design's positions and sizes</li><li><b>Review</b>Each round went live, then was checked on a widescreen monitor and on a phone</li><li><b>Refine</b>Spacing, menus and motion were adjusted one small change at a time</li></ol>
+<ul class="stats stats--3"><li><b>40</b><span>Saved versions, from the first build to the last fix</span></li><li><b>13</b><span>Pages, including thank you and error pages</span></li><li><b>3</b><span>Layouts besides desktop: laptop, tablet and phone</span></li></ul>
+    </article>
+    <article class="sub reveal" id="sitemap">
+      <h3 class="sub__title">Site map</h3>
+      <p class="prose">Most pages are one or two steps from the homepage. <b>Pages with a black label need a login.</b></p>
+<div class="map"><div class="map__top">Homepage</div><ul class="map__row"><li><b>Shop</b><span>Categories: New, Tops, Bottoms, Sweatshirts, Jackets, Accessories, Bags, Shoes</span><span>Product page</span><span>Size guide pop-up</span></li><li><b>My Cart</b><span>Checkout</span><span>Thank you</span></li><li><b>Login and Register</b><span>After login: Homepage</span></li><li class="member"><b>My Account</b><span>Purchase History</span><span>Favorites</span><span>My Details</span></li></ul></div>
+<p class="small"><b>From the footer:</b> Policies (shipping, refund, privacy, cookies, contact). <b>From any wrong address:</b> Error 404, with a link back to the shop.</p>
+    </article>
+    <article class="sub reveal" id="flows">
+      <h3 class="sub__title">User flows</h3>
+      <p class="prose">The three journeys the site was built around.</p>
+<div class="trails"><div><h4 class="label">Buying something</h4><ol class="trail"><li>Homepage</li><li>Category</li><li>Product</li><li>My Cart</li><li>Checkout</li><li>Demo card</li><li>Thank you</li></ol></div><div><h4 class="label">Saving a favorite</h4><ol class="trail"><li>Product</li><li>Tap the heart</li><li>Logged out? Login first</li><li>Heart turns solid</li><li>My Account</li><li>Favorites</li></ol></div><div><h4 class="label">Looking back</h4><ol class="trail"><li>Person icon or My Account</li><li>Purchase History</li><li>Favorites</li><li>My Details</li><li>Edit and save</li></ol></div></div>
+<p class="prose">Guests can browse, change their cart and check out. <b>Only favorites and account pages ask for a login</b>, at the moment they are needed.</p>
+    </article>
   </section>
 
-  <!-- 4. the look -->
-  <section class="reveal" aria-labelledby="t-look">
-    <h2 class="section-title" id="t-look"><span class="num">02</span> The Look</h2>
-    <div class="split">
-      <div class="stack">
-        <ul class="swatches" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
-          <li><i style="background:#A92B35"></i><b>Crimson</b><code>#A92B35</code>The brand</li>
-          <li><i style="background:#191919"></i><b>Ink</b><code>#191919</code>Menus</li>
-          <li><i style="background:#FFF"></i><b>White</b><code>#FFFFFF</code>Product pages</li>
-        </ul>
-        <p class="prose"><b>One strong red carries the brand.</b> Black holds the menus, and white leaves room for the products.</p>
-      </div>
-      <div class="ds" style="margin-top:0">
-        <div class="box">
-          <h3>Danfo</h3>
-          <p class="danfo">VYNTRO</p>
-          <p>For the name and big titles. Heavy and loud, so it is used sparingly.</p>
-        </div>
-        <div class="box">
-          <h3>Cutive Mono</h3>
-          <p class="mono">Tops, Bags, Shoes</p>
-          <p>For everything else. A quiet typewriter face that balances the title.</p>
-        </div>
-      </div>
-    </div>
+  <!-- part 02 -->
+  <section class="part" id="look" aria-labelledby="t-look">
+    <h2 class="section-title" id="t-look"><span class="num">02</span> Visual design</h2>
+    <p class="prose part__intro">One red, two typefaces, a signature and a small set of parts.</p>
+    <article class="sub reveal" id="color">
+      <h3 class="sub__title">Color</h3>
+      <p class="prose"><b>One red carries the whole brand.</b> Everything else stays neutral so the red never has to compete.</p>
+<ul class="swatches"><li><i style="background:#A92B35"></i><b>Crimson</b><code>#A92B35</code>Headers, homepage, login, buttons, selected items, links that act and the bottom menu</li><li><i style="background:#191919"></i><b>Ink</b><code>#191919</code>The black menu bar, the footer and the top of the size guide. It frames the page</li><li><i style="background:#FFFFFF"></i><b>White</b><code>#FFFFFF</code>Holds the content</li><li><i style="background:#F4F3EF"></i><b>Paper</b><code>#F4F3EF</code>Sits behind product images and the demo card</li></ul>
+<p class="small"><b>Contrast:</b> white on crimson is 6.8 to 1 and white on ink is 17.6 to 1. Both pass the 4.5 to 1 minimum for normal text (WCAG AA).</p>
+    </article>
+    <article class="sub reveal" id="type">
+      <h3 class="sub__title">Typography</h3>
+      <p class="prose">Two typefaces with opposite characters: <b>one shouts, one speaks quietly</b>.</p>
+<div class="ds" style="margin-top:0"><div class="box"><h4 class="label" style="margin:0">Danfo</h4><p class="danfo">VYNTRO<small>THANK YOU!</small></p><p>Used for the name, the size guide title and the message pages. It is so heavy that a little goes a long way.</p></div><div class="box"><h4 class="label" style="margin:0">Cutive Mono</h4><p class="mono">Tops, Bags, Shoes<br>$20 &nbsp;XS S M L XL</p><p>Used for menus, prices, forms, tables and paragraphs. Every letter has the same width, like a typewriter, which keeps lists and size charts neat.</p></div></div>
+<p class="small">Both fonts are stored with the site instead of loaded from another service. Titles always show in the right typeface.</p>
+    </article>
+    <article class="sub reveal" id="signature">
+      <h3 class="sub__title">The signature</h3>
+      <p class="prose"><b>The homepage logo writes itself.</b> It plays each time the homepage opens, including when someone comes back with the Back button.</p>
+<div class="trio trio--4"><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/signature-1.jpg" width="700" height="389" loading="lazy" alt="The first strokes of the Vyntro signature, white on crimson"></div><figcaption>The pen starts</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/signature-2.jpg" width="700" height="389" loading="lazy" alt="The signature with V and y written"></div><figcaption>Letter by letter</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/signature-3.jpg" width="700" height="389" loading="lazy" alt="The signature nearly complete"></div><figcaption>Almost there</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/signature-4.jpg" width="700" height="389" loading="lazy" alt="The complete Vyntro signature"></div><figcaption>Finished</figcaption></figure></div>
+<div class="cards"><div class="box"><h4>How it works</h4><p>A thick invisible pen line follows the letters in writing order and uncovers the logo as it goes.</p></div><div class="box"><h4>Timing</h4><p>The writing takes 2.6 seconds. It waits for the page to finish fading in, so the first stroke is never missed.</p></div><div class="box"><h4>Placement</h4><p>It keeps the tilt from the design, and its size changes per screen so the whole signature is always visible.</p></div></div>
+    </article>
+    <article class="sub reveal" id="parts">
+      <h3 class="sub__title">Interface parts</h3>
+      <p class="prose">A small set of parts is repeated everywhere, so each page feels familiar.</p>
+<div class="kit"><div class="box"><h4 class="label">Main button</h4><div class="kit__demo" aria-hidden="true"><span class="kit__btn">Checkout</span></div><p>One solid red block for the main action.</p></div><div class="box"><h4 class="label">Size buttons</h4><div class="kit__demo" aria-hidden="true"><span class="kit__size">XS</span><span class="kit__size on">S</span><span class="kit__size">M</span><span class="kit__size">L</span><span class="kit__size">XL</span></div><p>Outlined by default, solid when chosen.</p></div><div class="box"><h4 class="label">Dropdown</h4><div class="kit__demo" aria-hidden="true"><span class="kit__select"><span>Tops</span><span>&#8964;</span></span></div><p>Categories, account menu and size guide.</p></div><div class="box"><h4 class="label">Page dots</h4><div class="kit__demo" aria-hidden="true"><span class="kit__dot on"></span><span class="kit__dot"></span><span class="kit__dot"></span><span class="kit__dot"></span><span class="kit__dot"></span></div><p>Red marks the current page.</p></div><div class="box"><h4 class="label">Quantity</h4><div class="kit__demo" aria-hidden="true"><span class="kit__qty">-</span><span class="kit__qty n">1</span><span class="kit__qty">+</span><svg viewBox="0 0 24 24"><path d="M9 2h6l1 2h5v3H3V4h5zM4.500 8.500h15L18 22H6z"/></svg></div><p>Change the amount or remove the item.</p></div><div class="box"><h4 class="label">Favorite</h4><div class="kit__demo" aria-hidden="true"><svg class="pale" viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12.200 2 8.300 2 5.300 4.300 3 7.200 3c1.900 0 3.700 1 4.800 2.600C13.100 4 14.900 3 16.800 3 19.700 3 22 5.300 22 8.300c0 3.900-3 7.200-10 12.700z"/></svg><span>&#10140;</span><svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12.200 2 8.300 2 5.300 4.300 3 7.200 3c1.900 0 3.700 1 4.800 2.600C13.100 4 14.900 3 16.800 3 19.700 3 22 5.300 22 8.300c0 3.900-3 7.200-10 12.700z"/></svg></div><p>Pale when not saved, solid when saved.</p></div></div>
+<p class="prose">Shapes are simple, lines are thin, and only the bottom menu and the size guide pop-up cast a shadow. <b>The heavy title is the decoration.</b></p>
+    </article>
   </section>
 
-  <!-- 5. main feature -->
-  <section class="reveal" aria-labelledby="t-menu">
-    <h2 class="section-title" id="t-menu"><span class="num">03</span> Main Feature: the Bottom Menu</h2>
-    <div class="split">
-      <div class="stack">
-        <div>
-          <h3 class="label">The problem</h3>
-          <p class="prose">On phones, <b>five small text links</b> were squeezed into the black bar at the top, and the homepage repeated the account links. They scrolled away with the page.</p>
-        </div>
-        <div>
-          <h3 class="label">The change</h3>
-          <p class="prose"><b>Three icons</b> now sit at the bottom of the screen, close to the thumb. They stay there while scrolling, so home, cart and account are always one tap away.</p>
-        </div>
-      </div>
-      <div class="phones">
-        <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/menu-before.jpg" width="825" height="1600" loading="lazy" alt="Before: the phone shop page with five small text links in the black bar at the top"></div><figcaption><b>Before</b> · Links at the top</figcaption></figure>
-        <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/menu-after.jpg" width="825" height="1600" loading="lazy" alt="After: the same page with a red bar of three icons floating at the bottom"></div><figcaption><b>After</b> · Icons at the bottom</figcaption></figure>
-      </div>
-    </div>
+  <!-- part 03 -->
+  <section class="part" id="pages" aria-labelledby="t-pages">
+    <h2 class="section-title" id="t-pages"><span class="num">03</span> Page by page</h2>
+    <p class="prose part__intro">Every page of the store, from the first red screen to the error page.</p>
+    <article class="sub reveal" id="homepage">
+      <h3 class="sub__title">Homepage</h3>
+      <div class="split split--flip"><div class="stack"><p class="prose"><b>The homepage is a poster.</b> The whole screen is red, with the name at the top, the shop on one side and the account on the other.</p><p class="prose">There are no banners and no pop-ups, only a short list of links. The first decision is simply: what are you looking for?</p><p class="prose">The account links change with the visitor. Guests see Login, Register and My Cart. Members see My Account, My Cart, Purchase History and Logout.</p><h4 class="label">Details</h4><ul class="points"><li>Nine shop links, including New and All, open the shop on the right category.</li><li>There is no footer here, so nothing interrupts the red.</li><li>On phones the account links move into the bottom menu.</li></ul></div><div class="duo"><figure class="wide"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-home.jpg" width="1600" height="1112" loading="lazy" alt="Desktop homepage for a member, with My Account, My Cart, Purchase History and Logout on the right"></div><figcaption>Desktop, logged in</figcaption></figure><figure class="phone"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-home.jpg" width="600" height="1216" loading="lazy" alt="Phone homepage with nine shop links, the signature and a white bottom menu"></div><figcaption>Phone</figcaption></figure></div></div>
+    </article>
+    <article class="sub reveal" id="login">
+      <h3 class="sub__title">Login and Register</h3>
+      <div class="split"><div class="stack"><p class="prose"><b>Both forms share one page.</b> New and returning visitors land in the same place and choose for themselves.</p><p class="prose">The page keeps the red look of the homepage, so logging in feels like part of the brand and not like a detour.</p><p class="prose">After logging in, the visitor returns to the homepage and every menu on the site updates.</p><h4 class="label">Details</h4><ul class="points"><li>Empty fields show &quot;Please fill in every field.&quot;</li><li>Register checks that both passwords match.</li><li>&quot;Back to homepage&quot; sits under the login form on big screens, and under the title on phones.</li><li>Demo login: any username and password works.</li></ul></div><div class="duo"><figure class="wide"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-login.jpg" width="1600" height="1112" loading="lazy" alt="Desktop login and register forms side by side on crimson"></div><figcaption>Desktop</figcaption></figure><figure class="phone"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-login.jpg" width="600" height="1216" loading="lazy" alt="Phone login page showing the message: Please fill in every field"></div><figcaption>Phone, with a message</figcaption></figure></div></div>
+    </article>
+    <article class="sub reveal" id="shop">
+      <h3 class="sub__title">Shop</h3>
+      <div class="split split--flip"><div class="stack"><p class="prose">The shop page shows <b>twelve products at a time</b>. Categories stay beside the products, with the current one underlined in red.</p><p class="prose">Changing category does not reload the page. The products fade out, the new ones fade in, and the header stays still.</p><p class="prose">Five dots under the products move between pages. Changing page never makes the screen jump.</p><h4 class="label">Details</h4><ul class="points"><li>Three products per row on desktop, two on tablets and phones.</li><li>The Back button returns to the last category.</li><li>The browser tab names the category.</li></ul></div><div class="duo"><figure class="wide"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-shop.jpg" width="1600" height="2557" loading="lazy" alt="Full desktop shop page: side menu, twelve products, page dots and the black footer"></div><figcaption>Desktop, full page</figcaption></figure><figure class="phone"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-shop.jpg" width="600" height="1216" loading="lazy" alt="Phone shop page with a category dropdown, two products per row and the bottom menu"></div><figcaption>Phone</figcaption></figure></div></div>
+    </article>
+    <article class="sub reveal" id="product">
+      <h3 class="sub__title">Product page</h3>
+      <div class="split"><div class="stack"><p class="prose"><b>The image comes first and takes the most space.</b> Everything needed to decide sits in one centered column below it: name, price, size, add, favorite.</p><p class="prose">Longer information folds away under Description, Shipping, and Exchanges and Returns. Only the description is open at first.</p><p class="prose">“Back to Shop page” returns to the category the visitor came from, not to the start.</p><h4 class="label">Details</h4><ul class="points"><li>Six small images change the main one, with a fade.</li><li>The heart saves the product, or asks guests to log in.</li><li>Categories stay in reach, so visitors can leave for another one.</li></ul></div><div class="duo duo--2"><figure class="wide"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-product.jpg" width="1600" height="2334" loading="lazy" alt="Full desktop product page: a large image, six small images, sizes, Add button and folded details"></div><figcaption>Desktop, full page</figcaption></figure><figure class="phone"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-product.jpg" width="600" height="1216" loading="lazy" alt="Phone product page with the large product image"></div><figcaption>Phone, top</figcaption></figure><figure class="phone"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-product-open.jpg" width="600" height="1216" loading="lazy" alt="Phone product page with Description, Shipping and Exchanges and Returns open"></div><figcaption>Phone, details open</figcaption></figure></div></div>
+    </article>
+    <article class="sub reveal" id="kinds">
+      <h3 class="sub__title">Three kinds of products</h3>
+      <p class="prose">Not everything is sold in the same sizes, so <b>the product page adapts to what is being sold</b>.</p>
+<div class="phones phones--3"><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-clothing.jpg" width="600" height="1216" loading="lazy" alt="Phone product page for clothing with sizes XS to XXL"></div><figcaption><b>Clothing</b> · XS to XXL, plus the size guide</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-shoes.jpg" width="600" height="1216" loading="lazy" alt="Phone product page for shoes with nine number sizes"></div><figcaption><b>Shoes</b> · Nine sizes, 5 to 13, in two rows on phones</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-bags.jpg" width="600" height="1216" loading="lazy" alt="Phone product page for a bag with only the Add button and heart"></div><figcaption><b>Bags and accessories</b> · No sizes and no size guide</figcaption></figure></div>
+<p class="small">For bags and accessories the space closes up, so the button sits right under the price.</p>
+    </article>
+    <article class="sub reveal" id="size-guide">
+      <h3 class="sub__title">Size guide</h3>
+      <div class="split split--flip"><div class="stack"><p class="prose">The size guide <b>opens on top of the product page</b>, so nobody loses their place while checking a measurement.</p><p class="prose">It opens on the right chart for the product: jackets open the jacket chart, shoes open the shoe chart. The dropdown above the title switches to any of the five charts.</p><p class="prose">Clothing is measured in centimeters. Shoes list US men's, US women's, EU and foot length.</p><h4 class="label">Details</h4><ul class="points"><li>Five charts: tops, bottoms, sweatshirts, jackets and shoes.</li><li>Closes with the X, a click outside, or the Escape key.</li><li>On phones, wide tables slide sideways inside the pop-up.</li><li>The keyboard focus returns to the button that opened it.</li></ul></div><div class="duo"><figure class="wide"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-size-guide.jpg" width="1600" height="1000" loading="lazy" alt="Size guide pop-up over the darkened product page"></div><figcaption>Desktop</figcaption></figure><figure class="phone"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-size-guide.jpg" width="600" height="1216" loading="lazy" alt="Size guide on a phone with a dropdown and a table of measurements"></div><figcaption>Phone</figcaption></figure></div></div>
+    </article>
+    <article class="sub reveal" id="cart">
+      <h3 class="sub__title">My Cart</h3>
+      <div class="split"><div class="stack"><p class="prose">The cart is split into two parts: <b>what you are buying, and what it costs</b>.</p><p class="prose">Every change updates the numbers right away. Add one more item and the line price, subtotal, tax and total all follow.</p><p class="prose">If the last item is removed, the page says the cart is empty, sets the total to $0 and links back to the shop.</p><h4 class="label">Details</h4><ul class="points"><li>Plus and minus buttons, with a minimum of one.</li><li>A bin icon removes an item.</li><li>Delivery is a flat $10, and drops to $0 when the cart is empty.</li><li>The cart area has a fixed minimum height, so the footer does not jump up when items are removed.</li></ul></div><div class="duo duo--2"><figure class="wide"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-cart.jpg" width="1600" height="1334" loading="lazy" alt="Desktop cart: three sample products beside the order summary"></div><figcaption>Desktop</figcaption></figure><figure class="phone"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-cart.jpg" width="600" height="1216" loading="lazy" alt="Phone cart with three items"></div><figcaption>Phone, items</figcaption></figure><figure class="phone"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-cart-summary.jpg" width="600" height="1216" loading="lazy" alt="Phone order summary with promo code and Checkout button"></div><figcaption>Phone, summary</figcaption></figure></div></div>
+    </article>
+    <article class="sub reveal" id="checkout">
+      <h3 class="sub__title">Checkout</h3>
+      <div class="split split--flip"><div class="stack"><p class="prose">Checkout is one page, read from top to bottom: <b>your details, your payment, your order</b>.</p><p class="prose">The cart is repeated at the end, still editable, so the total can be checked one last time before pressing the button.</p><p class="prose">Fields are grouped on desktop and stacked in one column on phones. Guests see a small link to log in instead.</p><h4 class="label">Details</h4><ul class="points"><li>Optional fields are clearly marked.</li><li>Order notes have their own large field.</li><li>Card and phone fields bring up a number keypad on phones.</li></ul></div><div class="duo duo--2"><figure class="wide"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-checkout.jpg" width="1600" height="2779" loading="lazy" alt="Full desktop checkout page: details, payment with the demo card, and the order"></div><figcaption>Desktop, full page</figcaption></figure><figure class="phone"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-checkout.jpg" width="600" height="1216" loading="lazy" alt="Start of the phone checkout form"></div><figcaption>Phone, start</figcaption></figure><figure class="phone"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-payment.jpg" width="600" height="1216" loading="lazy" alt="Phone payment details with the demo card filled in"></div><figcaption>Phone, payment</figcaption></figure></div></div>
+    </article>
+    <article class="sub reveal" id="shipping">
+      <h3 class="sub__title">Shipping to another address</h3>
+      <div class="split"><div class="stack"><p class="prose">Most people ship to their own address, so <b>the second form stays hidden</b>.</p><p class="prose">Ticking “Ship to a different address?” slides it open, right below the checkbox. Unticking it slides it closed again.</p><p class="prose">The cursor moves to the first field of the new form, ready to type. While it is closed, the hidden fields are skipped by the keyboard.</p><h4 class="label">Details</h4><ul class="points"><li>The form only appears when it is needed.</li><li>It uses the same field layout as the billing form, so there is nothing new to learn.</li><li>The page keeps its place instead of jumping.</li></ul></div><div class="duo"><figure class="wide"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-shipping.jpg" width="1600" height="1000" loading="lazy" alt="Desktop shipping address form opened below the checkbox"></div><figcaption>Desktop</figcaption></figure><figure class="phone"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-shipping.jpg" width="600" height="1216" loading="lazy" alt="Phone shipping address form with the first field selected"></div><figcaption>Phone</figcaption></figure></div></div>
+    </article>
+    <article class="sub reveal" id="thank-you">
+      <h3 class="sub__title">Thank you</h3>
+      <div class="split split--flip"><div class="stack"><p class="prose">After checkout, the visitor lands on a page that says one thing clearly: <b>your order is in</b>.</p><p class="prose">The big red title matches the brand, and the message explains what happens next.</p><p class="prose">The menus stay in place, so it is easy to keep shopping.</p><h4 class="label">Details</h4><ul class="points"><li>Opens only after the demo card is accepted and the cart has at least one item.</li><li>The brand name inside the message uses the logo typeface.</li><li>Text is centered on desktop and phones.</li></ul></div><div class="duo"><figure class="wide"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-thank-you.jpg" width="1600" height="1000" loading="lazy" alt="Desktop thank you page with a big red title"></div><figcaption>Desktop</figcaption></figure><figure class="phone"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-thank-you.jpg" width="600" height="1216" loading="lazy" alt="Phone thank you page"></div><figcaption>Phone</figcaption></figure></div></div>
+    </article>
+    <article class="sub reveal" id="history">
+      <h3 class="sub__title">Purchase History</h3>
+      <div class="split"><div class="stack"><p class="prose">Past purchases are shown as <b>pictures first</b>, because people remember what something looked like before they remember its name.</p><p class="prose">Each one has its date, a receipt link and a refund link.</p><p class="prose">The account menu stays on the left on desktop and tablet. On phones it becomes a dropdown.</p><h4 class="label">Details</h4><ul class="points"><li>Six purchases per page, with dots to move between pages.</li><li>&quot;Purchase History&quot; replaced &quot;Order History&quot; everywhere, so one name is used across the site.</li></ul></div><div class="duo"><figure class="wide"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-history.jpg" width="1600" height="1444" loading="lazy" alt="Desktop purchase history with six past purchases"></div><figcaption>Desktop</figcaption></figure><figure class="phone"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-history.jpg" width="600" height="1216" loading="lazy" alt="Phone purchase history with a dropdown menu"></div><figcaption>Phone</figcaption></figure></div></div>
+    </article>
+    <article class="sub reveal" id="favorites">
+      <h3 class="sub__title">Favorites</h3>
+      <div class="split split--flip"><div class="stack"><p class="prose">Tapping the heart on a product saves it here, with the date it was saved. Tapping it again on this page removes it.</p><p class="prose"><b>Favorites are remembered in the browser</b>, so they are still there on the next visit.</p><p class="prose">A new visitor starts with an empty list and a short hint about how to fill it.</p><h4 class="label">Details</h4><ul class="points"><li>Newest favorites come first, six per page.</li><li>Dots appear only when there is more than one page.</li><li>The page keeps a fixed height, so it does not collapse when the list is empty.</li><li>Each product is remembered with its category, so its link opens the right page.</li></ul></div><div class="duo duo--2"><figure class="wide"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-favorites.jpg" width="1600" height="1444" loading="lazy" alt="Desktop favorites page with six saved products"></div><figcaption>Desktop, with saved products</figcaption></figure><figure class="phone"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-favorites.jpg" width="600" height="1216" loading="lazy" alt="Phone favorites page with saved products"></div><figcaption>Phone</figcaption></figure><figure class="phone"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-favorites-empty.jpg" width="600" height="1216" loading="lazy" alt="Empty favorites page on a phone with a short hint"></div><figcaption>Empty</figcaption></figure></div></div>
+    </article>
+    <article class="sub reveal" id="details">
+      <h3 class="sub__title">My Details</h3>
+      <div class="split"><div class="stack"><p class="prose">Personal details and login details sit in <b>two separate columns</b>. Each has its own Edit button, so changing a phone number never touches the password.</p><p class="prose">Edit turns that column into a form. Save turns it back into text, with the new details in place.</p><h4 class="label">Details</h4><ul class="points"><li>Only filled-in fields change. Empty ones keep their old value.</li><li>The password is always masked.</li><li>New passwords must be typed twice and match.</li><li>&quot;Saved.&quot; confirms the change.</li></ul></div><div class="stack"><div class="trio trio--2 trio--stack"><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-details.jpg" width="1600" height="1000" loading="lazy" alt="Desktop My Details page in reading view"></div><figcaption>Viewing</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-details-edit.jpg" width="1600" height="1000" loading="lazy" alt="Desktop My Details page with form fields open"></div><figcaption>Editing</figcaption></figure></div><div class="phones phones--2"><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-details.jpg" width="600" height="1216" loading="lazy" alt="Phone My Details page in reading view"></div><figcaption>Phone, viewing</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-details-edit.jpg" width="600" height="1216" loading="lazy" alt="Phone My Details page with form fields open"></div><figcaption>Phone, editing</figcaption></figure></div></div></div>
+    </article>
+    <article class="sub reveal" id="footer">
+      <h3 class="sub__title">Footer and policies</h3>
+      <div class="split split--flip"><div class="stack"><p class="prose">The footer closes every shopping page with the logo, the policies and the account links.</p><p class="prose">Like the other menus, <b>it knows who is visiting</b>. Guests see Login and Register. Members see their account pages.</p><p class="prose">The five policy links lead to one page and jump straight to the right section.</p><h4 class="label">Details</h4><ul class="points"><li>The footer always reaches the bottom of the screen, even on short pages.</li><li>The homepage and login page have no footer, to keep them fully red.</li><li>&quot;Back to top&quot; scrolls up smoothly.</li><li>Phones get extra space at the end, so the bottom menu never covers the last line.</li></ul></div><div class="duo"><figure class="wide"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-footer.jpg" width="1600" height="467" loading="lazy" alt="Black footer with the VYNTRO logo, policy links and account links"></div><figcaption>Desktop, logged in</figcaption></figure><figure class="phone"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-footer.jpg" width="600" height="1216" loading="lazy" alt="Phone footer above the bottom menu"></div><figcaption>Phone</figcaption></figure></div></div>
+    </article>
+    <article class="sub reveal" id="error">
+      <h3 class="sub__title">Error 404</h3>
+      <div class="split"><div class="stack"><p class="prose"><b>A wrong or old link should not be a dead end.</b> The error page looks like the rest of the store, explains what happened and links back to the shop.</p><p class="prose">It appears for any wrong address on the site, even inside folders that do not exist, and all of its menus keep working.</p><h4 class="label">Details</h4><ul class="points"><li>Uses the same layout as the thank you page.</li><li>The message is short and does not blame the visitor.</li><li>To see it, open any made-up address on the live site.</li></ul></div><div class="duo"><figure class="wide"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-404.jpg" width="1600" height="1000" loading="lazy" alt="Desktop Error 404 page with a link back to the shop"></div><figcaption>Desktop</figcaption></figure><figure class="phone"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-404.jpg" width="600" height="1216" loading="lazy" alt="Phone Error 404 page"></div><figcaption>Phone</figcaption></figure></div></div>
+    </article>
   </section>
 
-  <!-- 6. how the menu works -->
-  <section class="reveal" aria-labelledby="t-works">
-    <h2 class="section-title" id="t-works"><span class="num">04</span> How the Menu Works</h2>
-    <div class="pair">
-      <figure style="margin:0">
-        <div class="frame bar-demo" role="img" aria-label="A red menu bar with white icons: house, cart and person"><span class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20.9 2.8a1.5 1.5 0 0 0-1.9 0L1.9 17.4a1.3 1.3 0 0 0 1.6 2L5 18.2V35a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3V18.2l1.5 1.2a1.3 1.3 0 0 0 1.6-2z"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M2 3h4.6l7.2 25.2H31" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 8.5h29a1.5 1.5 0 0 1 1.4 2l-4.6 16.5a3 3 0 0 1-2.8 2.2H14z"/><circle cx="16.5" cy="35.5" r="3"/><circle cx="30" cy="35.5" r="3"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20 2c-5.6 0-9.4 4-9 10 .3 4.100 2 7.800 4.600 10 .5 2.300.2 4.200-1.300 5-4.200 2-12.300 2.600-12.300 11h36c0-8.400-8.100-9-12.300-11-1.500-.8-1.800-2.700-1.300-5 2.600-2.200 4.300-5.900 4.600-10 .4-6-3.400-10-9-10z"/></svg></span></div>
-        <figcaption><b>Red on the white pages</b> · Shop, product, cart, checkout and account</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <div class="frame bar-demo bar-demo--red" role="img" aria-label="A white menu bar with red icons: house, cart and person"><span class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20.9 2.8a1.5 1.5 0 0 0-1.9 0L1.9 17.4a1.3 1.3 0 0 0 1.6 2L5 18.2V35a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3V18.2l1.5 1.2a1.3 1.3 0 0 0 1.6-2z"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M2 3h4.6l7.2 25.2H31" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 8.5h29a1.5 1.5 0 0 1 1.4 2l-4.6 16.5a3 3 0 0 1-2.8 2.2H14z"/><circle cx="16.5" cy="35.5" r="3"/><circle cx="30" cy="35.5" r="3"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20 2c-5.6 0-9.4 4-9 10 .3 4.100 2 7.800 4.600 10 .5 2.300.2 4.200-1.300 5-4.200 2-12.300 2.600-12.300 11h36c0-8.400-8.100-9-12.300-11-1.500-.8-1.800-2.700-1.300-5 2.600-2.200 4.300-5.900 4.600-10 .4-6-3.400-10-9-10z"/></svg></span></div>
-        <figcaption><b>White on the red pages</b> · Homepage and login. It stands out on both</figcaption>
-      </figure>
-    </div>
-    <div class="split" style="margin-top:30px">
-      <div class="box goal">
-        <h3 class="label" style="margin:0">Where each icon goes</h3>
-        <dl class="goes">
-          <div><dt>House</dt><dd>Homepage</dd></div>
-          <div><dt>Cart</dt><dd>My Cart</dd></div>
-          <div><dt>Person</dt><dd>Logged in: My Account<br>Logged out: Login and Register</dd></div>
-        </dl>
-      </div>
-      <div>
-        <h3 class="label">Small details</h3>
-        <ul class="points">
-          <li>The bar is <b>54px tall with 24px icons</b>, made smaller after trying it on a real phone.</li>
-          <li>Every page has <b>extra room at the end</b>, so the menu never hides the last line.</li>
-          <li>On tablet and desktop the bar is not needed, so the text links stay in the black bar.</li>
-        </ul>
-      </div>
-    </div>
+  <!-- part 04 -->
+  <section class="part" id="features" aria-labelledby="t-features">
+    <h2 class="section-title" id="t-features"><span class="num">04</span> Key features</h2>
+    <p class="prose part__intro">The ideas that make the store easy to use, especially on a phone.</p>
+    <article class="sub reveal" id="highlights">
+      <h3 class="sub__title">Feature highlights</h3>
+      <div class="cards"><div class="box"><h4>1. Bottom menu</h4><p>Home, cart and account, always under the thumb on phones.</p></div><div class="box"><h4>2. Fading pages</h4><p>Pages and products fade instead of flashing.</p></div><div class="box"><h4>3. Self-writing logo</h4><p>The signature is drawn each time the homepage opens.</p></div><div class="box"><h4>4. Swipeable images</h4><p>Product images slide when they do not fit.</p></div><div class="box"><h4>5. Phone dropdowns</h4><p>Long menus become one tidy field.</p></div><div class="box"><h4>6. Smart size guide</h4><p>Opens on the right chart for the product.</p></div><div class="box"><h4>7. Sizes that adapt</h4><p>Clothing, shoes and bags each get the right options.</p></div><div class="box"><h4>8. Favorites</h4><p>Saved with one tap and remembered.</p></div><div class="box"><h4>9. Menus that know you</h4><p>Guests and members see different links.</p></div><div class="box"><h4>10. Live totals</h4><p>Prices update with every change.</p></div><div class="box"><h4>11. Demo card</h4><p>Try the checkout safely, with one button.</p></div><div class="box"><h4>12. Every screen size</h4><p>From 320px phones to 3440px monitors.</p></div></div>
+    </article>
+    <article class="sub reveal" id="bottom-menu">
+      <h3 class="sub__title">The bottom menu</h3>
+      <div class="pair"><div class="stack"><h4 class="label">The problem</h4><p class="prose">On phones, <b>five small text links</b> were squeezed into the black bar at the top. The homepage repeated the account links in a long list. Both scrolled away with the page.</p></div><div class="stack"><h4 class="label">The change</h4><p class="prose"><b>Three icons</b> now sit at the bottom of the screen, where the thumb already is. They stay there while scrolling, so home, cart and account are always one tap away.</p><p class="prose">The black bar became thinner and keeps one job: Logout, on the right, only for members.</p></div></div>
+<div class="phones phones--4"><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-shop-toplinks.jpg" width="600" height="1216" loading="lazy" alt="Before: phone shop page with five small links in the black bar"></div><figcaption><b>Before</b> · Shop</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-shop.jpg" width="600" height="1216" loading="lazy" alt="After: phone shop page with three icons at the bottom"></div><figcaption><b>After</b> · Shop</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-home-before.jpg" width="600" height="1216" loading="lazy" alt="Before: phone homepage with account links in the list"></div><figcaption><b>Before</b> · Home</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-home.jpg" width="600" height="1216" loading="lazy" alt="After: phone homepage with a shorter list and the bottom menu"></div><figcaption><b>After</b> · Home</figcaption></figure></div>
+<h4 class="label">What it changed</h4><ul class="points"><li>From five text links to three clear icons.</li><li>The black bar went from 52px to 38px tall, leaving more room for products.</li><li>The homepage list is shorter: only shop categories remain.</li><li>The menu stays on screen on every page.</li></ul>
+    </article>
+    <article class="sub reveal" id="menu-works">
+      <h3 class="sub__title">How the bottom menu works</h3>
+      <div class="pair"><figure style="margin:0"><div class="frame bar-demo" role="img" aria-label="A red menu bar with white icons: house, cart and person"><span class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20.9 2.8a1.5 1.5 0 0 0-1.9 0L1.9 17.4a1.3 1.3 0 0 0 1.6 2L5 18.2V35a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3V18.2l1.5 1.2a1.3 1.3 0 0 0 1.6-2z"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M2 3h4.6l7.2 25.2H31" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 8.5h29a1.5 1.5 0 0 1 1.4 2l-4.6 16.5a3 3 0 0 1-2.8 2.2H14z"/><circle cx="16.5" cy="35.5" r="3"/><circle cx="30" cy="35.5" r="3"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20 2c-5.6 0-9.4 4-9 10 .3 4.100 2 7.800 4.600 10 .5 2.300.2 4.200-1.300 5-4.200 2-12.300 2.600-12.300 11h36c0-8.400-8.100-9-12.300-11-1.500-.8-1.800-2.700-1.300-5 2.600-2.200 4.300-5.900 4.600-10 .4-6-3.400-10-9-10z"/></svg></span></div><figcaption><b>Red on white pages</b> · Shop, product, cart, checkout, account and message pages</figcaption></figure><figure style="margin:0"><div class="frame bar-demo bar-demo--red" role="img" aria-label="A white menu bar with red icons: house, cart and person"><span class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20.9 2.8a1.5 1.5 0 0 0-1.9 0L1.9 17.4a1.3 1.3 0 0 0 1.6 2L5 18.2V35a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3V18.2l1.5 1.2a1.3 1.3 0 0 0 1.6-2z"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M2 3h4.6l7.2 25.2H31" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 8.5h29a1.5 1.5 0 0 1 1.4 2l-4.6 16.5a3 3 0 0 1-2.8 2.2H14z"/><circle cx="16.5" cy="35.5" r="3"/><circle cx="30" cy="35.5" r="3"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20 2c-5.6 0-9.4 4-9 10 .3 4.100 2 7.800 4.600 10 .5 2.300.2 4.200-1.300 5-4.200 2-12.300 2.600-12.300 11h36c0-8.400-8.100-9-12.300-11-1.500-.8-1.800-2.700-1.300-5 2.600-2.200 4.300-5.900 4.600-10 .4-6-3.400-10-9-10z"/></svg></span></div><figcaption><b>White on red pages</b> · Homepage and login. It stands out on both</figcaption></figure></div>
+<div class="pair"><div class="stack"><h4 class="label">Where each icon goes</h4><div class="box tablebox"><table class="bp rows"><thead><tr><th scope="col">Icon</th><th scope="col">Logged in</th><th scope="col">Logged out</th></tr></thead><tbody><tr><td data-l="Icon">House</td><td data-l="Logged in">Homepage</td><td data-l="Logged out">Homepage</td></tr><tr><td data-l="Icon">Cart</td><td data-l="Logged in">My Cart</td><td data-l="Logged out">My Cart</td></tr><tr><td data-l="Icon">Person</td><td data-l="Logged in">My Account</td><td data-l="Logged out">Login and Register</td></tr></tbody></table></div></div><div class="stack"><h4 class="label">Decisions along the way</h4><ul class="points"><li>The first house icon had a chimney and a door. Both were removed, because <b>a plain shape reads faster at 24px</b>.</li><li>After trying it on a real phone, the bar was made about 15% smaller: 290 by 54px.</li><li>On very narrow phones it shrinks to fit, with 16px on each side.</li><li>Each icon has a hidden name for screen readers.</li></ul></div></div>
+    </article>
+    <article class="sub reveal" id="one-menu">
+      <h3 class="sub__title">One menu on every page</h3>
+      <p class="prose">The same three icons stay in the same place from the first page to the last.</p>
+<div class="phones phones--6"><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-home.jpg" width="600" height="1216" loading="lazy" alt="Phone homepage with the bottom menu"></div><figcaption>Homepage</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-shop.jpg" width="600" height="1216" loading="lazy" alt="Phone shop page with the bottom menu"></div><figcaption>Shop</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-product.jpg" width="600" height="1216" loading="lazy" alt="Phone product page with the bottom menu"></div><figcaption>Product</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-cart.jpg" width="600" height="1216" loading="lazy" alt="Phone cart with the bottom menu"></div><figcaption>My Cart</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-payment.jpg" width="600" height="1216" loading="lazy" alt="Phone checkout with the bottom menu"></div><figcaption>Checkout</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-history.jpg" width="600" height="1216" loading="lazy" alt="Phone account page with the bottom menu"></div><figcaption>My Account</figcaption></figure></div>
+<p class="prose">It sits above the page with a soft shadow, so it reads as something separate from the content.</p>
+    </article>
+    <article class="sub reveal" id="fading">
+      <h3 class="sub__title">Fading pages</h3>
+      <p class="prose">Changing page or category no longer flashes white. <b>The old content fades out for half a second, and the new content fades in for half a second.</b></p>
+<div class="trio trio--3"><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-fade-1.jpg" width="1600" height="1000" loading="lazy" alt="Shop page showing Tops"></div><figcaption>1. Tops</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-fade-2.jpg" width="1600" height="1000" loading="lazy" alt="The same page with the products half faded"></div><figcaption>2. Products fade, the header stays</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-fade-3.jpg" width="1600" height="1000" loading="lazy" alt="Shop page showing Bottoms"></div><figcaption>3. Bottoms</figcaption></figure></div>
+<div class="cards"><div class="box"><h4>Where it is used</h4><p>Between all pages, shop categories, page dots and product images.</p></div><div class="box"><h4>What stays still</h4><p>The title and black bar do not move between store pages. Between account pages, the side menu stays too.</p></div><div class="box"><h4>Quick clicks</h4><p>Clicking several times in a row always ends on the last choice. Visitors who ask their device for less motion get no fades.</p></div></div>
+    </article>
+    <article class="sub reveal" id="swipe">
+      <h3 class="sub__title">Swipeable product images</h3>
+      <div class="split split--flip"><div class="stack"><p class="prose">Six small images do not fit on a phone. Shrinking them would make them useless, so <b>the row slides instead</b>.</p><p class="prose">On phones, half of an image shows at the edge. That small cut-off is the hint that there is more to see.</p><p class="prose">Choosing an image fades it into the main picture.</p><h4 class="label">Details</h4><ul class="points"><li>Swipe on touch screens, or drag with a mouse.</li><li>A drag is never mistaken for a tap.</li><li>When all six fit, on larger screens, the row stays still.</li></ul></div><div class="phones phones--2"><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-product.jpg" width="600" height="1216" loading="lazy" alt="Phone product page with half of the fourth small image showing at the edge"></div><figcaption>At rest: half an image shows</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-clothing.jpg" width="600" height="1216" loading="lazy" alt="The small images after swiping sideways"></div><figcaption>After swiping sideways</figcaption></figure></div></div>
+<p class="small">The same row works from 320px wide up to desktop. Nothing is hidden at any size, it is only a swipe away.</p>
+    </article>
+    <article class="sub reveal" id="dropdowns">
+      <h3 class="sub__title">Dropdowns on phones</h3>
+      <p class="prose">Eight categories in a row ran off the side of the screen, so the last ones were easy to miss.</p><p class="prose"><b>One dropdown now shows where you are and holds the whole list.</b> It uses the phone's own picker, which people already know how to use. The account menu had the same problem and got the same answer.</p>
+<div class="phones phones--4"><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-categories-before.jpg" width="600" height="1216" loading="lazy" alt="Before: categories in a row, cut off at the edge"></div><figcaption><b>Before</b> · Shop</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-shop.jpg" width="600" height="1216" loading="lazy" alt="After: one dropdown reading Tops"></div><figcaption><b>After</b> · Shop</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-account-before.jpg" width="600" height="1216" loading="lazy" alt="Before: account links in a row"></div><figcaption><b>Before</b> · Account</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-history.jpg" width="600" height="1216" loading="lazy" alt="After: one dropdown reading Purchase History"></div><figcaption><b>After</b> · Account</figcaption></figure></div>
+<h4 class="label">Details</h4><ul class="points"><li>Used at 767px and below. Larger screens keep the side menu.</li><li>On the shop page it changes the products in place.</li><li>On a product page it reads &quot;Shop by category&quot; and opens the shop.</li></ul>
+    </article>
+    <article class="sub reveal" id="menus">
+      <h3 class="sub__title">Menus that know you</h3>
+      <p class="prose">The site remembers whether someone is logged in, and <b>every menu follows</b>.</p>
+<div class="box tablebox tablebox--wide"><table class="bp rows"><thead><tr><th scope="col">Where</th><th scope="col">Guest</th><th scope="col">Member</th></tr></thead><tbody><tr><td data-l="Where">Homepage, desktop</td><td data-l="Guest">Login, Register, My Cart</td><td data-l="Member">My Account, My Cart, Purchase History, Logout</td></tr><tr><td data-l="Where">Black bar, desktop</td><td data-l="Guest">Home, Shop, Login, My Cart</td><td data-l="Member">Home, Shop, My Account, My Cart, Logout</td></tr><tr><td data-l="Where">Black bar, phone</td><td data-l="Guest">Empty</td><td data-l="Member">Logout</td></tr><tr><td data-l="Where">Bottom menu, person icon</td><td data-l="Guest">Login and Register page</td><td data-l="Member">My Account</td></tr><tr><td data-l="Where">Footer</td><td data-l="Guest">Login, Register, My Cart</td><td data-l="Member">Purchase History, Favorites, My Details, My Cart, Logout</td></tr><tr><td data-l="Where">Heart on a product</td><td data-l="Guest">Asks to log in first</td><td data-l="Member">Saves the product</td></tr><tr><td data-l="Where">Account pages</td><td data-l="Guest">Sent to the login page</td><td data-l="Member">Open normally</td></tr></tbody></table></div>
+<p class="prose">Logging out always ends on the login page. The right menu appears as the page loads, so the wrong links never flash first.</p>
+    </article>
+    <article class="sub reveal" id="demo-card">
+      <h3 class="sub__title">The demo card</h3>
+      <div class="split"><div class="stack"><p class="prose">People should be able to finish an order <b>without risking anything</b>. The payment section shows a demo card and a button that fills it in.</p><p class="prose">No other card number is accepted. If someone types a different one, the form asks for the demo card and scrolls back to it.</p><p class="prose">The card fields also ask browsers not to offer saved cards, so a real one is never filled in by accident.</p><div class="box goal"><h4 class="label" style="margin:0">Why this one</h4><p class="prose">It is a well-known test number. It does not belong to a real account.</p><p class="prose"><b>Nothing typed into the checkout is sent anywhere.</b></p></div></div><div class="phones phones--2"><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-payment.jpg" width="600" height="1216" loading="lazy" alt="Phone payment form with the demo card filled in"></div><figcaption>&quot;Use demo card&quot; pressed</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-payment-message.jpg" width="600" height="1216" loading="lazy" alt="Phone payment form asking for the demo card details shown above"></div><figcaption>Message when it is missing</figcaption></figure></div></div>
+    </article>
   </section>
 
-  <!-- 7. always in reach -->
-  <section class="reveal" aria-labelledby="t-reach">
-    <h2 class="section-title" id="t-reach"><span class="num">05</span> Always in Reach</h2>
-    <p class="prose" style="margin-bottom:18px">The same three icons stay in the same place from the homepage to the account page.</p>
-    <div class="devices">
-      <figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/phone-home.jpg" width="750" height="1624" loading="lazy" alt="Phone: homepage with the white menu bar"></div><figcaption>Homepage</figcaption></figure>
-      <figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/phone-shop.jpg" width="750" height="1624" loading="lazy" alt="Phone: shop page, Tops category"></div><figcaption>Shop</figcaption></figure>
-      <figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/phone-product.jpg" width="750" height="1624" loading="lazy" alt="Phone: product page"></div><figcaption>Product</figcaption></figure>
-      <figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/phone-cart.jpg" width="750" height="1624" loading="lazy" alt="Phone: cart with three sample products"></div><figcaption>My Cart</figcaption></figure>
-      <figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/phone-account.jpg" width="750" height="1624" loading="lazy" alt="Phone: purchase history in My Account"></div><figcaption>My Account</figcaption></figure>
-      <figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/phone-login.jpg" width="750" height="1624" loading="lazy" alt="Phone: login and register"></div><figcaption>Login</figcaption></figure>
-    </div>
+  <!-- part 05 -->
+  <section class="part" id="sizes" aria-labelledby="t-sizes">
+    <h2 class="section-title" id="t-sizes"><span class="num">05</span> Every screen size</h2>
+    <p class="prose part__intro">One design, from a small phone to an ultrawide monitor.</p>
+    <article class="sub reveal" id="responsive">
+      <h3 class="sub__title">Responsive layout</h3>
+      <p class="prose">The 1440px design is kept as drawn on large screens. <b>Below that, the layout changes in three steps.</b></p>
+<div class="trio trio--sizes"><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-fade-1.jpg" width="1600" height="1000" loading="lazy" alt="Desktop shop page"></div><figcaption>Desktop: side menu, three per row</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/t-shop.jpg" width="900" height="1207" loading="lazy" alt="Tablet shop page with a slim side menu"></div><figcaption>Tablet: two per row</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-shop.jpg" width="600" height="1216" loading="lazy" alt="Phone shop page with dropdown and bottom menu"></div><figcaption>Phone: two per row</figcaption></figure></div>
+<div class="box tablebox tablebox--wide"><table class="bp rows"><thead><tr><th scope="col">Width</th><th scope="col">Screen</th><th scope="col">Layout</th></tr></thead><tbody><tr><td data-l="Width">1440px and up</td><td data-l="Screen">Desktop and widescreen</td><td data-l="Layout">Exact design, centered. Header and footer colors run to both edges.</td></tr><tr><td data-l="Width">1024 to 1439px</td><td data-l="Screen">Laptop</td><td data-l="Layout">Columns flex and the title scales with the screen.</td></tr><tr><td data-l="Width">768 to 1023px</td><td data-l="Screen">Tablet</td><td data-l="Layout">Two products per row and a slim side menu.</td></tr><tr><td data-l="Width">Up to 767px</td><td data-l="Screen">Phone</td><td data-l="Layout">One main column, dropdown menus and the bottom menu.</td></tr></tbody></table></div>
+<p class="small"><b>What changes:</b> title size, columns, menus and the space around everything. The bottom menu appears only on phones.</p>
+    </article>
+    <article class="sub reveal" id="tablet">
+      <h3 class="sub__title">Tablet</h3>
+      <p class="prose">Tablets keep the desktop structure in a tighter form. The side menu stays, and products go two per row.</p>
+<div class="trio trio--5"><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/t-home.jpg" width="900" height="1207" loading="lazy" alt="Tablet homepage"></div><figcaption>Homepage</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/t-shop.jpg" width="900" height="1207" loading="lazy" alt="Tablet shop page"></div><figcaption>Shop</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/t-product.jpg" width="900" height="1207" loading="lazy" alt="Tablet product page"></div><figcaption>Product</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/t-history.jpg" width="900" height="1207" loading="lazy" alt="Tablet purchase history"></div><figcaption>Purchase History</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/t-cart.jpg" width="900" height="1207" loading="lazy" alt="Tablet cart with the summary below the items"></div><figcaption>My Cart</figcaption></figure></div>
+<p class="prose">In the cart, the order summary moves below the items, so prices keep enough room. On the product page, the small images slide if they do not all fit.</p>
+    </article>
+    <article class="sub reveal" id="widescreen">
+      <h3 class="sub__title">Widescreen</h3>
+      <p class="prose">On a 3440px monitor, the page could stretch until nothing lines up, or float in a white box. Neither felt right.</p>
+<div class="trio trio--2 trio--stack"><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/w-shop.jpg" width="2064" height="864" loading="lazy" alt="Shop page on an ultrawide monitor, content centered and red header running edge to edge"></div><figcaption>Shop at 3440px</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/w-home.jpg" width="2064" height="864" loading="lazy" alt="Homepage on an ultrawide monitor"></div><figcaption>Homepage at 3440px</figcaption></figure></div>
+<div class="cards"><div class="box"><h4>Color goes wide</h4><p>The red header, black bar and footer reach both edges of the screen.</p></div><div class="box"><h4>Content stays put</h4><p>Everything else stays in the 1440px design width, centered and easy to scan.</p></div><div class="box"><h4>Tried and undone</h4><p>Moving the signature to the far right was tested, then reversed. It felt cut off from the rest.</p></div></div>
+    </article>
+    <article class="sub reveal" id="to-phone">
+      <h3 class="sub__title">From desktop to phone</h3>
+      <div class="split split--flip"><div class="stack"><h4 class="label">Before</h4><p class="prose">The first version followed the 1440px design exactly. On a phone, only the corner of the page was visible.</p><h4 class="label">After</h4><p class="prose">The title scales to the screen, the menu becomes a dropdown, products go two per row, and the main links move to the bottom.</p><p class="prose"><b>Nothing essential was removed for phones. It was rearranged.</b></p></div><div class="phones phones--2"><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-first.jpg" width="600" height="1216" loading="lazy" alt="First version on a phone: only the corner of the desktop page fits"></div><figcaption>First version on a phone</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-shop.jpg" width="600" height="1216" loading="lazy" alt="The shop page on a phone now, fitted to the screen"></div><figcaption>Now</figcaption></figure></div></div>
+    </article>
   </section>
 
-  <!-- 8. checkout -->
-  <section class="reveal" aria-labelledby="t-checkout">
-    <h2 class="section-title" id="t-checkout"><span class="num">06</span> Checkout, Start to Finish</h2>
-    <div class="split">
-      <div class="stack">
-        <ul class="points">
-          <li><b>A demo card is shown right in the payment form.</b> One button fills it in, and no other card is accepted, so nobody needs to use a real one.</li>
-          <li>After checkout, a <b>thank you page</b> confirms the order.</li>
-          <li>A wrong address leads to a <b>404 page</b> in the same style, with a link back to the shop.</li>
-        </ul>
-        <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/cart.jpg" width="2880" height="1800" loading="lazy" alt="Desktop cart: three sample products beside the order summary"></div><figcaption><b>Desktop cart</b> · Quantities and removals update the order summary live</figcaption></figure>
-      </div>
-      <div class="phones phones--3">
-        <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/phone-demo-card.jpg" width="750" height="1624" loading="lazy" alt="Phone: the demo card and the filled-in payment form"></div><figcaption>Demo card</figcaption></figure>
-        <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/phone-thank-you.jpg" width="750" height="1624" loading="lazy" alt="Phone: the thank you page"></div><figcaption>Thank you</figcaption></figure>
-        <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/phone-404.jpg" width="750" height="1624" loading="lazy" alt="Phone: the Error 404 page"></div><figcaption>Error 404</figcaption></figure>
-      </div>
-    </div>
+  <!-- part 06 -->
+  <section class="part" id="changes" aria-labelledby="t-changes">
+    <h2 class="section-title" id="t-changes"><span class="num">06</span> What changed and why</h2>
+    <p class="prose part__intro">Small fixes, each one noticed on a real screen.</p>
+    <article class="sub reveal" id="dots">
+      <h3 class="sub__title">Dots instead of arrows</h3>
+      <div class="split"><div class="stack"><h4 class="label">Before</h4><p class="prose">The shop pages had dots and a small arrow. The arrow was hard to line up with the dots, even after two fixes.</p><h4 class="label">After</h4><p class="prose"><b>The arrows were removed.</b> The dots already did the same job, and the result is cleaner.</p><h4 class="label">Also fixed</h4><p class="prose">Changing page used to scroll the screen back up. Now it stays where it is.</p></div><div class="stack plain"><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/dots-before.jpg" width="628" height="160" loading="lazy" alt="Five page dots followed by a small arrow"></div><figcaption>Before: dots and an arrow</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/dots-after.jpg" width="628" height="161" loading="lazy" alt="Five page dots without an arrow"></div><figcaption>After: dots only</figcaption></figure><p class="small">The same change was made on Shop, Purchase History and Favorites.</p></div></div>
+    </article>
+    <article class="sub reveal" id="calmer-guide">
+      <h3 class="sub__title">A calmer size guide</h3>
+      <div class="split split--flip"><div class="stack"><h4 class="label">Before</h4><p class="prose">Five tabs sat in the black bar of the pop-up. On phones they wrapped onto two lines and crowded the close button.</p><h4 class="label">After</h4><p class="prose"><b>One dropdown sits above the title.</b> The black bar only holds the close button, and the layout is the same on every screen.</p><p class="prose">The dropdown also names the chart being shown, so the title does not have to.</p></div><div class="stack"><div class="trio trio--2 trio--stack"><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-size-guide-before.jpg" width="1600" height="1000" loading="lazy" alt="Before: size guide with five tabs in its black bar"></div><figcaption><b>Before</b> · Desktop</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-size-guide.jpg" width="1600" height="1000" loading="lazy" alt="After: size guide with a dropdown above the title"></div><figcaption><b>After</b> · Desktop</figcaption></figure></div><div class="phones phones--2"><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-size-guide-before.jpg" width="600" height="1216" loading="lazy" alt="Before: tabs wrapping onto two lines on a phone"></div><figcaption><b>Before</b> · Phone</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-size-guide.jpg" width="600" height="1216" loading="lazy" alt="After: one dropdown on a phone"></div><figcaption><b>After</b> · Phone</figcaption></figure></div></div></div>
+    </article>
+    <article class="sub reveal" id="account-pages">
+      <h3 class="sub__title">Account pages</h3>
+      <div class="pair"><div class="stack"><h4 class="label">Header</h4><p class="prose">The account pages started with only the black bar. <b>Adding the red VYNTRO header made them feel like the same store.</b></p></div><div class="stack"><h4 class="label">Spacing</h4><p class="prose">That left too much empty space under the bar. The gap above the menu was cut from about 120px to 60px, and the products now start level with it. The shop page got the same treatment.</p></div></div>
+<div class="trio trio--3"><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-account-1.jpg" width="1600" height="1000" loading="lazy" alt="Account page with only the black bar"></div><figcaption>1. No header</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-account-2.jpg" width="1600" height="1000" loading="lazy" alt="Account page with the red header and a large gap"></div><figcaption>2. Header added, large gap</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-history.jpg" width="1600" height="1444" loading="lazy" alt="Account page now, with the products closer to the header"></div><figcaption>3. Now: header and tighter spacing</figcaption></figure></div>
+    </article>
+    <article class="sub reveal" id="tablet-empty">
+      <h3 class="sub__title">Tablet and empty states</h3>
+      <div class="pair"><div class="stack"><h4 class="label">Overlap on tablets</h4><p class="prose">“Purchase History” ran into the date of the first purchase. The account menu now has its own column, with room to breathe.</p><div class="trio trio--2"><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/t-history-before.jpg" width="900" height="1207" loading="lazy" alt="Before: the account menu running into the purchase date on a tablet"></div><figcaption>Before: text overlaps</figcaption></figure><figure><div class="frame"><img class="zoom" src="images/case-studies/vyntro/t-history.jpg" width="900" height="1207" loading="lazy" alt="After: the account menu in its own column"></div><figcaption>After</figcaption></figure></div></div><div class="stack"><h4 class="label">Empty favorites</h4><p class="prose">With nothing saved, the message floated on its own, out of line with the menu. The page now has a fixed height, and the message lines up with the menu.</p><div class="duo"><figure class="wide"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/d-favorites-before.jpg" width="1600" height="1000" loading="lazy" alt="Before: the empty message floating in the middle of the page"></div><figcaption>Before: empty favorites</figcaption></figure><figure class="phone"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/p-favorites-empty.jpg" width="600" height="1216" loading="lazy" alt="Now: the empty message lined up under the menu on a phone"></div><figcaption>Now, on a phone</figcaption></figure></div></div></div>
+<p class="prose">Small states like these are easy to miss, because they only show at one size or before anything is saved.</p>
+    </article>
+    <article class="sub reveal" id="refinements">
+      <h3 class="sub__title">Full list of refinements</h3>
+      <p class="prose">The visible changes made after the first build, grouped by what they improved.</p>
+<div class="lists"><div><h4 class="label">Layout</h4><ul class="points"><li>Footer added, then removed from the homepage and login</li><li>Shop links in the footer replaced by policies</li><li>Full-width header and footer on wide screens</li><li>Whole signature visible, no longer cropped</li><li>Fixed-height cart and favorites</li><li>Footer always at the bottom of the screen</li><li>Tighter gap between price and Add on bags and accessories</li><li>Less space under the black bar</li></ul></div><div><h4 class="label">Navigation</h4><ul class="points"><li>Arrows removed, dots only</li><li>No scrolling when changing page</li><li>Categories and account menu as dropdowns on phones</li><li>&quot;Back to homepage&quot; placed at the top left on phones</li><li>&quot;Order History&quot; renamed to &quot;Purchase History&quot;</li><li>Logging out leads to the login page</li><li>Bottom menu with three icons</li><li>Thinner black bar with only Logout</li></ul></div><div><h4 class="label">Motion and new pages</h4><ul class="points"><li>Fade between carousel pages</li><li>Fade between categories</li><li>Fade between all pages</li><li>Fade when changing the product image</li><li>Swipeable product images</li><li>Size guide dropdown</li><li>Red header on account pages</li><li>Thank you page</li><li>Error 404 page</li><li>Demo card</li></ul></div></div>
+    </article>
   </section>
 
-  <!-- 9. every screen size -->
-  <section class="reveal" aria-labelledby="t-sizes">
-    <h2 class="section-title" id="t-sizes"><span class="num">07</span> Every Screen Size</h2>
-    <p class="prose" style="margin-bottom:18px">Checked from <b>small phones (320px) to ultrawide monitors (3440px)</b>.</p>
-    <div class="sizes">
-      <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/shop.jpg" width="2880" height="1800" loading="lazy" alt="Desktop shop page with a side menu and three products per row"></div><figcaption><b>Desktop</b> · Side menu and three products per row</figcaption></figure>
-      <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/tablet-shop.jpg" width="1536" height="2048" loading="lazy" alt="Tablet shop page with a narrower side menu and two products per row"></div><figcaption><b>Tablet</b> · Narrower side menu, two per row</figcaption></figure>
-      <figure style="margin:0"><div class="frame"><img class="zoom" src="images/case-studies/vyntro/phone-shop.jpg" width="750" height="1624" loading="lazy" alt="Phone shop page with a dropdown and the bottom menu"></div><figcaption><b>Phone</b> · Dropdown and bottom menu</figcaption></figure>
-    </div>
+  <!-- part 07 -->
+  <section class="part" id="hood" aria-labelledby="t-hood">
+    <h2 class="section-title" id="t-hood"><span class="num">07</span> Under the hood</h2>
+    <p class="prose part__intro">How the store is built, checked and made easier for more people to use.</p>
+    <article class="sub reveal" id="built">
+      <h3 class="sub__title">How it is built</h3>
+      <p class="prose">Plain web technology, with <b>no framework and nothing to install</b>. The whole site is a folder of files.</p>
+<div class="cards"><div class="box"><h4>HTML</h4><p>Thirteen pages, each with real headings, lists, tables, forms and buttons.</p></div><div class="box"><h4>CSS</h4><p>One main stylesheet. Large screens use the positions from Figma. Smaller screens switch to flexible grids.</p></div><div class="box"><h4>JavaScript</h4><p>Small scripts, one per job: login state, page fades, shop, product page, favorites, cart and account.</p></div><div class="box"><h4>Hosting</h4><p>The code is on GitHub and the site is served by GitHub Pages. Each update goes live after a short automatic build.</p></div><div class="box"><h4>Memory</h4><p>Login state and favorites are kept in the visitor's own browser. There is no server or database.</p></div><div class="box"><h4>Fresh files</h4><p>Style and script links carry a version number, so visitors get the latest design after each update.</p></div></div>
+    </article>
+    <article class="sub reveal" id="accessibility">
+      <h3 class="sub__title">Accessibility</h3>
+      <p class="prose">Choices that help people using a keyboard, a screen reader or reduced motion.</p>
+<div class="cards"><div class="box"><h4>Names for icons</h4><p>Icon buttons such as the heart, bin, close and bottom menu have text names for screen readers.</p></div><div class="box"><h4>Clear states</h4><p>The current page, chosen size, open section and saved heart are announced, not only colored.</p></div><div class="box"><h4>Keyboard</h4><p>The size guide closes with Escape and returns focus to its button. Hidden forms are skipped.</p></div><div class="box"><h4>Reduced motion</h4><p>When a device asks for less motion, fades are skipped and the signature appears already written.</p></div><div class="box"><h4>Forms</h4><p>Checkout and login fields have visible labels. Messages are announced when they appear.</p></div><div class="box"><h4>Contrast</h4><p>White on crimson reaches 6.8 to 1, and crimson on paper about 6.1 to 1.</p></div></div>
+<p class="small"><b>Not done yet:</b> a full accessibility review with assistive technology users.</p>
+    </article>
+    <article class="sub reveal" id="testing">
+      <h3 class="sub__title">Testing</h3>
+      <p class="prose">Changes were checked at many screen sizes before going live. These are the main rounds.</p>
+<div class="box tablebox tablebox--wide"><table class="bp rows"><thead><tr><th scope="col">What was checked</th><th scope="col">How</th><th scope="col">Result</th></tr></thead><tbody><tr><td data-l="What was checked">Page fades</td><td data-l="How">13 page changes, plus five screen widths</td><td data-l="Result">All faded</td></tr><tr><td data-l="What was checked">Footer position</td><td data-l="How">100 checks: 10 pages at 10 sizes</td><td data-l="Result">No gaps</td></tr><tr><td data-l="What was checked">Bottom menu</td><td data-l="How">95 checks: all pages, five sizes, logged in and out</td><td data-l="Result">One spacing issue found on the red pages, fixed</td></tr><tr><td data-l="What was checked">Bottom menu links</td><td data-l="How">Each icon clicked, logged in and out</td><td data-l="Result">All correct</td></tr><tr><td data-l="What was checked">Checkout</td><td data-l="How">Empty card, wrong card, demo card, empty cart</td><td data-l="Result">Only valid orders pass</td></tr><tr><td data-l="What was checked">Thank you, 404, checkout</td><td data-l="How">Nine widths, 320 to 3440px</td><td data-l="Result">No overflow or gaps on phones and tablets</td></tr><tr><td data-l="What was checked">Real phone</td><td data-l="How">Bottom menu tried by hand</td><td data-l="Result">Made about 15% smaller</td></tr></tbody></table></div>
+<p class="small">These were technical checks. The design has not been tested with a group of users yet.</p>
+    </article>
+    <article class="sub reveal" id="real">
+      <h3 class="sub__title">What is real and what is a demo</h3>
+      <p class="prose">This is a concept project, so some parts are only simulated.</p>
+<div class="pair"><div class="stack"><h4 class="label">Works</h4><ul class="points"><li>All pages, menus and links</li><li>Category changes, page dots and fades</li><li>Size guide with five charts</li><li>Saving and removing favorites</li><li>Quantities, removing items and live totals</li><li>Checkout with the demo card, and the thank you page</li><li>Menus for guests and members</li></ul></div><div class="stack"><h4 class="label">Simulated or placeholder</h4><ul class="points"><li>Product photos, names, prices and descriptions</li><li>The cart always starts with the same three sample products. The Add button is not connected yet.</li><li>Login accepts any username and password</li><li>Edited details last until the page is reloaded</li><li>Receipts, refunds and promo codes are not connected</li><li>Policy texts are still to be written</li><li>No payments are taken and no emails are sent</li></ul></div></div>
+    </article>
   </section>
 
-  <!-- 10. try it -->
-  <section class="reveal" aria-labelledby="t-try">
-    <h2 class="section-title" id="t-try"><span class="num">08</span> Try It Yourself</h2>
-    <div class="split">
-      <ol class="steps">
-        <li>Open the site on your phone to see the bottom menu.</li>
-        <li>Tap the person icon and log in with the demo account.</li>
-        <li>Pick a category, open a product and tap the heart to save it.</li>
-        <li>Tap the cart icon. Sample products are already inside.</li>
-        <li>Go to checkout and tap "Use demo card", or type the card details.</li>
-        <li>Tap Checkout to finish the demo order.</li>
-      </ol>
-      <div class="stack">
-        <div class="box goal">
-          <h3 class="label" style="margin:0">Demo account</h3>
-          <dl class="demo"><div><dt>Username</dt><dd>vyntro_demo</dd></div><div><dt>Password</dt><dd>Streetwear2026</dd></div></dl>
-        </div>
-        <div class="demo-card">
-          <p class="danfo">VYNTRO</p><span>Demo card</span>
-          <dl class="demo"><div class="wide"><dt>Card number</dt><dd>4242 4242 4242 4242</dd></div><div><dt>Expiration</dt><dd>12/34</dd></div><div><dt>CVC</dt><dd>123</dd></div></dl>
-        </div>
-        <p class="prose" style="font-size:15px">The demo account and card are for testing only, so please don't enter real passwords or card details.</p>
-      </div>
-    </div>
+  <!-- part 08 -->
+  <section class="part" id="wrap" aria-labelledby="t-wrap">
+    <h2 class="section-title" id="t-wrap"><span class="num">08</span> Wrapping up</h2>
+    <p class="prose part__intro">What the project showed, and where it could go next.</p>
+    <article class="sub reveal" id="takeaways">
+      <h3 class="sub__title">Takeaways</h3>
+      <p class="prose">What this project showed, based on the changes that made the biggest difference.</p>
+<div class="cards cards--2"><div class="box"><h4>Phones need their own answer</h4><p>Shrinking the desktop menu worked, but only just. Moving it to the bottom made it useful.</p></div><div class="box"><h4>Removing can be the fix</h4><p>The arrows, the size guide tabs and the chimney on the house icon all improved the design by leaving.</p></div><div class="box"><h4>Real screens tell the truth</h4><p>The widescreen gaps, tablet overlap and menu size were all noticed by looking at the live site.</p></div><div class="box"><h4>Motion should be calm</h4><p>One simple fade, used everywhere, ties the site together better than many different effects would.</p></div></div>
+    </article>
+    <article class="sub reveal" id="next">
+      <h3 class="sub__title">Next steps</h3>
+      <p class="prose">If VYNTRO became a real store, this is the order in which it could grow.</p>
+<div class="box tablebox tablebox--wide"><table class="bp rows"><thead><tr><th scope="col">Step</th><th scope="col">Why</th></tr></thead><tbody><tr><td data-l="Step">1. Real products and photos</td><td data-l="Why">The layout is ready for them. Photos would bring the shop to life.</td></tr><tr><td data-l="Step">2. Connect the Add button</td><td data-l="Why">The cart would hold what the visitor really chose.</td></tr><tr><td data-l="Step">3. Test with users</td><td data-l="Why">Watch people find a product, pick a size and check out, especially on phones.</td></tr><tr><td data-l="Step">4. Item count on the cart icon</td><td data-l="Why">Show at a glance that something was added.</td></tr><tr><td data-l="Step">5. Search and filters</td><td data-l="Why">Useful once each category has more than a few pages.</td></tr><tr><td data-l="Step">6. Real accounts and payments</td><td data-l="Why">Needs a secure server and a payment provider.</td></tr><tr><td data-l="Step">7. Write the policies</td><td data-l="Why">Shipping, refunds and privacy in clear words.</td></tr></tbody></table></div>
+    </article>
+    <article class="sub reveal" id="try">
+      <h3 class="sub__title">Try it yourself</h3>
+      <div class="split"><div class="stack"><ol class="steps"><li><span>Open the site on your phone to see the bottom menu.</span></li><li><span>Tap the person icon and log in with the demo account.</span></li><li><span>Tap the house, pick a category and open a product.</span></li><li><span>Swipe the small images, open the size guide and tap the heart.</span></li><li><span>Tap the person icon, then choose Favorites.</span></li><li><span>Tap the cart icon. Sample products are already inside. Go to checkout.</span></li><li><span>Tap &quot;Use demo card&quot;, or type the details, then tap Checkout.</span></li><li><span>Open any wrong address on the site to see the error page.</span></li></ol></div><div class="stack"><div class="box goal"><h4 class="label" style="margin:0">Demo account</h4><dl class="demo"><div><dt>Username</dt><dd>vyntro_demo</dd></div><div><dt>Password</dt><dd>Streetwear2026</dd></div></dl></div><div class="demo-card"><p class="danfo">VYNTRO</p><span>Demo card</span><dl class="demo"><div class="full"><dt>Card number</dt><dd>4242 4242 4242 4242</dd></div><div><dt>Expiration</dt><dd>12/34</dd></div><div><dt>CVC</dt><dd>123</dd></div></dl></div><p class="small">This is a concept project. No payment is taken, no order is placed and no emails are sent. The demo account and card are for testing only, so please don't enter real passwords or card details.</p></div></div>
+    </article>
   </section>
 
-  <!-- 11. see it live -->
+  <!-- closing -->
   <section class="end reveal" aria-label="See it live">
     <img class="piece cs-piece cs-piece--end sway" src="images/scrapbook/camera.webp" alt="" aria-hidden="true" loading="lazy">
     <span class="pose cs-pose" aria-hidden="true"><img src="images/scrapbook/pose-crossed.webp" width="358" height="500" alt=""><img src="images/scrapbook/pose-peace2.webp" width="421" height="500" alt=""></span>
@@ -319,6 +610,50 @@
 </nav>
 <script src="js/site.js?v=2"></script>
 <script src="js/case-study.js?v=2"></script>   <!-- banner light, lightbox, reveal -->
+<script>
+/* contents note: opens a copy of the table of contents from anywhere, with the topic you're reading highlighted */
+(() => {
+  const toc = document.getElementById('contents');
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'toc-btn'; btn.setAttribute('aria-haspopup', 'dialog');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Contents';
+  const panel = document.createElement('dialog');
+  panel.className = 'toc-panel'; panel.setAttribute('aria-labelledby', 't-panel');
+  panel.innerHTML = '<div class="toc-panel__top"><h2 id="t-panel">Contents</h2><button type="button" aria-label="Close contents">×</button></div>';
+  panel.append(toc.querySelector('.toc__list').cloneNode(true));
+  document.body.append(btn, panel);
+
+  // the note only shows once the full list has scrolled away
+  const toggle = () => btn.classList.toggle('is-shown', toc.getBoundingClientRect().bottom < 60);
+  addEventListener('scroll', toggle, { passive: true }); addEventListener('resize', toggle); toggle();
+
+  const subs = [...document.querySelectorAll('.sub')];
+  btn.addEventListener('click', () => {
+    const here = subs.filter((s) => s.getBoundingClientRect().top < innerHeight * .4).pop();
+    panel.querySelectorAll('.is-here').forEach((a) => { a.classList.remove('is-here'); a.removeAttribute('aria-current'); });
+    panel.showModal();
+    const link = here && panel.querySelector(`ol ol a[href="#${here.id}"]`);
+    if (link) { link.classList.add('is-here'); link.setAttribute('aria-current', 'true'); link.scrollIntoView({ block: 'center', behavior: 'instant' }); }
+  });
+
+  // jump straight there: this page is long, so a smooth scroll would race past everything
+  const go = (id) => {
+    const el = document.getElementById(id); if (!el) return;
+    if (el.classList.contains('sub')) el.classList.add('in'); else el.querySelector('.sub')?.classList.add('in');
+    history.pushState(null, '', '#' + id);
+    el.scrollIntoView({ behavior: 'instant' });
+    const title = el.querySelector('h2, h3'); title.tabIndex = -1; title.style.outline = 'none'; title.focus({ preventScroll: true });
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('main a[href^="#"], .toc-panel a[href^="#"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); if (panel.open) panel.close(); go(a.hash.slice(1));
+  });
+  panel.querySelector('button').addEventListener('click', () => panel.close());
+  panel.addEventListener('click', (e) => { if (e.target === panel) panel.close(); });
+})();
+</script>
+
 <script data-goatcounter="https://kadelrosario.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
