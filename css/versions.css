@@ -1,0 +1,66 @@
+/* ===== Case studies in two lengths: the Short / Full switch, the screen count, and the slides of the short version =====
+ * Brand colours come from --brand, --brand-ink, --brand-font and --brand-text, set in each page.
+ */
+.version { display: grid; grid-template-columns: minmax(0, 1fr); gap: inherit; }
+.version[hidden] { display: none; }
+
+/* the switch: a taped note with the screen count and the two buttons */
+.versions { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 18px clamp(24px, 4vw, 52px); padding: clamp(24px, 3vw, 34px) clamp(18px, 3vw, 40px);
+  background: #fffdf8; box-shadow: 0 2px 3px rgba(0,0,0,.12), 6px 8px 0 rgba(31,28,26,.1); scroll-margin-top: 70px; }
+.versions__count { margin: 0; display: grid; justify-items: center; gap: 4px; padding-right: clamp(20px, 3.4vw, 44px); border-right: 2px dashed var(--gold-soft); font-family: var(--type); font-size: 14px; letter-spacing: .08em; color: var(--ink-soft); }
+.versions__count b { font-family: var(--brand-font); font-variant-numeric: lining-nums; font-weight: 400; font-size: clamp(62px, 7vw, 92px); line-height: 1; letter-spacing: 0; color: var(--brand); }
+.versions__pick { display: grid; gap: 14px; }
+.versions h2 { margin: 0; font-family: var(--bubble); font-weight: 400; font-size: clamp(21px, 2.2vw, 28px); line-height: 1.2; color: var(--ink); }
+.versions__btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.versions__btns button { display: grid; gap: 2px; padding: 13px 14px 11px; text-align: center; cursor: pointer; border: 2.5px solid var(--ink); border-radius: var(--wobbly);
+  font-family: var(--hand); font-size: clamp(20px, 2vw, 25px); font-weight: 700; line-height: 1.2; color: var(--ink); background: var(--paper-lite); transition: transform .25s ease, box-shadow .25s ease, background-color .3s ease, color .3s ease; }
+.versions__btns span { font-size: 17px; font-weight: 400; color: var(--ink-soft); }
+.versions__btns button[aria-pressed="true"] { color: #fbf6ee; background: var(--ink); box-shadow: 4px 4px 0 var(--marker); }
+.versions__btns button[aria-pressed="true"] span { color: #e9dfcd; }
+.versions__btns button:hover { transform: translate(-2px, -2px); }
+.versions__btns button:focus-visible { outline: 2.5px dashed var(--ink); outline-offset: 4px; }
+.versions__pdf { margin: 0; font-size: 18px; line-height: 1.5; color: var(--ink-soft); }
+.versions__pdf a { color: var(--ink); text-underline-offset: 4px; }
+.versions__pdf a:hover { color: var(--marker); }
+button.gbtn { cursor: pointer; }
+@media (max-width: 760px) {
+  .versions { grid-template-columns: minmax(0, 1fr); }
+  .versions__count { grid-auto-flow: column; justify-content: center; align-items: center; gap: 14px; padding: 0 0 16px; border-right: 0; border-bottom: 2px dashed var(--gold-soft); }
+  .versions h2, .versions__pdf { text-align: center; }
+}
+@media (max-width: 420px) { .versions__btns { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+@media (prefers-reduced-motion: reduce) { .versions__btns button { transition: none; } }
+
+/* slides of the short version */
+.slide { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
+.slide .section-title { margin-bottom: 4px; }
+.slide .stats { margin: 0; }
+.slide .split--text { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pics figure { margin: 0; }
+.pics figcaption { text-align: center; font-size: 17px; line-height: 1.25; }
+.swatches.swatches--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; }
+.ds.ds--mini { margin-top: 0; gap: 16px; }
+.ds--mini .box { padding: 18px; gap: 6px; }
+.cards.cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) { .slide .split--text { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .cards.cards--2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .swatches.swatches--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .slide .stats span { font-size: 11px; letter-spacing: .06em; } .slide .stats li { padding-inline: 8px; } }
+
+/* all screens: the big number beside the poster */
+.wall { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+.wall .shot { width: 100%; }
+.wall__big { margin: 0; font-family: var(--brand-text); font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; color: var(--brand-ink); }
+.wall__big b { display: block; font-family: var(--brand-font); font-weight: 400; font-variant-numeric: lining-nums; font-size: clamp(110px, 15vw, 190px); line-height: 1; color: var(--brand); }
+.wall__list { margin: 0; padding: 0; list-style: none; }
+.wall__list li { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: baseline; padding: 10px 0; border-top: 2px dashed var(--gold-soft); font-size: 18px; line-height: 1.4; color: var(--ink-soft); }
+.wall__list b { font-family: var(--bubble); font-weight: 400; font-size: 24px; line-height: 1; color: var(--marker); }
+@media (max-width: 900px) {
+  .wall { grid-template-columns: minmax(0, 1fr); }
+  /* enlarged on a small screen it stays big enough to read, and can be swiped around */
+  dialog.lightbox--full img { width: 1800px; max-width: none; }
+  dialog.lightbox--full button { float: left; left: calc(100% - 56px); margin: 10px 0 -56px; }
+}
+@media (max-width: 360px) { .swatches:not(.swatches--4) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media print { .versions { display: none !important; } }
