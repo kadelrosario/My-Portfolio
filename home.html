@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · Karl Albert del Rosario</title>
+<meta name="description" content="Karl Albert del Rosario is a Calgary-based UX/UI designer who also builds what he designs, from the first wireframe in Figma to the live site.">
+<!-- link previews (messages, LinkedIn, social posts) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Karl Albert del Rosario">
+<meta property="og:title" content="Home · Karl Albert del Rosario">
+<meta property="og:description" content="Karl Albert del Rosario is a Calgary-based UX/UI designer who also builds what he designs, from the first wireframe in Figma to the live site.">
+<meta property="og:url" content="https://kadelrosario.github.io/My-Portfolio/home.html">
+<meta property="og:image" content="https://kadelrosario.github.io/My-Portfolio/images/social-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Karl Albert del Rosario, UX/UI Designer, Web Designer and WordPress Developer in Calgary">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bagel+Fat+One&family=Gaegu:wght@400;700&family=Patrick+Hand&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/scrapbook.css?v=17">
+<script src="js/scrapbook.js?v=13"></script>
+<style>
+  /* ===== Home: a journal page about me, then what I do and the featured projects ===== */
+
+  /* 1. hero: "Hello my name is ALBERT", my portrait in a doodle frame, and the role that keeps changing */
+  .hero { position: relative; display: grid; gap: clamp(26px, 4vh, 40px); }
+  .hero__top { display: flex; justify-content: center; align-items: flex-end; gap: 8px; }
+  .hero__hello { margin: 0; font-family: var(--hand); font-weight: 700; font-size: clamp(24px, 3vw, 34px); rotate: -3deg; }
+  .hero__top .burst { width: clamp(44px, 6vw, 70px); height: clamp(44px, 6vw, 70px); }
+  .hero__name { font-size: clamp(38px, 12vw, 150px); }
+  .hero__name-wrap { display: flex; justify-content: center; align-items: center; gap: clamp(4px, 1vw, 12px); margin-top: -10px; }
+  .hero__name-wrap .sp1 { align-self: flex-start; width: clamp(30px, 4.4vw, 54px); height: clamp(30px, 4.4vw, 54px); }
+  .hero__name-wrap .sp2 { align-self: flex-end; width: clamp(20px, 2.8vw, 34px); height: clamp(20px, 2.8vw, 34px); }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr); gap: clamp(26px, 5vw, 64px); align-items: center; }
+  .frame { position: relative; margin: 9px; padding: 16px 16px 0; aspect-ratio: 4 / 4.4; display: grid; align-items: end; overflow: visible; }
+  .frame .pose { overflow: hidden; }
+  .frame__note { position: absolute; right: -24px; bottom: -22px; z-index: 2; padding: 4px 12px 2px; font-family: var(--hand); font-weight: 700; font-size: 18px; background: #f7e7a6; rotate: 6deg; box-shadow: 2px 2px 0 rgba(31,28,26,.2); }
+  .hero__iam { margin: 0; font-family: var(--hand); font-weight: 700; font-size: clamp(22px, 2.6vw, 30px); }
+  .hero__role { position: relative; margin: 10px 0 0; min-height: 1.3em; font-family: var(--bubble); font-size: clamp(40px, 6vw + 16px, 78px); line-height: 1.2; --c: #c9a06e; --cl: #8b5a2b; }
+  /* each role gets its own marker colour: a light brush behind the word and a stronger squiggle under it */
+  .hero__role .role-word { position: relative; isolation: isolate; background: none; }
+  .hero__role .role-word::before { content: ''; position: absolute; inset: 26% 0 16%; z-index: -1; background: var(--c); -webkit-mask: url(images/scrapbook/brush.webp) 0 0 / 100% 100% no-repeat; mask: url(images/scrapbook/brush.webp) 0 0 / 100% 100% no-repeat; transition: background-color .4s ease; }
+  .hero__role .squiggle { color: var(--cl); transition: color .4s ease; }
+  .role-word { display: inline-block; white-space: nowrap; transform-origin: 30% 100%; transition: opacity .35s ease, transform .55s cubic-bezier(.3,1.5,.5,1); }
+  .role-word.out { opacity: 0; transform: translateY(24px) rotate(9deg); transition: opacity .3s ease, transform .35s cubic-bezier(.6,0,.9,.5); }   /* tears off and falls */
+  .role-word.pre { transition: none; opacity: 0; transform: scale(1.35) rotate(-6deg); }                                                          /* slaps on, like a sticker */
+  .role-article { display: inline-block; transition: opacity .3s ease; }
+  .role-article.out { opacity: 0; }
+  .hero__role .squiggle { position: absolute; left: 0; bottom: -18px; width: min(420px, 90%); height: 22px; }
+  .hero__flowers { position: absolute; right: calc(8px - var(--gutter)); top: -30px; width: clamp(110px, 14vw, 190px); }
+
+  /* between the hero and the welcome: a torn page with a poppy and a statice bouquet pressed on it */
+  .tuck { position: relative; justify-self: center; width: min(360px, 74vw); margin: calc(-.35 * clamp(80px, 12vh, 130px)) 0 calc(-.55 * clamp(80px, 12vh, 130px)); pointer-events: none; }
+  .tuck__page { display: block; width: 100%; height: auto; rotate: -3deg; filter: drop-shadow(3px 4px 0 rgba(31,28,26,.18)); }
+  .tuck .tape { top: -6px; }
+  .tuck__poppy { position: absolute; left: -16%; bottom: -14%; width: 34%; height: auto; rotate: -14deg; }
+  .tuck__statice { position: absolute; right: -14%; top: -22%; width: 32%; height: auto; rotate: 12deg; }
+  .tuck .doodle { position: absolute; right: 8%; bottom: -24%; width: 42px; height: 42px; }
+
+  /* 2. welcome: the lead, a "note:", buttons, four sticky notes and a strip of tape with my tools */
+  .welcome { position: relative; display: grid; gap: 26px; justify-items: center; text-align: center; }
+  .welcome__lead { margin: 0; max-width: 24ch; font-family: var(--bubble); font-weight: 400; font-size: clamp(28px, 4vw, 50px); line-height: 1.25; }
+  .note { position: relative; max-width: 760px; padding: clamp(22px, 3vw, 34px) clamp(20px, 3.4vw, 40px); text-align: left; rotate: -.6deg; }
+  .note__label { margin: 0 0 10px; font-family: var(--bubble); font-size: 30px; line-height: 1; display: inline-flex; align-items: center; gap: 4px; }
+  .note__label span { position: relative; padding: 4px 14px; }
+  .note__label .doodle { position: absolute; inset: -8px -6px; width: auto; height: auto; }
+  .welcome__text { margin: 0; font-family: var(--hand); font-size: clamp(20px, 1.9vw, 23px); line-height: 1.5; letter-spacing: .015em; }
+  .welcome__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+  .highlights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); width: 100%; margin: 18px 0 0; padding: 0; list-style: none; }
+  .highlights li {
+    position: relative; display: grid; gap: 4px; align-content: start; padding: 26px 16px 22px; text-align: center;
+    background: #fbfaf6 url(images/scrapbook/torn-grid.webp) center / 100% 100% no-repeat;
+  }
+  .highlights li:nth-child(odd) { --drop-r: -6deg; rotate: -2deg; }
+  .highlights li:nth-child(even) { --drop-r: 6deg; rotate: 1.6deg; }
+  .highlights li { background: none; }
+  .highlights li::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url(images/scrapbook/torn-grid.webp) center / 100% 100% no-repeat; filter: drop-shadow(2px 4px 4px rgba(0,0,0,.12)); }
+  .highlights .tape { width: 70px; height: 22px; top: -8px; }
+  .highlights b { font-family: var(--bubble); font-weight: 400; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.1; }
+  .highlights span { font-family: var(--hand); font-size: 18px; line-height: 1.3; color: var(--ink-soft); }
+  .toolkit { width: 100%; overflow: hidden; padding: 10px 0; rotate: -1.2deg; background: rgba(226,212,184,.85); box-shadow: 0 2px 4px rgba(0,0,0,.1);
+    clip-path: polygon(0 6%, 100% 0, 100% 94%, 0 100%); }
+  .toolkit__track { display: flex; width: max-content; animation: drift 40s linear infinite; }
+  .toolkit:hover .toolkit__track { animation-play-state: paused; }
+  .toolkit ul { display: flex; margin: 0; padding: 0; list-style: none; }
+  .toolkit li { display: inline-flex; align-items: center; gap: 20px; padding-right: 20px; white-space: nowrap; font-family: var(--type); font-size: 17px; letter-spacing: .1em; text-transform: uppercase; }
+  .toolkit li::after { content: '\2726'; color: var(--marker); }
+  @keyframes drift { to { transform: translateX(-50%); } }
+
+  /* 3. what I do: a list like the reference's song list; brown marker bars, a row opens on hover / tap */
+  .do { position: relative; }
+  .do__wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 240px); gap: clamp(20px, 4vw, 50px); align-items: start; }
+  .services { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .svc__head { display: flex; align-items: center; gap: 14px; width: 100%; padding: 6px 2px; background: none; border: 0; text-align: left; font: inherit; color: var(--ink); }
+  .svc__num { flex: none; font-family: var(--type); font-size: 14px; color: var(--marker); }
+  .svc__title { flex: none; max-width: 70%; font-family: var(--hand); font-weight: 700; font-size: clamp(22px, 2.5vw, 30px); line-height: 1.15; transition: transform .35s cubic-bezier(.3,1.5,.5,1); }
+  .svc__title::before { content: '\2022'; margin-right: 10px; }
+  .svc__plus { flex: 1; min-width: 30px; height: 20px; background: url(images/scrapbook/brush.webp) 0 50% / 100% 100% no-repeat; opacity: .9; transform-origin: left; transition: transform .45s cubic-bezier(.3,1.4,.5,1); }
+  .svc__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.7,.2,1); }
+  .svc__body > div { overflow: hidden; }
+  .svc__body p { margin: 0; padding: 4px 4px 14px 52px; max-width: 70ch; font-family: var(--hand); font-size: clamp(19px, 1.7vw, 21px); line-height: 1.45; color: var(--ink-soft); opacity: 0; transition: opacity .35s ease .05s; }
+  .svc__body strong { color: var(--marker); }
+  .svc.open .svc__body { grid-template-rows: 1fr; }
+  .svc.open .svc__body p { opacity: 1; }
+  .svc.open .svc__title { transform: translateX(6px) rotate(-1.5deg); }
+  .svc.open .svc__plus { transform: scaleX(.92); }
+  @media (hover: hover) {
+    .svc:hover .svc__body { grid-template-rows: 1fr; }
+    .svc:hover .svc__body p { opacity: 1; }
+    .svc:hover .svc__title { transform: translateX(6px) rotate(-1.5deg); }
+  }
+  .svc__head:focus-visible { outline: 2.5px dashed var(--ink); outline-offset: 2px; }
+  .do__me { position: sticky; top: 90px; display: grid; justify-items: center; gap: 8px; }
+  .do__me .pose { width: 100%; }
+  .do__me p { margin: 0; font-family: var(--hand); font-weight: 700; font-size: 20px; text-align: center; rotate: -3deg; }
+  .do__me .loops { width: 56px; height: 34px; }
+
+  /* 4. featured projects: a taped photo + a sketched card; the photos keep their effects */
+  .feature { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+  .feature + .feature { margin-top: clamp(60px, 8vw, 90px); }
+  .feature--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .feature--flip .feature__media { order: 2; --tilt: 2.5deg; }
+  .feature__media { position: relative; }
+  .feature__pic { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 10; background: #1a1714; }
+  .feature__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: opacity .9s ease, transform 1.4s cubic-bezier(.2,.7,.2,1); }
+  .feature__pic .lit { opacity: 0; }
+  .feature__pic:hover .lit, .feature__pic:focus-visible .lit, .feature__pic.on .lit { opacity: 1; }
+  .feature__pic:hover img, .feature__pic:focus-visible img, .feature__pic.on img { transform: scale(1.04); }
+  .feature__hint { display: inline-flex; align-items: center; gap: 8px; }
+  .feature__hint i { width: 9px; height: 9px; border-radius: 50%; background: var(--mustard); border: 1.5px solid var(--ink); animation: hintPulse 2.4s ease-in-out infinite; }
+  @keyframes hintPulse { 50% { transform: scale(.7); } }
+  .feature__pic--sign { aspect-ratio: 1440 / 1000; background: #a92b35; }
+  .feature__pic.feature__pic--sign img { object-position: 50% 50%; transform: none; }
+  .sign { position: absolute; left: 43.75%; top: 58.2%; width: 52.78%; height: auto; overflow: visible; }
+  .sign__pen { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .sign.writing .sign__pen { animation: signWrite 2.4s cubic-bezier(.45,.05,.35,1) both; }
+  @keyframes signWrite { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .feature__statue { position: absolute; z-index: 4; width: clamp(80px, 11vw, 140px); left: -34px; bottom: -40px; rotate: -10deg; filter: drop-shadow(3px 4px 0 rgba(31,28,26,.25)); }
+  .feature__camera { position: absolute; z-index: 4; width: clamp(84px, 10vw, 140px); height: auto; right: -26px; bottom: -34px; rotate: 10deg; filter: drop-shadow(3px 5px 4px rgba(31,28,26,.25)); pointer-events: none; }
+  /* Velour: the wordmark on black with three app screens; on hover they fan out like an issue opening */
+  .feature__pic--velour { background: #0c0c0c; }
+  .feature__pic--velour img { inset: auto; width: auto; object-fit: initial; }
+  .feature__pic--velour .vl-logo { left: 7%; top: 50%; width: 36%; height: auto; translate: 0 -50%; transition: translate .7s cubic-bezier(.2,.7,.2,1); }
+  .feature__pic--velour .vl-phone { top: 12%; height: 92%; border: 4px solid #2a2a2a; border-radius: 16px; box-shadow: 0 18px 34px rgba(0,0,0,.55);
+    transform-origin: 50% 90%; transition: transform .8s cubic-bezier(.2,.7,.2,1), opacity .5s ease; }
+  .feature__pic--velour .vl-phone--a { left: 52%; transform: rotate(-4deg); }
+  .feature__pic--velour .vl-phone--b { left: 66%; transform: rotate(5deg); }
+  .feature__pic--velour .vl-phone--c { left: 59%; transform: translateY(6%) rotate(0deg); opacity: 0; }
+  .feature__pic--velour:hover .vl-logo, .feature__pic--velour:focus-visible .vl-logo, .feature__pic--velour.on .vl-logo { translate: -12% -50%; }
+  .feature__pic--velour:hover .vl-phone--a, .feature__pic--velour:focus-visible .vl-phone--a, .feature__pic--velour.on .vl-phone--a { transform: translateX(-26%) rotate(-12deg); }
+  .feature__pic--velour:hover .vl-phone--b, .feature__pic--velour:focus-visible .vl-phone--b, .feature__pic--velour.on .vl-phone--b { transform: translateX(26%) rotate(12deg); }
+  .feature__pic--velour:hover .vl-phone--c, .feature__pic--velour:focus-visible .vl-phone--c, .feature__pic--velour.on .vl-phone--c { transform: translateY(-2%); opacity: 1; }
+  /* REPWRK: the logo and two app screens; on hover they fan out, the empty day fills in and a third screen slides up */
+  .feature__pic--repwrk { background: linear-gradient(118deg, #101713 58%, #183829 58%); }
+  .feature__pic--repwrk .rp-logo { inset: auto; left: 7%; top: 50%; width: 33%; height: auto; object-fit: initial; translate: 0 -50%; transition: translate .7s cubic-bezier(.2,.7,.2,1); }
+  .feature__pic--repwrk:hover .rp-logo, .feature__pic--repwrk:focus-visible .rp-logo, .feature__pic--repwrk.on .rp-logo { transform: none; translate: -12% -50%; }
+  .rp-phone { position: absolute; top: 12%; height: 92%; aspect-ratio: 540 / 1173; overflow: hidden; border: 4px solid #2a2a2a; border-radius: 16px; box-shadow: 0 18px 34px rgba(0,0,0,.55);
+    transform-origin: 50% 90%; transition: transform .8s cubic-bezier(.2,.7,.2,1), opacity .5s ease; }
+  .rp-phone--a { left: 52%; transform: rotate(-4deg); }
+  .rp-phone--b { left: 66%; transform: rotate(5deg); }
+  .rp-phone--c { left: 59%; transform: translateY(12%); opacity: 0; }
+  .feature__pic--repwrk .rp-phone img { object-position: 50% 0; transform: none; transition: opacity .7s ease; }
+  .feature__pic--repwrk .rp-done { opacity: 0; }
+  .feature__pic--repwrk .rp-phone--b .rp-done { transition-delay: .25s; }
+  .feature__pic--repwrk:is(:hover, :focus-visible, .on) .rp-done { opacity: 1; }
+  .feature__pic--repwrk:is(:hover, :focus-visible, .on) .rp-phone--a { transform: translateX(-24%) rotate(-10deg); }
+  .feature__pic--repwrk:is(:hover, :focus-visible, .on) .rp-phone--b { transform: translateX(17%) rotate(9deg); }
+  .feature__pic--repwrk:is(:hover, :focus-visible, .on) .rp-phone--c { transform: translateY(-2%); opacity: 1; }
+  .feature__dancer { position: absolute; z-index: 4; width: clamp(64px, 8vw, 108px); height: auto; right: -34px; bottom: -44px; rotate: 6deg; filter: drop-shadow(3px 4px 0 rgba(31,28,26,.25)); pointer-events: none; }
+  .feature__flowers { position: absolute; z-index: 4; width: clamp(60px, 7vw, 96px); right: -24px; top: -42px; rotate: 18deg; filter: drop-shadow(2px 3px 0 rgba(31,28,26,.2)); pointer-events: none; }
+  .feature__body { display: grid; gap: 14px; align-content: center; }
+  .feature__title { margin: 0; font-family: var(--bubble); font-weight: 400; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1; }
+  .feature__text { margin: 0; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.55; color: var(--ink-soft); }
+  .feature__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .feature__facts li { display: grid; gap: 2px; padding: 8px 10px; border: 2px dashed rgba(31,28,26,.45); border-radius: 6px; }
+  .feature__facts span { font-family: var(--type); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--marker); }
+  .feature__facts b { font-weight: 400; font-size: 17px; line-height: 1.3; }
+  .feature__btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
+  .feature__btns .btn { font-size: 19px; padding: 10px 18px 8px; }
+
+  @media (max-width: 900px) {
+    .feature, .feature--flip { grid-template-columns: minmax(0, 1fr); }
+    .feature--flip .feature__media { order: 0; }
+    .do__wrap { grid-template-columns: minmax(0, 1fr); }
+    .do__me { position: static; width: min(200px, 60%); justify-self: center; }
+    .do__me .loops { display: none; }
+    .do { margin-bottom: calc(-.5 * clamp(80px, 12vh, 130px)); }   /* stacked: the drawing ends the section, so the usual section gap looks too big */
+    .highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .note { rotate: 0deg; }
+    .polaroid { --tilt: -1deg !important; }
+    .hero__grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+    .hero .frame { width: min(250px, 76%); }
+    .hero__role .squiggle { left: 50%; translate: -50% 0; }
+    .hero__grid > .drop { justify-self: stretch; }   /* full row width, so long roles shrink to fit the screen */
+    .feature__media.polaroid { padding-bottom: 14px; }   /* the hint may take two lines: let the photo's border grow with it */
+    .feature__media .feature__hint { position: static; display: flex; justify-content: center; margin-top: 10px; padding: 0 44px; line-height: 1.25; text-align: center; }
+    .feature__hint i { flex: none; }
+    .feature__dancer { width: 50px; right: -8px; bottom: -34px; }
+    .feature__camera { right: -6px; bottom: -40px; width: 80px; }   /* keep the camera on screen */
+    .hero__flowers { top: -40px; }
+    .svc__title { max-width: none; flex: 1; }
+    .svc__plus { display: none; }
+    .svc__body p { padding-left: 34px; }
+  }
+  @media (max-width: 480px) {
+    .hero__name-wrap { position: relative; }
+    .hero__name-wrap .sp1 { position: absolute; right: 0; top: -30px; }
+    .hero__name-wrap .sp2 { position: absolute; left: 4px; bottom: -22px; }
+    .feature__facts { grid-template-columns: minmax(0, 1fr); }
+    .highlights { grid-template-columns: minmax(0, 1fr); width: min(280px, 100%); }
+    .frame__note { right: -10px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .toolkit { overflow-x: auto; } }
+</style>
+</head>
+<body>
+
+<main>
+  <!-- 1. hero -->
+  <section class="hero" aria-labelledby="name">
+    <h1 class="sr-only" id="name">Hello, my name is Albert, and I am a UX/UI Designer, Web Designer, Product Designer, WordPress Developer, Vibe Coder and AI Annotator.</h1>
+    <img class="piece hero__flowers sway sway--slow" src="images/scrapbook/flowers-blue.webp" alt="" aria-hidden="true">
+    <div class="hero__top" aria-hidden="true">
+      <i class="doodle burst" data-d="burst"></i>
+      <p class="hero__hello">Hello my name is</p>
+    </div>
+    <div class="hero__name-wrap" aria-hidden="true">
+      <i class="doodle sp2 twinkle" data-d="star" style="--dl:.3s"></i>
+      <p class="hero__name" data-ransom>ALBERT</p>
+      <i class="doodle sp1 twinkle" data-d="sparkle"></i>
+    </div>
+    <div class="hero__grid" aria-hidden="true">
+      <figure class="frame sketch sketch--double drop" style="--drop-r:5deg">
+        <span class="pose"><img src="images/scrapbook/pose-peace.webp" width="500" height="493" alt=""><img src="images/scrapbook/pose-heart.webp" width="500" height="506" alt=""></span>
+        <span class="frame__note">hi, that's me!</span>
+      </figure>
+      <div class="drop" style="--dl:.15s;--drop-r:0deg">
+        <p class="hero__iam">and I am <span class="role-article" id="roleArticle">a</span> ...</p>
+        <p class="hero__role"><span class="role-word hl" id="roleWord">UX/UI DESIGNER</span><i class="doodle squiggle" data-d="squiggle"></i></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="tuck drop" aria-hidden="true" style="--drop-r:-3deg">
+    <img class="tuck__page" src="images/scrapbook/torn-script.webp" width="900" height="386" alt="" loading="lazy">
+    <span class="tape"></span>
+    <img class="tuck__poppy sway" src="images/scrapbook/poppy.webp" width="460" height="524" alt="" loading="lazy">
+    <img class="tuck__statice sway sway--slow" src="images/scrapbook/statice.webp" width="480" height="500" alt="" loading="lazy">
+    <i class="doodle twinkle" data-d="sparkle" style="--dl:.4s"></i>
+  </div>
+
+  <!-- 2. welcome -->
+  <section class="welcome" aria-labelledby="welcome-title">
+    <h2 class="welcome__lead drop" id="welcome-title" style="--drop-r:0deg">I design digital experiences that <span class="hl">people love to use</span></h2>
+    <div class="note sketch card drop" style="--drop-r:-3deg">
+      <span class="tape" aria-hidden="true"></span>
+      <p class="note__label" aria-hidden="true"><span>note<i class="doodle" data-d="circle"></i></span>:</p>
+      <p class="welcome__text">I'm a Calgary-based UX/UI designer who also builds what I design. Every project starts with the people who will use it: I map their journeys, then shape wireframes, interfaces and prototypes in Figma. From there I bring the design to life in WordPress, WooCommerce or Shopify, with AI tools speeding up the routine work so more of my time goes into the details. Whether you're hiring for your team or need a website built, you get someone who takes a project from the first wireframe to the live site and cares about every detail along the way.</p>
+    </div>
+    <div class="welcome__btns">
+      <a class="btn btn--ink" href="my-projects.html" data-via-menu>View my projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="contact-me.html" data-via-menu>Let's work together</a>
+    </div>
+    <ul class="highlights" aria-label="Highlights">
+      <li class="drop"><span class="tape" aria-hidden="true"></span><b>2023</b><span>Designing and building for the web since</span></li>
+      <li class="drop" style="--dl:.1s"><span class="tape" aria-hidden="true"></span><b>Figma → Live</b><span>From wireframes and prototypes to a live, working site</span></li>
+      <li class="drop" style="--dl:.2s"><span class="tape" aria-hidden="true"></span><b>AI-Powered</b><span>AI features on live sites, with AI-assisted coding where it helps</span></li>
+      <li class="drop" style="--dl:.3s"><span class="tape" aria-hidden="true"></span><b>EN · TL</b><span>Bilingual in English and Tagalog</span></li>
+    </ul>
+    <div class="toolkit" aria-label="Tools I use">
+      <div class="toolkit__track">
+        <ul><li>WordPress</li><li>WooCommerce</li><li>Shopify</li><li>Elementor</li><li>Divi</li><li>HTML</li><li>CSS / Sass</li><li>JavaScript</li><li>Figma</li><li>Claude Code</li><li>Claude AI</li><li>SEO</li></ul>
+        <ul aria-hidden="true"><li>WordPress</li><li>WooCommerce</li><li>Shopify</li><li>Elementor</li><li>Divi</li><li>HTML</li><li>CSS / Sass</li><li>JavaScript</li><li>Figma</li><li>Claude Code</li><li>Claude AI</li><li>SEO</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. what I do -->
+  <section class="do" aria-labelledby="do-title">
+    <h2 id="do-title" data-boxed>What I Do</h2>
+    <div class="do__wrap">
+      <!-- services: hover (or click / tap) a row to read more -->
+      <ol class="services">
+      <li class="svc">
+        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-4"><span class="svc__num">01</span><span class="svc__title">UI / UX Design</span><span class="svc__plus" aria-hidden="true"></span></button>
+        <div class="svc__body" id="svc-4"><div><p>The heart of my work. I start with the people who will use the product: mapping their journeys, sketching wireframes and designing clear, consistent interfaces and prototypes in Figma, so every screen feels intuitive before a single line of code is written.</p></div></div>
+      </li>
+      <li class="svc">
+        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-1"><span class="svc__num">02</span><span class="svc__title">Web Development</span><span class="svc__plus" aria-hidden="true"></span></button>
+        <div class="svc__body" id="svc-1"><div><p>I build responsive, fast and accessible websites with HTML, CSS, Sass and JavaScript, so every site looks sharp and works smoothly on every screen, from phones to wide monitors.</p></div></div>
+      </li>
+      <li class="svc">
+        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-2"><span class="svc__num">03</span><span class="svc__title">WordPress Development</span><span class="svc__plus" aria-hidden="true"></span></button>
+        <div class="svc__body" id="svc-2"><div><p>Custom WordPress sites built with Elementor or Divi, or custom-coded themes, plugins and features, with tailored layouts and a content system you can update yourself without touching code.</p></div></div>
+      </li>
+      <li class="svc">
+        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-3"><span class="svc__num">04</span><span class="svc__title">E-commerce Solutions</span><span class="svc__plus" aria-hidden="true"></span></button>
+        <div class="svc__body" id="svc-3"><div><p>Online stores on WooCommerce and Shopify, from product setup and payments to launch, plus guidance for small businesses taking their first steps into selling online.</p></div></div>
+      </li>
+      <li class="svc">
+        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-5"><span class="svc__num">05</span><span class="svc__title">AI Integration &amp; Vibe Coding</span><span class="svc__plus" aria-hidden="true"></span></button>
+        <div class="svc__body" id="svc-5"><div><p>I add AI-powered features to live websites with Claude AI, turning ideas into working tools that make a site smarter and more helpful. AI coding tools like Claude Code speed up the routine parts of a build, while I own the design and the final result.</p></div></div>
+      </li>
+      <li class="svc">
+        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-6"><span class="svc__num">06</span><span class="svc__title">SEO &amp; Integrations</span><span class="svc__plus" aria-hidden="true"></span></button>
+        <div class="svc__body" id="svc-6"><div><p>Search-friendly structure and content so people can find a site, plus connections to the third-party services a business relies on, like payments, forms, analytics and marketing tools.</p></div></div>
+      </li>
+      <li class="svc">
+        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-7"><span class="svc__num">07</span><span class="svc__title">Maintenance &amp; Troubleshooting</span><span class="svc__plus" aria-hidden="true"></span></button>
+        <div class="svc__body" id="svc-7"><div><p>Keeping a site healthy after launch: updates, fixes for layout and performance issues, and quick, careful troubleshooting when something breaks.</p></div></div>
+      </li>
+      <li class="svc">
+        <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-8"><span class="svc__num">08</span><span class="svc__title">AI Quality &amp; Data Annotation</span><span class="svc__plus" aria-hidden="true"></span></button>
+        <div class="svc__body" id="svc-8"><div><p>Reviewing AI chatbot responses for accuracy, tone and intent in English and Tagalog, and labelling text, image, audio and video data so AI models learn from clean, reliable examples.</p></div></div>
+      </li>
+    </ol>
+      <aside class="do__me drop" aria-hidden="true" style="--drop-r:6deg">
+        <span class="pose"><img src="images/scrapbook/pose-coffee.webp" width="383" height="500" alt=""><img src="images/scrapbook/pose-point.webp" width="410" height="501" alt=""></span>
+        <p>hover a row to read more</p>
+        <i class="doodle loops" data-d="loops"></i>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 4. featured projects. The rule: Museum of Arts & Heritage is always first, then the 3 newest projects, newest first.
+       When a new project comes in, add it after Museum, drop the oldest of the three, and keep feature--flip on every other one. -->
+  <section aria-labelledby="feature-title">
+    <h2 id="feature-title" data-boxed>Featured Projects</h2>
+    <article class="feature">
+      <figure class="feature__media polaroid drop" style="--drop-r:-7deg">
+        <span class="tape" aria-hidden="true"></span>
+        <a class="feature__pic" href="museum-of-arts-and-heritage.html" id="featurePic" aria-label="Read the Museum of Arts &amp; Heritage case study">
+          <img src="images/case-studies/museum/hero-unlit.jpg" alt="" loading="lazy">
+          <img class="lit" src="images/case-studies/museum/hero-lit.jpg" alt="" loading="lazy">
+        </a>
+        <figcaption class="feature__hint"><i aria-hidden="true"></i><span id="featureHint">Hover the window to light it up</span></figcaption>
+        <img class="feature__statue" src="images/scrapbook/statue.webp" alt="" aria-hidden="true" loading="lazy">
+      </figure>
+      <div class="feature__body sketch card drop" style="--dl:.12s;--drop-r:3deg">
+        <p class="kicker">Website Design &amp; Development</p>
+        <h3 class="feature__title">Museum of Arts &amp; Heritage</h3>
+        <p class="feature__text">A responsive one-page museum website, built around a stained-glass window that lights up from behind as you move across it. Calm, gallery-like pages let the collections speak, while one signature moment makes the first impression unforgettable.</p>
+        <ul class="feature__facts">
+          <li><span>Project</span><b>One-page website</b></li>
+          <li><span>Built with</span><b>HTML · CSS · JS · WebGL</b></li>
+          <li><span>Year</span><b>2026</b></li>
+        </ul>
+        <div class="feature__btns">
+          <a class="btn btn--ink" href="museum-of-arts-and-heritage.html">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" href="https://kadelrosario.github.io/Museum-of-Arts-and-Heritage/" target="_blank" rel="noopener">Visit the live site</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature feature--flip">
+      <figure class="feature__media polaroid drop" style="--drop-r:7deg">
+        <span class="tape" aria-hidden="true"></span>
+        <!-- an empty day that fills in with records when you hover -->
+        <a class="feature__pic feature__pic--repwrk" href="repwrk.html" id="repwrkPic" aria-label="Read the REPWRK case study">
+          <img class="rp-logo" src="images/case-studies/repwrk/logo.png" width="520" height="76" alt="" loading="lazy">
+          <span class="rp-phone rp-phone--a"><img src="images/case-studies/repwrk/newday-calories.jpg" width="540" height="1173" alt="" loading="lazy"><img class="rp-done" src="images/case-studies/repwrk/home-calories.jpg" width="540" height="1173" alt="" loading="lazy"></span>
+          <span class="rp-phone rp-phone--b"><img src="images/case-studies/repwrk/weight-before.jpg" width="540" height="1173" alt="" loading="lazy"><img class="rp-done" src="images/case-studies/repwrk/weight-after.jpg" width="540" height="1173" alt="" loading="lazy"></span>
+          <span class="rp-phone rp-phone--c"><img src="images/case-studies/repwrk/bmi-after.jpg" width="540" height="1173" alt="" loading="lazy"></span>
+        </a>
+        <figcaption class="feature__hint"><i aria-hidden="true"></i><span id="repwrkHint">Hover to record the day</span></figcaption>
+        <img class="feature__dancer" src="images/scrapbook/statue-dancer.webp" width="460" height="829" alt="" aria-hidden="true" loading="lazy">
+      </figure>
+      <div class="feature__body sketch card drop" style="--dl:.12s;--drop-r:-3deg">
+        <p class="kicker">Product Design · Mobile App</p>
+        <h3 class="feature__title">REPWRK</h3>
+        <p class="feature__text">A mobile fitness tracker that keeps food, weight and BMI in one place, from a Figma design to a working prototype. Record something once, and every card, week and chart shows the same number.</p>
+        <ul class="feature__facts">
+          <li><span>Project</span><b>Mobile app</b></li>
+          <li><span>Built with</span><b>Figma · HTML · CSS · JS</b></li>
+          <li><span>Year</span><b>2026</b></li>
+        </ul>
+        <div class="feature__btns">
+          <a class="btn btn--ink" href="repwrk.html">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature">
+      <figure class="feature__media polaroid drop" style="--drop-r:-7deg">
+        <span class="tape" aria-hidden="true"></span>
+        <!-- an issue on the table: two app screens that fan out when you hover, like flipping open a magazine -->
+        <a class="feature__pic feature__pic--velour" href="velour.html" id="velourPic" aria-label="Read the Velour case study">
+          <img class="vl-logo" src="images/case-studies/velour/logo.png" width="400" height="101" alt="" loading="lazy">
+          <img class="vl-phone vl-phone--a" src="images/case-studies/velour/latest.jpg" width="375" height="812" alt="" loading="lazy">
+          <img class="vl-phone vl-phone--b" src="images/case-studies/velour/article.jpg" width="375" height="812" alt="" loading="lazy">
+          <img class="vl-phone vl-phone--c" src="images/case-studies/velour/home-hero.jpg" width="375" height="812" alt="" loading="lazy">
+        </a>
+        <figcaption class="feature__hint"><i aria-hidden="true"></i><span id="velourHint">Hover to open the issue</span></figcaption>
+        <img class="feature__flowers" src="images/scrapbook/flower-pressed.webp" alt="" aria-hidden="true" loading="lazy">
+      </figure>
+      <div class="feature__body sketch card drop" style="--dl:.12s;--drop-r:3deg">
+        <p class="kicker">UX/UI Design · Mobile App</p>
+        <h3 class="feature__title">Velour</h3>
+        <p class="feature__text">A mobile app for a luxury fashion and lifestyle magazine, designed end to end in Figma and turned into a clickable prototype. Serif type, quiet black-and-white UI and large photography make reading on a phone feel as considered as print.</p>
+        <ul class="feature__facts">
+          <li><span>Project</span><b>Mobile app</b></li>
+          <li><span>Built with</span><b>Figma · Prototype</b></li>
+          <li><span>Year</span><b>2026</b></li>
+        </ul>
+        <div class="feature__btns">
+          <a class="btn btn--ink" href="velour.html">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature feature--flip">
+      <figure class="feature__media polaroid drop" style="--drop-r:7deg">
+        <span class="tape" aria-hidden="true"></span>
+        <a class="feature__pic feature__pic--sign" href="vyntro-streetwear.html" id="signPic" aria-label="Read the VYNTRO case study">
+          <img src="images/case-studies/vyntro/home-blank.jpg" width="1440" height="1000" alt="" loading="lazy">
+          <!-- the signature: a thick "pen" line uncovers it in writing order, as on the real homepage -->
+          <svg class="sign" viewBox="0 0 1833 771" aria-hidden="true">
+            <mask id="signPen" maskUnits="userSpaceOnUse" x="0" y="0" width="1833" height="771">
+              <path class="sign__pen" pathLength="1" fill="none" stroke="#fff" stroke-width="120" stroke-linecap="round" stroke-linejoin="round"
+                d="M150,330 Q260,200 470,150 Q500,170 460,260 L300,520 L960,50 M600,410 L720,300 L640,410 Q700,420 800,330 L380,690 Q420,650 560,560 L870,330 L880,410 Q930,300 960,330 L960,400 Q1000,330 1060,300 L1010,440 L1280,180 L1200,410 Q1260,330 1320,300 L1310,410 Q1440,280 1450,330 Q1400,420 1330,400 Q1310,360 1430,300 L1600,305 M950,270 L1830,190"/>
+            </mask>
+            <image href="images/case-studies/vyntro/signature.png" width="1833" height="771" mask="url(#signPen)"/>
+          </svg>
+        </a>
+        <figcaption class="feature__hint"><i aria-hidden="true"></i><span id="signHint">Hover to watch the signature write itself</span></figcaption>
+        <img class="feature__camera" src="images/scrapbook/camera.webp" width="520" height="522" alt="" aria-hidden="true" loading="lazy">
+      </figure>
+      <div class="feature__body sketch card drop" style="--dl:.12s;--drop-r:-3deg">
+        <p class="kicker">UX/UI Design &amp; Front-end</p>
+        <h3 class="feature__title">VYNTRO</h3>
+        <p class="feature__text">A concept streetwear store, designed in Figma and built as a working website. One strong crimson and a signature that writes itself carry the brand, while a bottom menu keeps shopping simple on a phone.</p>
+        <ul class="feature__facts">
+          <li><span>Project</span><b>Online store</b></li>
+          <li><span>Built with</span><b>Figma · HTML · CSS · JS</b></li>
+          <li><span>Year</span><b>2026</b></li>
+        </ul>
+        <div class="feature__btns">
+          <a class="btn btn--ink" href="vyntro-streetwear.html">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" href="https://kadelrosario.github.io/Vyntro-Streetwear/" target="_blank" rel="noopener">Visit the live site</a>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<a class="back" href="index.html">Back to the landing page</a>   <!-- pinned top-left (css/scrapbook.css) -->
+
+<!-- bottom menu: the same on every page (icons drawn here, no icon library needed) -->
+<nav class="menu" aria-label="Main">
+  <a href="home.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11.2 12 3.8l9 7.4V20a1 1 0 0 1-1 1h-5.2v-5.6H9.2V21H4a1 1 0 0 1-1-1z"/></svg>
+    <span class="sr-only">Home</span>
+  </a>
+  <a href="about-me.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.6" r="4.3"/><path d="M3.6 21c0-4.6 3.8-7.4 8.4-7.4s8.4 2.8 8.4 7.4z"/></svg>
+    <span class="sr-only">About Me</span>
+  </a>
+  <a href="my-projects.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.5 5.6A1.6 1.6 0 0 1 4.1 4h4.8l2.2 2.3h8.8a1.6 1.6 0 0 1 1.6 1.6v10.5a1.6 1.6 0 0 1-1.6 1.6H4.1a1.6 1.6 0 0 1-1.6-1.6z"/></svg>
+    <span class="sr-only">My Projects</span>
+  </a>
+  <a href="contact-me.html">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.7 10.6a15.6 15.6 0 0 0 6.7 6.7l2.2-2.2a1 1 0 0 1 1-.25 11.5 11.5 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.58 3.6a1 1 0 0 1-.25 1z"/></svg>
+    <span class="sr-only">Contact Me</span>
+  </a>
+</nav>
+<script src="js/site.js?v=2"></script>
+<script>
+// ---- rotating role: every 3.5s the word tears off and a new one is stuck on ----
+(() => {
+  const ROLES = ['UX/UI DESIGNER', 'WEB DESIGNER', 'PRODUCT DESIGNER', 'WORDPRESS DEVELOPER', 'VIBE CODER', 'AI ANNOTATOR'];
+  const EVERY_MS = 3500, SWAP_MS = 360;
+  // marker colours, one per role: [brush behind the word, squiggle line]
+  const COLORS = [['#c9a06e', '#8b5a2b'], ['#a9bbe0', '#4f68a0'], ['#f5a3aa', '#d94f5c'], ['#f4c862', '#c78a12'], ['#b4d39a', '#5c8f3e'], ['#f8ab7f', '#d9642a']];
+  const roleLine = document.querySelector('.hero__role');
+  const paint = (n) => { roleLine.style.setProperty('--c', COLORS[n][0]); roleLine.style.setProperty('--cl', COLORS[n][1]); };
+  const word = document.getElementById('roleWord');
+  const article = document.getElementById('roleArticle');
+  // "an" before a vowel sound: "an AI Annotator", but "a UX Designer" (U said "you")
+  const articleFor = (role) => /^[AEIO]/.test(role) ? 'an' : 'a';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // long roles shrink just enough to stay on one line
+  function fitWord() {
+    word.style.fontSize = '';
+    const room = word.parentElement.clientWidth, need = word.scrollWidth;
+    if (need > room) word.style.fontSize = (parseFloat(getComputedStyle(word).fontSize) * room / need * .97) + 'px';
+  }
+  fitWord(); addEventListener('resize', fitWord); document.fonts?.ready.then(fitWord);
+  let i = 0;
+  setInterval(() => {
+    i = (i + 1) % ROLES.length;
+    const art = articleFor(ROLES[i]);
+    if (reduce) { word.textContent = ROLES[i]; fitWord(); paint(i); article.textContent = art; return; }
+    if (article.textContent !== art) article.classList.add('out');
+    word.classList.add('out');
+    setTimeout(() => {
+      word.textContent = ROLES[i]; fitWord(); paint(i);
+      article.textContent = art; article.classList.remove('out');
+      word.classList.remove('out'); word.classList.add('pre');
+      void word.offsetWidth;
+      word.classList.remove('pre');
+    }, SWAP_MS);
+  }, EVERY_MS);
+})();
+</script>
+<script>
+  // welcome buttons use the bottom menu's page turn
+  for (const a of document.querySelectorAll('a[data-via-menu]')) {
+    a.addEventListener('click', (e) => {
+      const m = document.querySelector(`.menu a[href="${a.getAttribute('href')}"]`);
+      if (!m || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); m.click();
+    });
+  }
+
+  // services list: click / tap a row to open or close it
+  for (const btn of document.querySelectorAll('.svc__head')) {
+    btn.addEventListener('click', () => {
+      const open = btn.closest('.svc').classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  }
+  // touch screens: the hint under the character says "tap"
+  if (!matchMedia('(hover: hover)').matches) { const p = document.querySelector('.do__me p'); if (p) p.textContent = 'tap a row to read more'; }
+
+  // featured project: on touch screens (no hover) the first tap lights the window, the second opens the case study
+  (() => {
+    const pic = document.getElementById('featurePic');
+    if (!pic || matchMedia('(hover: hover)').matches) return;
+    document.getElementById('featureHint').textContent = 'Tap the window to light it up, tap again to read more';
+    pic.addEventListener('click', (e) => {
+      if (!pic.classList.contains('on')) { e.preventDefault(); e.stopPropagation(); pic.classList.add('on'); }
+    }, true);
+  })();
+
+  // REPWRK: on touch screens the first tap records the day, the second opens the case study
+  (() => {
+    const pic = document.getElementById('repwrkPic');
+    if (!pic || matchMedia('(hover: hover)').matches) return;
+    document.getElementById('repwrkHint').textContent = 'Tap to record the day, tap again to read more';
+    pic.addEventListener('click', (e) => {
+      if (!pic.classList.contains('on')) { e.preventDefault(); e.stopPropagation(); pic.classList.add('on'); }
+    }, true);
+  })();
+
+  // Velour: on touch screens the first tap fans out the screens, the second opens the case study
+  (() => {
+    const pic = document.getElementById('velourPic');
+    if (!pic || matchMedia('(hover: hover)').matches) return;
+    document.getElementById('velourHint').textContent = 'Tap to open the issue, tap again to read more';
+    pic.addEventListener('click', (e) => {
+      if (!pic.classList.contains('on')) { e.preventDefault(); e.stopPropagation(); pic.classList.add('on'); }
+    }, true);
+  })();
+
+  // VYNTRO: the signature writes itself when it scrolls into view, and again on every hover
+  (() => {
+    const pic = document.getElementById('signPic');
+    if (!pic) return;
+    const hint = document.getElementById('signHint');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { hint.textContent = 'The signature writes itself on the live site'; return; }
+    const sign = pic.querySelector('.sign');
+    const write = () => { sign.classList.remove('writing'); void sign.getBoundingClientRect(); sign.classList.add('writing'); };
+    if (!matchMedia('(hover: hover)').matches) hint.textContent = 'A signature that writes itself. Tap to read more';
+    pic.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') write(); });
+    pic.addEventListener('focus', () => { if (pic.matches(':focus-visible')) write(); });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { io.disconnect(); setTimeout(write, 600); } }, { threshold: .6 });
+      io.observe(pic);
+    }
+  })();
+</script>
+<script data-goatcounter="https://kadelrosario.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

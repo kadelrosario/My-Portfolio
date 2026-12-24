@@ -42,7 +42,7 @@
         <nav aria-label="Footer">
           <h2>Explore</h2>
           <ul>
-            <li><a href="index.html" data-via-menu>Home</a></li>
+            <li><a href="home.html" data-via-menu>Home</a></li>
             <li><a href="about-me.html" data-via-menu>About Me</a></li>
             <li><a href="my-projects.html" data-via-menu>My Projects</a></li>
             <li><a href="contact-me.html" data-via-menu>Contact Me</a></li>
