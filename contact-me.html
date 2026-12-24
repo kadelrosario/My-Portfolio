@@ -75,6 +75,17 @@
   a.way:hover .way__go, a.way:focus-visible .way__go { translate: 3px -3px; }
   .ways .pose { justify-self: center; width: clamp(140px, 16vw, 200px); margin-top: 6px; }
 
+  /* resume and cover letter: two sheets of paper to take home */
+  .papers h2 { margin: 0 0 30px; }
+  .papers__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(26px, 4vw, 48px); }
+  .paper { position: relative; display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 8px 22px; align-items: center; padding: 30px 26px 26px; background: #fdfbf5; rotate: var(--r, -.8deg);
+    box-shadow: 0 1px 2px rgba(0,0,0,.08), 6px 8px 0 rgba(31,28,26,.1); }
+  .paper:nth-child(2) { --r: .8deg; }
+  .paper__sheet { grid-row: span 2; width: 74px; height: auto; color: var(--ink); }
+  .paper h3 { margin: 0; font-family: var(--bubble); font-weight: 400; font-size: clamp(22px, 2.3vw, 28px); line-height: 1.2; }
+  .paper p { margin: 0; font-size: 18px; line-height: 1.45; color: var(--ink-soft); }
+  .paper .btn { grid-column: 1 / -1; justify-self: start; margin-top: 12px; }
+
   /* 3. what happens next: three numbered steps on torn paper */
   .next h2 { margin: 0 0 28px; }
   .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 34px); margin: 0; padding: 0; list-style: none; counter-reset: step; }
@@ -87,13 +98,15 @@
   .steps .doodle.arrow { position: absolute; right: -36px; top: 40%; width: 44px; height: 30px; z-index: 2; }
 
   @media (max-width: 960px) { .connect { grid-template-columns: minmax(0, 1fr); } .ways .pose { display: none; } }
-  @media (max-width: 760px) { .steps { grid-template-columns: minmax(0, 1fr); gap: 36px; } .steps .doodle.arrow { display: none; } }
+  @media (max-width: 760px) { .papers__row { grid-template-columns: minmax(0, 1fr); } .steps { grid-template-columns: minmax(0, 1fr); gap: 36px; } .steps .doodle.arrow { display: none; } }
   @media (max-width: 560px) {
     .letter { rotate: 0deg; }
     .letter::after { width: 48px; height: 58px; right: 12px; top: 12px; }
     .letter h2 { padding-right: 56px; } .letter > p { padding-right: 0; }
     .way { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; padding: 16px; }
     .way__icon { width: 40px; height: 40px; }
+    .paper { grid-template-columns: 56px minmax(0, 1fr); padding: 28px 20px 22px; column-gap: 16px; rotate: 0deg; } .paper__sheet { width: 56px; }
+    .paper .btn { width: 100%; justify-content: center; }
     .mail-card__btns .btn { width: 100%; justify-content: center; }
     .head .burst, .head .heart { display: none; }
     .letter .poppy { left: auto; right: -8px; bottom: -36px; width: 70px; }
@@ -156,6 +169,27 @@
         <div class="way__text"><span>Languages</span><b>English · Tagalog</b></div>
       </div>
       <span class="pose" aria-hidden="true"><img src="images/scrapbook/pose-neutral.webp" width="337" height="500" alt=""><img src="images/scrapbook/pose-relax.webp" width="500" height="429" alt=""></span>
+    </div>
+  </section>
+
+  <!-- resume and cover letter. To update one, replace its PDF in the files folder and keep the same name -->
+  <section class="papers reveal" id="resume" aria-labelledby="papers-title">
+    <h2 id="papers-title" data-boxed>Take A Copy</h2>
+    <div class="papers__row">
+      <article class="paper drop">
+        <span class="tape" aria-hidden="true"></span>
+        <svg class="paper__sheet" viewBox="0 0 74 92" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h45l19 19v63H5z" fill="#cfe0ee"/><path d="M50 5v19h19" fill="#fffdf7"/><path d="M16 20h20M16 36h42M16 48h42M16 60h42M16 72h26"/></svg>
+        <h3>Resume</h3>
+        <p>My experience, skills and education. PDF, 2 pages.</p>
+        <a class="btn btn--ink" href="files/Karl-Albert-del-Rosario-Resume.pdf" download aria-label="Download my resume (PDF)">Download resume <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></a>
+      </article>
+      <article class="paper drop" style="--dl:.12s">
+        <span class="tape" aria-hidden="true"></span>
+        <svg class="paper__sheet" viewBox="0 0 74 92" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h45l19 19v63H5z" fill="#f6d0cf"/><path d="M50 5v19h19" fill="#fffdf7"/><path d="M16 34h18M16 46h42M16 56h42M16 66h30M44 77q5-7 7 0t8-2"/></svg>
+        <h3>Cover letter</h3>
+        <p>A short introduction and how I work. PDF, 1 page.</p>
+        <a class="btn btn--ink" href="files/Karl-Albert-del-Rosario-Cover-Letter.pdf" download aria-label="Download my cover letter (PDF)">Download cover letter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></a>
+      </article>
     </div>
   </section>
 
